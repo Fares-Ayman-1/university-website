@@ -73,6 +73,8 @@ const openSchema = z.object({
         table: tableSchema.optional(),
         image: z.string().optional(),
         alt: z.string().optional(),
+        /** A large diagram: uses the full card width and opens full size */
+        wide: z.boolean().optional(),
       }),
     )
     .min(1),

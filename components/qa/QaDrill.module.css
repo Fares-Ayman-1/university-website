@@ -452,6 +452,16 @@
   border-radius: var(--radius-sm);
 }
 
+.simg[data-wide] {
+  max-width: 100%;
+}
+
+.simgLink {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
 .opts {
   display: grid;
   gap: 8px;
@@ -1057,6 +1067,13 @@
   min-width: 11em;
   text-align: left;
   white-space: normal;
+}
+
+/* One line of code per row: keep it left-aligned and unbroken, the box scrolls. */
+.given td[data-code] {
+  min-width: 0;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .given th {

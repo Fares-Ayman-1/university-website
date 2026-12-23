@@ -131,7 +131,11 @@ function GivenTable({ table }: { table: QaTable }) {
             {table.rows.map((row, j) => (
               <tr key={j}>
                 {row.map((cell, k) => (
-                  <td key={k} data-long={cell.length > 24 || undefined}>
+                  <td
+                    key={k}
+                    data-code={(row.length === 1 && cell.startsWith("`")) || undefined}
+                    data-long={cell.length > 24 || undefined}
+                  >
                     <Rich text={cell} />
                   </td>
                 ))}
@@ -541,7 +545,19 @@ export function QaDrill({ drill, storageKey }: Props) {
             <li key={j}>
               <Rich text={step.text} />
               {step.table ? <GivenTable table={step.table} /> : null}
-              {step.image ? (
+              {step.image && step.wide ? (
+                <a className={styles.simgLink} href={step.image} target="_blank" rel="noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small static figures, no optimisation needed */}
+                  <img
+                    className={styles.simg}
+                    data-wide
+                    src={step.image}
+                    alt={step.alt ?? "Figure for this step"}
+                    loading="lazy"
+                  />
+                  Open full size
+                </a>
+              ) : step.image ? (
                 // eslint-disable-next-line @next/next/no-img-element -- small static figures, no optimisation needed
                 <img className={styles.simg} src={step.image} alt={step.alt ?? "Figure for this step"} loading="lazy" />
               ) : null}
