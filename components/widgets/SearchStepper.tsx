@@ -27,7 +27,6 @@ function graphScene(nodes: string, edges: string, directed: boolean, height: num
   return {
     width: GRAPH_WIDTH,
     height,
-    minWidth: 460,
     nodes: nodeList.map((node) => {
       const { x, y } = graphPosition(node, height);
       // Map style: name above the dot, unless that would clip the top edge (as in WeightedGraph).
@@ -51,7 +50,6 @@ function treeScene({ nodes, edges, width, height }: TreeLayout): Scene {
   return {
     width,
     height,
-    minWidth: Math.min(width, 520),
     nodes: nodes.map((node) => ({
       id: node.id,
       label: node.label,

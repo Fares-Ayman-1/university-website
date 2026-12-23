@@ -10,6 +10,7 @@ import {
   parseGraphEdges,
   parseGraphNodes,
 } from "@/lib/diagrams/graph";
+import { Enlarge } from "@/components/Enlarge";
 import styles from "./diagrams.module.css";
 
 export function WeightedGraph({
@@ -49,8 +50,8 @@ export function WeightedGraph({
 
   return (
     <figure className={`${styles.diagram} reveal`}>
-      <div className={styles.scroll}>
-        <svg viewBox={`0 0 ${GRAPH_WIDTH} ${height}`} style={{ minWidth: 480 }} role="img" aria-label={caption ?? "Graph"}>
+      <Enlarge ratio={GRAPH_WIDTH / height} label={caption ?? "Graph"}>
+        <svg className={styles.drawing} viewBox={`0 0 ${GRAPH_WIDTH} ${height}`} role="img" aria-label={caption ?? "Graph"}>
           {directed ? (
             <defs>
               <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -117,7 +118,7 @@ export function WeightedGraph({
             );
           })}
         </svg>
-      </div>
+      </Enlarge>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );

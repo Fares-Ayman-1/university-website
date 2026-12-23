@@ -1,13 +1,14 @@
 import { MousePointerClick } from "lucide-react";
-import { ArLine } from "@/components/mdx/Arabic";
-import { BiText } from "./BiText";
+import { Fragment } from "react";
+import { ArLine, ArText } from "@/components/mdx/Arabic";
 import { UI } from "./i18n";
 import type { Bi } from "./types";
 import styles from "./widgets.module.css";
 
 /**
- * Server-rendered frame around an interactive widget: kicker, title and caption (both
- * languages), with the client player as children. Scroll-revealed like figures.
+ * Server-rendered shell of an interactive widget: kicker, title and caption (both
+ * languages), with the client player as children. It has no card: the widget sits directly
+ * on the page, and its drawing may run wider than the text (--bleed). Scroll-revealed.
  */
 export function WidgetShell({
   name,
@@ -30,18 +31,25 @@ export function WidgetShell({
   return (
     <figure className={`${styles.widget} reveal`} data-widget={name}>
       <header className={styles.head}>
-        <span className={styles.badge} aria-hidden="true">
-          <MousePointerClick />
-        </span>
-        <div>
-          <p className={styles.kicker}>
-            <BiText text={UI.interactive} inline /> · <BiText text={kicker} inline />
-          </p>
-          <p className={styles.title}>
-            {title}
-            <ArLine>{titleAr}</ArLine>
-          </p>
-        </div>
+        <p className={`${styles.kicker} ${styles.split}`}>
+          <span>
+            <MousePointerClick aria-hidden="true" />
+            {UI.interactive.en} · {kicker.en}
+          </span>
+          <ArLine>
+            {/* Piece by piece: isolated together, "· 5" would swap its dot and number. */}
+            {[UI.interactive.ar, ...kicker.ar.split(" · ")].map((part, i) => (
+              <Fragment key={part}>
+                {i ? " · " : null}
+                <ArText>{part}</ArText>
+              </Fragment>
+            ))}
+          </ArLine>
+        </p>
+        <p className={`${styles.title} ${styles.split}`}>
+          <span>{title}</span>
+          <ArLine>{titleAr}</ArLine>
+        </p>
       </header>
       {children}
       {caption ? (

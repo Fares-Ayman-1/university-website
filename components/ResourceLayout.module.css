@@ -168,6 +168,12 @@
   width: 100%;
 }
 
+@media (max-width: 640px) {
+  .mainCol {
+    --bleed: calc(var(--gutter) - 6px);
+  }
+}
+
 .sideCol {
   display: none;
 }
@@ -180,6 +186,12 @@
 
   .sideCol {
     display: block;
+  }
+
+  /* Drawings may run this far past the text on each side (.bleed in widgets.module.css):
+     up to the page margin on the left, short of the contents list on the right. */
+  .mainCol {
+    --bleed: clamp(0px, calc((100vw - var(--max-width)) / 2 + 8px), 56px);
   }
 
   .tocInline {

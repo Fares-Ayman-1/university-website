@@ -1,3 +1,14 @@
+/* Inside a box, a drawing keeps to the box (see --bleed in ResourceLayout.module.css). */
+.callout,
+.definition,
+.objectives,
+.takeaways,
+.card,
+.exercise,
+.steps {
+  --bleed: 0px;
+}
+
 /* ---------- Callouts ---------- */
 .callout {
   display: flex;
@@ -110,6 +121,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
+}
+
+/* Lets a long equation scroll inside its own box instead of widening the page. */
+.definition > * {
+  min-width: 0;
 }
 
 .definitionText {

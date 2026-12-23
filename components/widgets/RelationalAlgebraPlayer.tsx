@@ -287,7 +287,6 @@ export function RelationalAlgebraPlayer({
   const [kept, setKept] = useState<string[]>(initialProjection);
 
   const bodyRef = useRef<HTMLDivElement>(null);
-  const tableRef = useRef<HTMLDivElement>(null);
   const stepper = useStepper(STEPS, { frameRef: bodyRef, interval: 1600 });
   const step = stepper.index;
   const stage = stageOf(step);
@@ -315,17 +314,11 @@ export function RelationalAlgebraPlayer({
   const noteOn =
     (step === 1 && ev.fates.some((fate) => !fate.selected)) || (step === 3 && ev.fates.some((fate) => fate.duplicateOf !== null));
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    // Arrow keys inside the table scroll it sideways instead of stepping.
-    if (tableRef.current?.contains(event.target as Node)) return;
-    stepperKeyDown(stepper)(event);
-  };
-
   const condText = condition ? conditionText(condition) : null;
   const piText = identity ? null : projection.join(", ");
 
   return (
-    <div ref={bodyRef} className={styles.body} tabIndex={0} onKeyDown={onKeyDown} aria-label={both(T.widget)}>
+    <div ref={bodyRef} className={styles.body} tabIndex={0} onKeyDown={stepperKeyDown(stepper)} aria-label={both(T.widget)}>
       <div className={ra.builder}>
         <fieldset className={ra.group}>
           <legend className={ra.legend}>
@@ -409,7 +402,7 @@ export function RelationalAlgebraPlayer({
         <code className={styles.formula}>{toSql(relation, condition, projection)}</code>
       </div>
 
-      <div ref={tableRef} className={ra.tableWrap} role="region" tabIndex={0} aria-label={both(T.table(relation.name))}>
+      <div className={`${ra.tableWrap} ${styles.bleed}`} role="region" aria-label={both(T.table(relation.name))}>
         <table className={ra.table}>
           <thead>
             <tr>

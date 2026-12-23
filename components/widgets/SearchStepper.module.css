@@ -52,20 +52,11 @@
 }
 
 /* ---------- Drawing ---------- */
-.canvas {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--surface);
-}
 
 /* The SVG and the node buttons laid over it share this box, so % positions line up. */
 .stage {
   position: relative;
-  max-width: 720px;
+  max-width: 820px;
   margin-inline: auto;
 }
 
@@ -175,8 +166,9 @@
 .legend.legend {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px 16px;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
   font-size: var(--text-xs);
@@ -221,7 +213,7 @@
 [data-key="goal"] .swatch {
   background: transparent;
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold);
   width: 10px;
   height: 10px;
   margin: 2px;
@@ -253,6 +245,7 @@
 }
 
 /* Doubled class: beats `.prose ol` padding without !important */
+/* An open tray: the entries sit on a line */
 .list.list {
   position: relative;
   display: flex;
@@ -261,10 +254,8 @@
   gap: 6px;
   min-height: 44px;
   margin: 0;
-  padding: 6px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 10px;
-  background: var(--bg);
+  padding: 6px 0;
+  border-bottom: 1.5px dashed var(--border-strong);
   list-style: none;
   direction: ltr;
 }

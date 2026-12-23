@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { Enlarge } from "@/components/Enlarge";
 import { ArLine, isolateLatin } from "@/components/mdx/Arabic";
 import type { WalkthroughDef } from "@/lib/widgets/walkthrough";
 import { stepOf } from "./i18n";
@@ -18,7 +19,6 @@ const T = {
   next: bi("Next", "التالي"),
   replay: bi("Replay the drawing", "أعد تشغيل الرسم"),
   analogy: bi("Think of it as:", "تخيّلها هكذا:"),
-  swipe: bi("Swipe the drawing sideways to see all of it.", "اسحب الرسم جانبيًا لرؤيته كاملًا."),
   widget: bi("Walkthrough. Use the left and right arrow keys to move between panels.", "جولة مرئية: استخدم السهمين الأيمن والأيسر للتنقل بين اللوحات."),
 };
 
@@ -84,18 +84,6 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
     return () => observer.disconnect();
   }, []);
 
-  // Keep the current pill in view when the row scrolls sideways.
-  const pillsRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = pillsRef.current;
-    const pill = row?.querySelector<HTMLElement>('[aria-current="step"]');
-    if (!row || !pill) return;
-    const left = pill.offsetLeft - row.offsetLeft;
-    if (left < row.scrollLeft || left + pill.offsetWidth > row.scrollLeft + row.clientWidth) {
-      row.scrollTo({ left: left - 8, behavior: reduced ? "auto" : "smooth" });
-    }
-  }, [index, reduced]);
-
   const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowRight") stepper.next();
     else if (event.key === "ArrowLeft") stepper.prev();
@@ -110,23 +98,28 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
 
   return (
     <div className={styles.body} tabIndex={0} onKeyDown={onKeyDown} aria-label={both(T.widget)}>
-      <div className={w.pills} ref={pillsRef} role="group" aria-label={both(T.panels)}>
+      <div className={w.rail} role="group" aria-label={both(T.panels)}>
         {panels.map((p, i) => (
           <button
             key={p.id}
             type="button"
-            className={w.pill}
+            className={w.step}
             aria-current={i === index ? "step" : undefined}
             data-state={i < index ? "done" : i === index ? "current" : "todo"}
             onClick={() => stepper.go(i)}
           >
-            <span className={w.pillNum}>{i + 1}</span>
-            <span>
+            <span className={w.stepNum}>{i + 1}</span>
+            <span className={w.stepLabel}>
               <Two text={p.pill} />
             </span>
           </button>
         ))}
       </div>
+      {/* Phones have no room for every label: the rail keeps its numbers and names the current step. */}
+      <p className={`${w.currentStep} ${styles.split}`} aria-hidden="true">
+        <span>{panel.pill.en}</span>
+        {panel.pill.ar !== panel.pill.en ? <ArLine>{panel.pill.ar}</ArLine> : null}
+      </p>
 
       {panel.control ? (
         <div className={w.controlRow}>
@@ -144,35 +137,28 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
         </div>
       ) : null}
 
-      <div className={w.stage} ref={stageRef} data-armed={armed || undefined} data-live={live || undefined} data-reduced={reduced || undefined}>
-        <button type="button" className={w.replay} onClick={() => setReplay((n) => n + 1)} aria-label={both(T.replay)} title={both(T.replay)}>
-          <RotateCcw aria-hidden="true" />
-        </button>
-        {/* On phones the drawing keeps a readable minimum width and scrolls sideways here. */}
-        <div className={w.sceneScroll}>
+      <div className={`${w.stage} ${styles.bleed}`} ref={stageRef} data-armed={armed || undefined} data-live={live || undefined} data-reduced={reduced || undefined}>
+        <Enlarge
+          ratio={2}
+          label={both(panel.heading)}
+          controls={
+            <>
+              <button type="button" onClick={() => setReplay((n) => n + 1)} aria-label={both(T.replay)}>
+                <RotateCcw aria-hidden="true" />
+              </button>
+              <button type="button" onClick={stepper.prev} disabled={atStart} aria-label={both(T.back)}>
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <button type="button" onClick={stepper.next} disabled={atEnd} aria-label={both(T.next)}>
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </>
+          }
+        >
           <StageContext.Provider value={{ live, reduced, label: both(panel.heading) }}>
             <WalkthroughScene key={`${panel.id}:${choice}:${replay}`} id={def.id} panel={panel.id} control={choice} />
           </StageContext.Provider>
-        </div>
-      </div>
-
-      <p className={w.swipeHint} aria-hidden="true">
-        {T.swipe.en}
-        <ArLine>{T.swipe.ar}</ArLine>
-      </p>
-
-      <div className={w.text} aria-live="polite">
-        <p className={w.panelHeading}>
-          {panel.heading.en}
-          <ArLine>{panel.heading.ar}</ArLine>
-        </p>
-        <ul className={w.points}>
-          {points.map((p, i) => (
-            <li key={`${choice}:${i}`}>
-              <RichBi text={p} />
-            </li>
-          ))}
-        </ul>
+        </Enlarge>
       </div>
 
       <div className={w.nav}>
@@ -184,10 +170,15 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
           </span>
         </button>
         {/* Arabic on its own line: inline, its number would sit next to the English one. */}
-        <p className={w.position}>
-          {position.en}
-          <ArLine>{position.ar}</ArLine>
-        </p>
+        <div className={w.navMiddle}>
+          <p className={w.position}>
+            {position.en}
+            <ArLine>{position.ar}</ArLine>
+          </p>
+          <button type="button" className={w.replay} onClick={() => setReplay((n) => n + 1)} aria-label={both(T.replay)} title={both(T.replay)}>
+            <RotateCcw aria-hidden="true" />
+          </button>
+        </div>
         <button type="button" className={`${w.navButton} ${w.navPrimary}`} onClick={stepper.next} disabled={atEnd}>
           <span>
             {T.next.en}
@@ -195,6 +186,22 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
           </span>
           <ArrowRight aria-hidden="true" />
         </button>
+      </div>
+
+      <div className={w.text} aria-live="polite">
+        <div className={w.textIn} key={panel.id}>
+          <p className={`${w.panelHeading} ${styles.split}`}>
+            <span>{panel.heading.en}</span>
+            <ArLine>{panel.heading.ar}</ArLine>
+          </p>
+          <ul className={w.points}>
+            {points.map((p, i) => (
+              <li key={`${choice}:${i}`}>
+                <RichBi text={p} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {def.analogy ? (

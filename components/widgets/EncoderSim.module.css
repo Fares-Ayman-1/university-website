@@ -13,7 +13,7 @@
   padding: 6px 12px 6px 8px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--muted);
   font: inherit;
   font-size: var(--text-sm);
@@ -73,11 +73,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
+  gap: 24px 40px;
+  margin-block: 26px;
 }
 
 .discWrap {
-  flex: 0 1 260px;
+  flex: 0 1 340px;
   min-width: 0;
   margin-inline: auto;
 }
@@ -85,7 +86,7 @@
 .disc {
   display: block;
   width: 100%;
-  max-width: 260px;
+  max-width: 340px;
   height: auto;
   margin-inline: auto;
   border-radius: 50%;
@@ -195,17 +196,15 @@
   flex: 1 1 220px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 8px;
+  gap: 18px 16px;
   margin: 0;
   min-width: 0;
 }
 
 .readout {
   min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
+  padding-top: 8px;
+  border-top: 2px solid var(--border-strong);
 }
 
 .readout[data-drawn="true"] {
@@ -214,7 +213,6 @@
 
 .readout[data-state="wrong"] {
   border-color: var(--danger);
-  background: var(--danger-soft);
 }
 
 .readout dt {
@@ -285,7 +283,7 @@
 .plot {
   display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 620px;
   height: auto;
 }
 

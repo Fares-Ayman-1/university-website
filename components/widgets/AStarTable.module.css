@@ -29,7 +29,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 10px;
-  margin-bottom: 10px;
+  margin: 22px 0 10px;
 }
 
 .removedLabel {
@@ -73,15 +73,6 @@
 }
 
 /* ---------- The fringe ---------- */
-/* Scrolls inside the widget, never the page: sideways on a phone, down past ~12 rows. */
-.tableWrap {
-  max-height: 25rem;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overscroll-behavior: contain;
-}
 
 .tableWrap:focus-visible {
   outline: 2px solid var(--gold);
@@ -109,10 +100,8 @@
 }
 
 .tableWrap .table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--surface-2);
+  border-bottom: 2px solid var(--gold);
+  background: none;
   color: var(--muted);
   font-family: var(--font-code);
   font-size: var(--text-xs);
@@ -121,7 +110,7 @@
 }
 
 :global(:root[data-theme="dark"]) .tableWrap .table th {
-  background: var(--surface-2);
+  background: none;
   color: var(--muted);
 }
 
@@ -131,7 +120,7 @@
 }
 
 .tableWrap .table tbody tr:nth-child(n) td {
-  background: var(--surface);
+  background: none;
   transition: background-color var(--dur-standard) var(--ease-out-expo);
 }
 
@@ -227,11 +216,9 @@
 
 /* ---------- Result at the goal ---------- */
 .result {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-  background: var(--gold-soft);
+  margin-top: 20px;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--gold);
 }
 
 .facts {

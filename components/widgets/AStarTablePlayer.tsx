@@ -174,16 +174,9 @@ export function AStarTablePlayer({ start: initialStart, mode: initialMode }: { s
   const other = useMemo(() => fringeTable(start, mode === "astar" ? "greedy" : "astar"), [start, mode]);
 
   const bodyRef = useRef<HTMLDivElement>(null);
-  const tableRef = useRef<HTMLDivElement>(null);
   const stepper = useStepper(run.steps.length, { frameRef: bodyRef, interval: 1600 });
   const step = run.steps[stepper.index];
   const status = statusOf(step, mode);
-
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    // Arrow keys inside the table scroll it instead of stepping.
-    if (tableRef.current?.contains(event.target as Node)) return;
-    stepperKeyDown(stepper)(event);
-  };
 
   const choose = (next: { start?: string; mode?: TableMode }) => {
     if (next.start) setStart(next.start);
@@ -192,7 +185,7 @@ export function AStarTablePlayer({ start: initialStart, mode: initialMode }: { s
   };
 
   return (
-    <div ref={bodyRef} className={styles.body} tabIndex={0} onKeyDown={onKeyDown} aria-label={both(T.widget)}>
+    <div ref={bodyRef} className={styles.body} tabIndex={0} onKeyDown={stepperKeyDown(stepper)} aria-label={both(T.widget)}>
       <div className={styles.options}>
         <label className={styles.field}>
           <span>
@@ -227,6 +220,13 @@ export function AStarTablePlayer({ start: initialStart, mode: initialMode }: { s
         </div>
       </div>
 
+      {/* Above the table, which grows: the buttons stay put from step to step. */}
+      <StepperControls stepper={stepper} />
+
+      <div className={styles.status} aria-live="polite">
+        <BiText text={status} />
+      </div>
+
       <p className={css.removed}>
         <span className={css.removedLabel}>
           <BiText text={T.removedNow} inline />
@@ -242,7 +242,7 @@ export function AStarTablePlayer({ start: initialStart, mode: initialMode }: { s
         ) : null}
       </p>
 
-      <div ref={tableRef} className={css.tableWrap} role="region" tabIndex={0} aria-label={both(T.table)}>
+      <div className={css.tableWrap} role="region" aria-label={both(T.table)}>
         <table className={css.table} data-mode={mode}>
           <caption className="visually-hidden">{both(T.table)}</caption>
           <thead>
@@ -316,12 +316,6 @@ export function AStarTablePlayer({ start: initialStart, mode: initialMode }: { s
       ) : null}
 
       {step.goal ? <Result run={run} other={other} /> : null}
-
-      <StepperControls stepper={stepper} />
-
-      <div className={styles.status} aria-live="polite">
-        <BiText text={status} />
-      </div>
       <p className={styles.hint}>
         <BiText text={UI.keys} />
       </p>

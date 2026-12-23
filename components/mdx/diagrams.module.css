@@ -1,12 +1,6 @@
+/* On the page itself, like the widgets: no frame. --bleed is the room beside the text. */
 .diagram {
-  margin: 1.6em 0;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--surface);
+  margin: 2.4em calc(-1 * var(--bleed, 0px));
 }
 
 .diagram figcaption {
@@ -16,11 +10,8 @@
   text-align: center;
 }
 
-.scroll {
-  overflow-x: auto;
-}
 
-.scroll svg {
+.drawing {
   width: 100%;
   height: auto;
   margin-inline: auto;
@@ -109,7 +100,7 @@
 }
 
 .weightBgActive {
-  fill: var(--gold-soft);
+  fill: color-mix(in srgb, var(--gold) 20%, var(--bg)); /* solid, so the line does not cross the number */
   stroke: var(--gold);
 }
 
@@ -212,7 +203,7 @@
   text-anchor: middle;
   fill: var(--heading);
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--bg);
   stroke-width: 4px;
   stroke-linejoin: round;
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { useLayoutEffect, useReducer, useRef, useState } from "react";
 import { animate, useMotionValue } from "framer-motion";
 import { Minus, Plus, RotateCcw } from "lucide-react";
+import { Enlarge } from "@/components/Enlarge";
 import { ArLine } from "@/components/mdx/Arabic";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { EASE } from "@/lib/motion";
@@ -153,12 +154,14 @@ function edgeLines(machine: Preset, t: DiagramTransition): { en: string[]; ar: s
 const RTL_ANCHOR: Record<Anchor, Anchor> = { start: "end", middle: "middle", end: "start" };
 const LINE = 14.5;
 const STATE_H = 50;
+// Fixed, not useId(): that differed between server and client, so a lit arrow lost its head.
+// Every copy on a page draws the same markers, so sharing the id is safe.
+const ARROW = "statemachine-arrow";
 
 export function StateMachinePlayer({ preset }: { preset: PresetName }) {
   const machine = PRESETS[preset];
   const [run, dispatch] = useReducer((current: Run, msg: Msg) => step(machine, current, msg), machine, start);
   const reduced = usePrefersReducedMotion();
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   // The token travels the edge of the last transition; until it arrives no state is lit.
   const [arrived, setArrived] = useState(0);
@@ -201,9 +204,128 @@ export function StateMachinePlayer({ preset }: { preset: PresetName }) {
   const current = stateOf(machine, run.state);
   const enabled = enabledEvents(machine, run.state, run.context);
   const lit = moving ? null : run.state;
-  const arrow = `url(#${uid}-arrow)`;
-  const arrowOn = `url(#${uid}-arrow-on)`;
+  const arrow = `url(#${ARROW})`;
+  const arrowOn = `url(#${ARROW}-on)`;
   const { width, height } = machine.view;
+
+  // `main` is the copy the token animates on; the enlarged one only shows the state.
+  const drawing = (main: boolean) => (
+    <svg
+      className={styles.svg}
+      viewBox={`0 0 ${width} ${height}`}
+      style={{ aspectRatio: `${width} / ${height}` }}
+      role="img"
+      aria-label={`${machine.summary.en} Current state: ${current.label.en}. · ${machine.summary.ar} الحالة الحالية: ${current.label.ar}.`}
+    >
+      <defs>
+        {[
+          [ARROW, styles.head],
+          [`${ARROW}-on`, styles.headOn],
+        ].map(([id, className]) => (
+          <marker
+            key={id}
+            id={id}
+            viewBox="0 0 10 10"
+            refX="10"
+            refY="5"
+            markerWidth="10"
+            markerHeight="10"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
+          >
+            <path d="M 0 0 L 10 5 L 0 10 z" className={className} />
+          </marker>
+        ))}
+      </defs>
+
+      {/* Initial pseudo-state */}
+      <circle className={styles.pseudo} cx={machine.start.x} cy={machine.start.y} r={7} />
+      <path className={styles.edge} d={machine.start.path} markerEnd={arrow} />
+
+      {machine.transitions.map((t, i) => {
+        const on = run.moved?.index === i;
+        return (
+          <path
+            key={`edge-${i}`}
+            ref={
+              main
+                ? (element) => {
+                    pathRefs.current[i] = element;
+                  }
+                : undefined
+            }
+            className={styles.edge}
+            data-active={on || undefined}
+            data-moving={moving?.index === i || undefined}
+            d={t.path}
+            markerEnd={on ? arrowOn : arrow}
+          />
+        );
+      })}
+
+      {/* Final states point to the UML bull's-eye */}
+      {machine.states.map((s) =>
+        s.bullseye ? (
+          <g key={`final-${s.id}`} className={styles.final} data-current={lit === s.id || undefined}>
+            <path className={styles.edge} d={s.bullseye.path} markerEnd={arrow} />
+            <circle className={styles.finalRing} cx={s.bullseye.x} cy={s.bullseye.y} r={11} />
+            <circle className={styles.finalDot} cx={s.bullseye.x} cy={s.bullseye.y} r={6} />
+          </g>
+        ) : null,
+      )}
+
+      {machine.states.map((s) => (
+        <g
+          key={s.id}
+          className={styles.state}
+          data-current={lit === s.id || undefined}
+          transform={`translate(${s.x} ${s.y})`}
+        >
+          <rect x={-s.w / 2} y={-STATE_H / 2} width={s.w} height={STATE_H} rx={12} />
+          <text className={styles.stateName} y={-3} textAnchor="middle">
+            {s.label.en}
+          </text>
+          <text className={`ar ${styles.stateNameAr}`} y={15} textAnchor="middle" direction="rtl" lang="ar">
+            {s.label.ar}
+          </text>
+        </g>
+      ))}
+
+      {/* Labels last, so their halo sits over the lines */}
+      {machine.transitions.map((t, i) => {
+        const lines = edgeLines(machine, t);
+        const { x, y, anchor } = t.at;
+        return (
+          <g key={`label-${i}`} className={styles.edgeLabel} data-active={run.moved?.index === i || undefined}>
+            {lines.en.map((line, k) => (
+              <text key={`en-${k}`} x={x} y={y + k * LINE} textAnchor={anchor}>
+                {line}
+              </text>
+            ))}
+            {lines.ar.map((line, k) => (
+              <text
+                key={`ar-${k}`}
+                className={`ar ${styles.edgeLabelAr}`}
+                x={x}
+                y={y + (lines.en.length + k) * LINE + 1}
+                textAnchor={RTL_ANCHOR[anchor]}
+                direction="rtl"
+                lang="ar"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+
+      {main && moving ? (
+        <g ref={tokenRef} className={styles.token} aria-hidden="true">
+          <circle r={8} />
+        </g>
+      ) : null}
+    </svg>
+  );
 
   return (
     <MotionRoot>
@@ -225,118 +347,10 @@ export function StateMachinePlayer({ preset }: { preset: PresetName }) {
           </button>
         </div>
 
-        <div className={styles.diagram}>
-          <svg
-            className={styles.svg}
-            viewBox={`0 0 ${width} ${height}`}
-            style={{ aspectRatio: `${width} / ${height}` }}
-            role="img"
-            aria-label={`${machine.summary.en} Current state: ${current.label.en}. · ${machine.summary.ar} الحالة الحالية: ${current.label.ar}.`}
-          >
-            <defs>
-              {[
-                [`${uid}-arrow`, styles.head],
-                [`${uid}-arrow-on`, styles.headOn],
-              ].map(([id, className]) => (
-                <marker
-                  key={id}
-                  id={id}
-                  viewBox="0 0 10 10"
-                  refX="10"
-                  refY="5"
-                  markerWidth="10"
-                  markerHeight="10"
-                  markerUnits="userSpaceOnUse"
-                  orient="auto"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" className={className} />
-                </marker>
-              ))}
-            </defs>
-
-            {/* Initial pseudo-state */}
-            <circle className={styles.pseudo} cx={machine.start.x} cy={machine.start.y} r={7} />
-            <path className={styles.edge} d={machine.start.path} markerEnd={arrow} />
-
-            {machine.transitions.map((t, i) => {
-              const on = run.moved?.index === i;
-              return (
-                <path
-                  key={`edge-${i}`}
-                  ref={(element) => {
-                    pathRefs.current[i] = element;
-                  }}
-                  className={styles.edge}
-                  data-active={on || undefined}
-                  data-moving={moving?.index === i || undefined}
-                  d={t.path}
-                  markerEnd={on ? arrowOn : arrow}
-                />
-              );
-            })}
-
-            {/* Final states point to the UML bull's-eye */}
-            {machine.states.map((s) =>
-              s.bullseye ? (
-                <g key={`final-${s.id}`} className={styles.final} data-current={lit === s.id || undefined}>
-                  <path className={styles.edge} d={s.bullseye.path} markerEnd={arrow} />
-                  <circle className={styles.finalRing} cx={s.bullseye.x} cy={s.bullseye.y} r={11} />
-                  <circle className={styles.finalDot} cx={s.bullseye.x} cy={s.bullseye.y} r={6} />
-                </g>
-              ) : null,
-            )}
-
-            {machine.states.map((s) => (
-              <g
-                key={s.id}
-                className={styles.state}
-                data-current={lit === s.id || undefined}
-                transform={`translate(${s.x} ${s.y})`}
-              >
-                <rect x={-s.w / 2} y={-STATE_H / 2} width={s.w} height={STATE_H} rx={12} />
-                <text className={styles.stateName} y={-3} textAnchor="middle">
-                  {s.label.en}
-                </text>
-                <text className={`ar ${styles.stateNameAr}`} y={15} textAnchor="middle" direction="rtl" lang="ar">
-                  {s.label.ar}
-                </text>
-              </g>
-            ))}
-
-            {/* Labels last, so their halo sits over the lines */}
-            {machine.transitions.map((t, i) => {
-              const lines = edgeLines(machine, t);
-              const { x, y, anchor } = t.at;
-              return (
-                <g key={`label-${i}`} className={styles.edgeLabel} data-active={run.moved?.index === i || undefined}>
-                  {lines.en.map((line, k) => (
-                    <text key={`en-${k}`} x={x} y={y + k * LINE} textAnchor={anchor}>
-                      {line}
-                    </text>
-                  ))}
-                  {lines.ar.map((line, k) => (
-                    <text
-                      key={`ar-${k}`}
-                      className={`ar ${styles.edgeLabelAr}`}
-                      x={x}
-                      y={y + (lines.en.length + k) * LINE + 1}
-                      textAnchor={RTL_ANCHOR[anchor]}
-                      direction="rtl"
-                      lang="ar"
-                    >
-                      {line}
-                    </text>
-                  ))}
-                </g>
-              );
-            })}
-
-            {moving ? (
-              <g ref={tokenRef} className={styles.token} aria-hidden="true">
-                <circle r={8} />
-              </g>
-            ) : null}
-          </svg>
+        <div className={shared.bleed}>
+          <Enlarge ratio={width / height} label={label(machine.title)} enlarged={drawing(false)}>
+            {drawing(true)}
+          </Enlarge>
         </div>
 
         {machine.context?.map((v) => {

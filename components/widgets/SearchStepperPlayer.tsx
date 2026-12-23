@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
+import { StepBack, StepForward } from "lucide-react";
 import { useId, useMemo, useRef, useState } from "react";
+import { Enlarge } from "@/components/Enlarge";
 import { ArLine } from "@/components/mdx/Arabic";
 import diagram from "@/components/mdx/diagrams.module.css";
 import { MotionRoot } from "@/components/motion/MotionRoot";
@@ -43,7 +45,7 @@ export type SceneEdge = {
   twoWay: boolean;
 };
 
-export type Scene = { width: number; height: number; minWidth: number; nodes: SceneNode[]; edges: SceneEdge[] };
+export type Scene = { width: number; height: number; nodes: SceneNode[]; edges: SceneEdge[] };
 
 /* ---------- Text (every string in both languages) ---------- */
 
@@ -196,6 +198,9 @@ type NodeState = "path" | "current" | "explored" | "frontier" | "idle";
 
 /* ---------- The player ---------- */
 
+// Fixed, not useId(): that differed between server and client, so a lit arrow lost its head.
+const ARROW = "search-arrow";
+
 export function SearchStepperPlayer({
   scene,
   problem,
@@ -210,7 +215,7 @@ export function SearchStepperPlayer({
   const [algorithm, setAlgorithm] = useState(initialAlgorithm);
   const [goal, setGoal] = useState(initialGoal);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const markerBase = `search-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const uid = `search-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const run = useMemo(() => runSearch(problem, algorithm, goal), [problem, algorithm, goal]);
   const stepper = useStepper(run.steps.length, { frameRef: bodyRef });
@@ -315,9 +320,22 @@ export function SearchStepperPlayer({
         </div>
       </div>
 
-      <div className={styles.canvas}>
-        <div className={diagram.scroll}>
-          <div className={styles.stage} style={{ minWidth: scene.minWidth }}>
+      <div className={widgets.bleed}>
+        <Enlarge
+          ratio={scene.width / scene.height}
+          label={label(TEXT.body)}
+          controls={
+            <>
+              <button type="button" onClick={stepper.prev} disabled={stepper.atStart} aria-label={label(UI.previous)}>
+                <StepBack aria-hidden="true" />
+              </button>
+              <button type="button" onClick={stepper.next} disabled={stepper.atEnd} aria-label={label(UI.next)}>
+                <StepForward aria-hidden="true" />
+              </button>
+            </>
+          }
+        >
+          <div className={styles.stage}>
             <svg
               viewBox={`0 0 ${scene.width} ${scene.height}`}
               role="img"
@@ -331,7 +349,7 @@ export function SearchStepperPlayer({
                 {(["idle", "current", "path"] as const).map((kind) => (
                   <marker
                     key={kind}
-                    id={`${markerBase}-${kind}`}
+                    id={`${ARROW}-${kind}`}
                     viewBox="0 0 10 10"
                     refX="9"
                     refY="5"
@@ -357,7 +375,7 @@ export function SearchStepperPlayer({
                       y2={edge.y2}
                       className={`${kind === "path" ? diagram.edgeActive : diagram.edge} ${styles.edge}`}
                       data-state={kind}
-                      markerEnd={edge.arrow ? `url(#${markerBase}-${kind})` : undefined}
+                      markerEnd={edge.arrow ? `url(#${ARROW}-${kind})` : undefined}
                     />
                     {edge.weight ? (
                       <g>
@@ -421,7 +439,7 @@ export function SearchStepperPlayer({
               );
             })}
           </div>
-        </div>
+        </Enlarge>
         <ul className={styles.legend} aria-hidden="true">
           {(
             [
@@ -443,10 +461,10 @@ export function SearchStepperPlayer({
       <MotionRoot>
         <div className={styles.panels}>
           <div className={`${styles.panel} ${styles.panelWide}`}>
-            <p className={widgets.panelLabel} id={`${markerBase}-frontier`}>
+            <p className={widgets.panelLabel} id={`${uid}-frontier`}>
               {FRONTIER_TITLES[algorithm].en} <ArLine inline>{FRONTIER_TITLES[algorithm].ar}</ArLine>
             </p>
-            <ol className={styles.list} aria-labelledby={`${markerBase}-frontier`}>
+            <ol className={styles.list} aria-labelledby={`${uid}-frontier`}>
               <AnimatePresence initial={false} mode="popLayout">
                 {step.frontier.map((item, i) => (
                   <m.li
@@ -472,10 +490,10 @@ export function SearchStepperPlayer({
             </ol>
           </div>
           <div className={styles.panel}>
-            <p className={widgets.panelLabel} id={`${markerBase}-explored`}>
+            <p className={widgets.panelLabel} id={`${uid}-explored`}>
               {TEXT.explored.en} <ArLine inline>{TEXT.explored.ar}</ArLine>
             </p>
-            <ol className={`${styles.list} ${styles.exploredList}`} aria-labelledby={`${markerBase}-explored`}>
+            <ol className={`${styles.list} ${styles.exploredList}`} aria-labelledby={`${uid}-explored`}>
               <AnimatePresence initial={false} mode="popLayout">
                 {step.explored.map((id) => (
                   <m.li

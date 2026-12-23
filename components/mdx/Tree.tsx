@@ -1,4 +1,5 @@
 import { layoutTree, treeNodeWidth } from "@/lib/diagrams/tree";
+import { Enlarge } from "@/components/Enlarge";
 import styles from "./diagrams.module.css";
 
 export function Tree({
@@ -22,10 +23,11 @@ export function Tree({
 
   return (
     <figure className={`${styles.diagram} reveal`}>
-      <div className={styles.scroll}>
+      <Enlarge ratio={width / height} label={caption ?? "Search tree"}>
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          style={{ minWidth: Math.min(width, 560) }}
+          className={styles.drawing}
+          style={{ maxWidth: `min(100%, ${Math.round(width * 1.5)}px)` }}
           role="img"
           aria-label={caption ?? "Search tree"}
         >
@@ -62,7 +64,7 @@ export function Tree({
             );
           })}
         </svg>
-      </div>
+      </Enlarge>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );

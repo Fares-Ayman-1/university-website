@@ -1,11 +1,12 @@
+import { Enlarge } from "@/components/Enlarge";
 import styles from "./diagrams.module.css";
 
 /** The agent–environment loop: percepts in through sensors, actions out through actuators. */
 export function AgentLoop({ caption }: { caption?: string }) {
   return (
     <figure className={`${styles.diagram} reveal`}>
-      <div className={styles.scroll}>
-        <svg viewBox="0 0 640 260" style={{ minWidth: 480 }} role="img" aria-label={caption ?? "Agent and environment loop"}>
+      <Enlarge ratio={640 / 260} label={caption ?? "Agent and environment loop"}>
+        <svg className={styles.drawing} viewBox="0 0 640 260" role="img" aria-label={caption ?? "Agent and environment loop"}>
           <defs>
             <marker id="agentloop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" className={styles.arrowHeadGold} />
@@ -32,7 +33,7 @@ export function AgentLoop({ caption }: { caption?: string }) {
           <path d="M268 200 C 340 200, 370 190, 428 190" className={styles.flow} markerEnd="url(#agentloop-arrow)" />
           <text x="360" y="222" className={styles.flowLabel}>Actions</text>
         </svg>
-      </div>
+      </Enlarge>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );

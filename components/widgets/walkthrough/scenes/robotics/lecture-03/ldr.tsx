@@ -129,12 +129,18 @@ function Swap({ control }: { control: string }) {
 
 /** A soft fan of view from (x, y) between two bearings (degrees clockwise from up). */
 function Cone({ x, y, a0, a1, r = 260, d = 0 }: { x: number; y: number; a0: number; a1: number; r?: number; d?: number }) {
-  const n = 12;
-  const pts: Pt[] = [[x, y], ...Array.from({ length: n + 1 }, (_, i) => polar(x, y, r, a0 + ((a1 - a0) * i) / n))];
+  const n = 48;
+  // The beam stops at the edge of the 560 × 280 drawing: nothing around it crops it.
+  const edge = (a: number): Pt => {
+    const [ux, uy] = polar(0, 0, 1, a);
+    const room = (from: number, u: number, size: number) => (u > 0 ? (size - 4 - from) / u : u < 0 ? (4 - from) / u : Infinity);
+    return polar(x, y, Math.min(r, room(x, ux, 560), room(y, uy, 280)), a);
+  };
+  const pts: Pt[] = [[x, y], ...Array.from({ length: n + 1 }, (_, i) => edge(a0 + ((a1 - a0) * i) / n))];
   return (
     <Fade d={d}>
       <path d={`M${pts.map((p) => p.join(",")).join(" L")} Z`} style={{ fill: "var(--gold)", opacity: 0.16 }} />
-      <path d={`M${polar(x, y, r, a0).join(",")} L${x},${y} L${polar(x, y, r, a1).join(",")}`} className={`${w.line} ${w.gold} ${w.dashed}`} />
+      <path d={`M${edge(a0).join(",")} L${x},${y} L${edge(a1).join(",")}`} className={`${w.line} ${w.gold} ${w.dashed}`} />
     </Fade>
   );
 }
