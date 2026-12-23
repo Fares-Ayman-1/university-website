@@ -131,7 +131,7 @@ function GivenTable({ table }: { table: QaTable }) {
             {table.rows.map((row, j) => (
               <tr key={j}>
                 {row.map((cell, k) => (
-                  <td key={k}>
+                  <td key={k} data-long={cell.length > 24 || undefined}>
                     <Rich text={cell} />
                   </td>
                 ))}
@@ -541,6 +541,10 @@ export function QaDrill({ drill, storageKey }: Props) {
             <li key={j}>
               <Rich text={step.text} />
               {step.table ? <GivenTable table={step.table} /> : null}
+              {step.image ? (
+                // eslint-disable-next-line @next/next/no-img-element -- small static figures, no optimisation needed
+                <img className={styles.simg} src={step.image} alt={step.alt ?? "Figure for this step"} loading="lazy" />
+              ) : null}
             </li>
           ))}
         </ol>
@@ -621,9 +625,15 @@ export function QaDrill({ drill, storageKey }: Props) {
         {q.kind !== "sort" && q.given
           ? q.given.map((table, j) => <GivenTable key={j} table={table} />)
           : null}
-        {q.kind === "mcq" && q.image ? (
+        {q.kind !== "sort" && q.image ? (
           // eslint-disable-next-line @next/next/no-img-element -- small static figures, no optimisation needed
-          <img className={styles.qimg} src={q.image} alt={q.alt ?? "Figure for the question"} loading="lazy" />
+          <img
+            className={styles.qimg}
+            data-wide={q.wide || undefined}
+            src={q.image}
+            alt={q.alt ?? "Figure for the question"}
+            loading="lazy"
+          />
         ) : null}
         {q.kind === "sort" ? renderSort(q, i, v) : q.kind === "open" ? renderOpen(q, i, v) : renderMcq(q, i, v)}
         {done && q.kind === "open" ? (

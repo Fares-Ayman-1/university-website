@@ -47,12 +47,19 @@ export default async function QaPage({ params }: Props) {
                 </Link>
               </h3>
               <p className={styles.modeText}>{drill.lede}</p>
-              <ul className={qa.banks} aria-label={drill.banksLabel}>
-                {drill.banks.map((bank) => (
-                  <li key={bank.id}>
-                    {bank.tag} · {bank.name}
-                  </li>
-                ))}
+              <ul className={qa.banks} aria-label={drill.lectures ? "Ways to sort" : drill.banksLabel}>
+                {drill.lectures ? (
+                  <>
+                    <li>Sort by lecture · {drill.lectures.length}</li>
+                    <li>Sort by exam · {drill.banks.length}</li>
+                  </>
+                ) : (
+                  drill.banks.map((bank) => (
+                    <li key={bank.id}>
+                      {bank.tag} · {bank.name}
+                    </li>
+                  ))
+                )}
               </ul>
               <p className={styles.modeCount}>
                 {drill.questionCount} questions · {drill.banks.length} {drill.unit}

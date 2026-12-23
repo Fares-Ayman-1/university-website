@@ -415,6 +415,8 @@
   font-weight: 600;
   line-height: 1.4;
   text-wrap: pretty;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .blank {
@@ -429,6 +431,21 @@
   max-width: min(100%, 420px);
   height: auto;
   margin: 0 0 16px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.qimg[data-wide] {
+  max-width: 100%;
+}
+
+.simg {
+  display: block;
+  max-width: min(100%, 440px);
+  height: auto;
+  margin: 8px 0 4px;
   padding: 8px;
   background: #fff;
   border: 1px solid var(--border);
@@ -1035,6 +1052,13 @@
   white-space: nowrap;
 }
 
+/* Sentences wrap; numbers and symbols stay on one line. */
+.given td[data-long] {
+  min-width: 11em;
+  text-align: left;
+  white-space: normal;
+}
+
 .given th {
   background: var(--surface-2);
   color: var(--heading);
@@ -1076,6 +1100,7 @@
 
 .steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   padding-left: 1.4em;

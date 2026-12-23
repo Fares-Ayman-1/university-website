@@ -1,0 +1,5867 @@
+{
+ "title": "Robotics Final Drill",
+ "kicker": "Finals and midterms, 2021 to 2025",
+ "heading": "Final Drill",
+ "lede": "Every question from the past Robotics finals and midterms, solved, sorted by lecture or by exam.",
+ "foot": "The papers come without answers, so the answers here are worked out from the course book and lectures, except the December 2021 midterm, which has an answer model. A “double-check” mark means the wording leaves something open.",
+ "banksLabel": "Exams",
+ "unit": "exams",
+ "order": -1,
+ "source": "Robotics past finals and midterms.html",
+ "lectures": [
+  {
+   "id": "l2",
+   "tag": "Lecture 2",
+   "name": "Industrial Arm",
+   "scope": "Parts, DOF, joints, accuracy, configurations, workspace"
+  },
+  {
+   "id": "l3",
+   "tag": "Lecture 3",
+   "name": "Sensors I",
+   "scope": "Limit, proximity, photoelectric and light sensors"
+  },
+  {
+   "id": "l4",
+   "tag": "Lecture 4",
+   "name": "Sensors II",
+   "scope": "Encoders, sonar, laser, IR, tachometer, tactile"
+  },
+  {
+   "id": "mot",
+   "tag": "Ch 7",
+   "name": "Motors",
+   "scope": "DC, stepper, servo, gearing"
+  },
+  {
+   "id": "kin1",
+   "tag": "Ch 8",
+   "name": "Frames",
+   "scope": "Moving a point between frames"
+  },
+  {
+   "id": "kin2",
+   "tag": "Ch 9",
+   "name": "Forward Kinematics",
+   "scope": "FKP and D-H tables"
+  },
+  {
+   "id": "ros",
+   "tag": "Sections",
+   "name": "ROS",
+   "scope": "Nodes, topics, services, launch files"
+  }
+ ],
+ "banks": [
+  {
+   "id": "f25",
+   "tag": "Final Dec 2025",
+   "name": "Dr. Mahmoud",
+   "scope": "27 Dec 2025 · AI · 2 hours · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t1",
+     "lecture": "l2",
+     "group": "Q1 · 1",
+     "text": "In a robotic manipulator, every joint-link pair constitutes exactly one Degree of Freedom (DOF), and there is no joint located at the end effector.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Each joint-link pair is one DOF, and the end effector is fixed to the last link with no joint of its own."
+    },
+    {
+     "kind": "mcq",
+     "id": "t2",
+     "lecture": "l3",
+     "group": "Q1 · 2",
+     "text": "A “Dark On” photoelectric switch is energized only when the receiver is actively receiving a beam of light.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is Light On. Dark On means the switch is energized when the beam is interrupted."
+    },
+    {
+     "kind": "mcq",
+     "id": "t3",
+     "lecture": "l4",
+     "group": "Q1 · 3",
+     "text": "Absolute encoders are preferred in systems where “rehoming” after a power failure must be avoided, as they maintain a record of their position without external power.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Every position has its own unique code, so an absolute encoder knows where it is after a power failure. An incremental encoder must be homed again."
+    },
+    {
+     "kind": "mcq",
+     "id": "t4",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Gray code is utilized in absolute encoders because it allows multiple bits to change simultaneously, increasing the speed of digital processing.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Gray code changes only one bit at a time, which avoids reading errors when moving from one position to the next."
+    },
+    {
+     "kind": "mcq",
+     "id": "t5",
+     "lecture": "l4",
+     "group": "Q1 · 5",
+     "text": "The “time-of-flight” measured by a sonar sensor is proportional to the distance of the nearest obstacle in the sensor cone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The course says the time of flight is proportional to twice the distance, because the pulse goes to the obstacle and comes back.",
+     "check": true
+    },
+    {
+     "kind": "mcq",
+     "id": "t6",
+     "lecture": "l2",
+     "group": "Q1 · 6",
+     "text": "The “Tool Reference Frame” is a universal coordinate frame (x-y-z) that remains fixed regardless of the robot’s hand position.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The tool frame is attached to the robot's hand and moves with it. The fixed x-y-z frame is the world reference frame."
+    },
+    {
+     "kind": "mcq",
+     "id": "t7",
+     "lecture": "mot",
+     "group": "Q1 · 7",
+     "text": "Stepper motors offer greater control and smoother movements compared to servo motors.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Of the three motors, the servo offers the smoothest and greatest control. A stepper moves in steps."
+    },
+    {
+     "kind": "mcq",
+     "id": "t8",
+     "lecture": "mot",
+     "group": "Q1 · 8",
+     "text": "A DC motor can be wired directly to a microcontroller without any additional components.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A microcontroller pin cannot supply the motor's current. A driver stage such as a transistor or an H-bridge must stand between them."
+    },
+    {
+     "kind": "mcq",
+     "id": "t9",
+     "lecture": "mot",
+     "group": "Q1 · 9",
+     "text": "Gearboxes are used with electric motors in robotics to solely increase the output speed.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Gearboxes are mainly used to reduce the speed and increase the torque."
+    },
+    {
+     "kind": "mcq",
+     "id": "m1",
+     "lecture": "l4",
+     "group": "Q2 · 1",
+     "text": "A robotic system’s resolution is calculated based on the controller’s ability to sense motion. If an absolute encoder has 12 tracks, what is the resulting angular resolution?",
+     "options": [
+      "0.35°",
+      "0.088°",
+      "22.5°",
+      "0.175°"
+     ],
+     "answer": 1,
+     "why": "12 tracks give 2¹² = 4096 positions, and 360° ÷ 4096 = 0.088°."
+    },
+    {
+     "kind": "mcq",
+     "id": "m2",
+     "lecture": "l2",
+     "group": "Q2 · 2",
+     "text": "Why are linear axes (prismatic joints) generally preferred over revolute joints in applications requiring extremely high precision and simpler control algorithms?",
+     "options": [
+      "Revolute joints have higher mechanical resolution",
+      "Linear axes are faster than rotational axes",
+      "Rotational axes suffer from kinematic and dynamic coupling, leading to error accumulation",
+      "Linear axes do not require actuators"
+     ],
+     "answer": 2,
+     "why": "On a slide, commanding x changes only x. A revolute joint changes several coordinates at once, and its angle error grows with the reach."
+    },
+    {
+     "kind": "mcq",
+     "id": "m3",
+     "lecture": "l3",
+     "group": "Q2 · 3",
+     "text": "Which photoelectric sensor configuration provides the longest sensing distance by using separate housings for the emitter and receiver?",
+     "options": [
+      "Through-beam",
+      "Retro-reflective",
+      "Diffuse-reflective",
+      "Polarized reflective"
+     ],
+     "answer": 0,
+     "why": "The beam travels directly from the emitter to the receiver, only once, so it reaches farthest."
+    },
+    {
+     "kind": "mcq",
+     "id": "m4",
+     "lecture": "l4",
+     "group": "Q2 · 4",
+     "text": "A dual-channel incremental encoder is used to determine the direction of a motor. If the resolution is set to “Quadruple,” what specific data is being counted?",
+     "options": [
+      "Only the rising edges of Channel A",
+      "Rising and falling edges of Channel A only",
+      "Rising and falling edges of both Channel A and Channel B",
+      "Only the pulses from the Z (0-index) channel"
+     ],
+     "answer": 2,
+     "why": "Single counts the rising edges of one channel, double counts both edges of one channel, quadruple counts both edges of both channels."
+    },
+    {
+     "kind": "mcq",
+     "id": "m5",
+     "lecture": "kin2",
+     "group": "Q2 · 5",
+     "text": "What does the term “forward kinematics” in robotics refer to?",
+     "options": [
+      "Determining the position and orientation of the end effector given the joint angles",
+      "Determining the joint angles required to reach a specific end effector position",
+      "The study of forces and torques in a robotic system",
+      "Calculating the trajectory of the end effector"
+     ],
+     "answer": 0,
+     "why": "Forward kinematics goes from the joint variables to the pose of the hand. Option (B) is inverse kinematics."
+    },
+    {
+     "kind": "mcq",
+     "id": "m6",
+     "lecture": "l2",
+     "group": "Q2 · 6",
+     "text": "Which of the following describes the “workspace” of a robot arm?",
+     "options": [
+      "The range of motion of the robot’s joints",
+      "The set of all positions the end effector can reach",
+      "The path taken by the end effector from start to finish",
+      "The amount of torque the robot can apply"
+     ],
+     "answer": 1,
+     "why": "The workspace (work envelope) is the collection of points the robot can reach."
+    },
+    {
+     "kind": "mcq",
+     "id": "m7",
+     "lecture": "l3",
+     "group": "Q2 · 7",
+     "text": "What is the primary function of a sensor in a robotic system?",
+     "options": [
+      "To control the movement of actuators",
+      "To provide information about the robot’s environment",
+      "To process and execute complex algorithms",
+      "To store and retrieve data"
+     ],
+     "answer": 1,
+     "why": "Sensors collect information about the environment, and about the robot itself, for the controller."
+    },
+    {
+     "kind": "mcq",
+     "id": "m8",
+     "lecture": "l3",
+     "group": "Q2 · 8",
+     "text": "What happens to the resistance of a light sensor when exposed to brighter light?",
+     "options": [
+      "The resistance decreases",
+      "The resistance increases",
+      "The resistance remains constant",
+      "The sensor malfunctions"
+     ],
+     "answer": 0,
+     "why": "A light sensor is a light-dependent resistor: brighter light gives lower resistance."
+    },
+    {
+     "kind": "open",
+     "id": "o1",
+     "lecture": "l3",
+     "style": "written",
+     "text": "What are the different types of proximity switches and how do they work?",
+     "steps": [
+      {
+       "text": "Inductive: works by the variation of magnetic inductance. A coil makes an electromagnetic field, and a metal object that comes near changes it. It detects metals only."
+      },
+      {
+       "text": "Capacitive: works by the variation of capacitance. The sensor is one plate of a capacitor and the object acts as the other plate, or changes the dielectric. It detects metals and non-metals."
+      },
+      {
+       "text": "Magnetic: works by the variation of the magnetic flow. A permanent magnet on the moving part operates a reed switch or a Hall-effect device."
+      }
+     ],
+     "group": "Q3.1"
+    },
+    {
+     "kind": "open",
+     "id": "o2",
+     "lecture": "mot",
+     "style": "written",
+     "text": "What are the three types of electric motors discussed in the lectures?",
+     "steps": [
+      {
+       "text": "DC motor, stepper motor, and servo motor."
+      }
+     ],
+     "group": "Q3.2"
+    },
+    {
+     "kind": "open",
+     "id": "o3",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the different sensing principles used in tactile sensors?",
+     "steps": [
+      {
+       "text": "Deformation-based: the surface changes its length under force, measured with strain gauges."
+      },
+      {
+       "text": "Resistive-based: the resistance changes with the applied pressure."
+      },
+      {
+       "text": "Capacitive-based: the distance between two plates, and so the capacitance, changes."
+      },
+      {
+       "text": "Optical, magnetic and mechanical principles."
+      }
+     ],
+     "group": "Q3.3"
+    },
+    {
+     "kind": "open",
+     "id": "o4",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the differences (only 2) between incremental and absolute encoders?",
+     "steps": [
+      {
+       "text": "Incremental: detects changes in displacement from a datum position. Absolute: gives the actual position directly, with a unique code for each position."
+      },
+      {
+       "text": "Incremental: loses its position when the power fails and must be homed again. Absolute: keeps its position, so no homing is needed."
+      }
+     ],
+     "why": "Also accepted: the incremental type is simpler and cheaper, with a disk of equal lines and an output of pulses. The absolute type has several tracks and gives a multi-bit word.",
+     "group": "Q3.4"
+    },
+    {
+     "kind": "open",
+     "id": "o5",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the limitations (main problems) of sonar sensors in robotics?",
+     "steps": [
+      {
+       "text": "Reflections: if the signal bounces off a wall at an angle, the pulse takes a longer path and the obstacle seems farther away than it is."
+      },
+      {
+       "text": "Interference (crosstalk): when several sonar sensors work together, one can receive the echo of another and give a wrong distance."
+      }
+     ],
+     "why": "Other limits in the book: a wide beam, soft targets that absorb sound, and a speed of sound that changes with temperature.",
+     "group": "Q3.5"
+    },
+    {
+     "kind": "open",
+     "id": "o6",
+     "lecture": "l3",
+     "style": "written",
+     "text": "What are the three basic types of photoelectric switches?",
+     "steps": [
+      {
+       "text": "Through-beam: emitter and receiver in separate housings, facing each other. Longest range."
+      },
+      {
+       "text": "Retro-reflective: both in one housing, and a reflector sends the beam back."
+      },
+      {
+       "text": "Diffuse-reflective: both in one housing, and the object itself reflects the light."
+      }
+     ],
+     "group": "Q3.6"
+    },
+    {
+     "kind": "open",
+     "id": "o55",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 60°, θ₂ = 30°, the length of the 1st link = 3 and the length of the 2nd link = 6 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "60°",
+          "0",
+          "3",
+          "0"
+         ],
+         [
+          "2",
+          "30°",
+          "0",
+          "6",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "1.5"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "2.598"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "5.196"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "3"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 90°, so x = 3·cos 60° + 6·cos 90° = 1.5 + 0 = 1.5 and y = 3·sin 60° + 6·sin 90° = 2.598 + 6 = 8.598.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0",
+          "−1",
+          "0",
+          "1.5"
+         ],
+         [
+          "1",
+          "0",
+          "0",
+          "8.598"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (1.5, 8.598, 0), rotated 90° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "Q4a"
+    },
+    {
+     "kind": "open",
+     "id": "o60",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (6 units) in X_A and translated (5 units) in Y_A. Find ᴮP, where ᴬP = [10 4 7]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [6 5 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [10 − 6, 4 − 5, 7 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [4 −1 7]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q4b"
+    },
+    {
+     "kind": "open",
+     "id": "o64",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is rotated (30°) about Z_A, translated (6 units) in X_A and translated (5 units) in Y_A. Find ᴬP, where ᴮP = [5 6 4]ᵀ.",
+     "steps": [
+      {
+       "text": "ᴬP = R_z(30°)·ᴮP + t.",
+       "table": {
+        "caption": "R_z(30°)",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Rotate: x = 0.866×5 − 0.5×6 = 1.33, y = 0.5×5 + 0.866×6 = 7.696, z = 4."
+      },
+      {
+       "text": "Translate: x = 1.33 + 6 = 7.33, y = 7.696 + 5 = 12.696."
+      }
+     ],
+     "answer": "ᴬP = [7.33 12.696 4]ᵀ",
+     "why": "Both translations are along the axes of the fixed frame {A}, so they are added after the rotation.",
+     "group": "Q4c"
+    },
+    {
+     "kind": "open",
+     "id": "o66",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-a.png",
+     "alt": "Arm with a revolute base, a vertical prismatic joint and a horizontal prismatic joint",
+     "steps": [
+      {
+       "text": "The arm is cylindrical (RPP): joint 1 turns about the vertical column, joint 2 slides up and down, joint 3 slides out horizontally."
+      },
+      {
+       "text": "Z axes: Z₀ along the axis of joint 1 (vertical), Z₁ along the slide of joint 2 (vertical), Z₂ along the slide of joint 3 (horizontal), Z₃ parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ and Z₁ are on the same line, so α₁ = 0 and a₁ = 0. Z₁ and Z₂ meet at 90°, so a₂ = 0 and α₂ = −90°. Z₂ and Z₃ are parallel, so α₃ = 0."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rpp.png",
+       "alt": "Frames 0 to 3 on the cylindrical arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "2",
+          "P",
+          "0",
+          "d₂*",
+          "0",
+          "−90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "This is Example 9.2 in the course book. If you put the origin of frame 1 at a fixed height on the column, d₁ is that height, not 0. The sign of α₂ depends on the direction you choose for X₂.",
+     "group": "Q5a"
+    },
+    {
+     "kind": "open",
+     "id": "o67",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-b.png",
+     "alt": "Planar arm with two revolute joints and a sliding second link",
+     "steps": [
+      {
+       "text": "Joints 1 and 2 are revolute with parallel axes out of the page, and joint 3 is prismatic along the second link (RRP, planar)."
+      },
+      {
+       "text": "Z₀ and Z₁ point out of the page at the two pivots. Z₂ points along the second link, the direction of the slide. Z₃ is parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 on the planar RRP arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "X₂ is perpendicular to the second link, so θ₂ is the elbow angle plus 90°. If you point X₂ the other way, α₂ becomes −90°.",
+     "group": "Q5b"
+    },
+    {
+     "kind": "open",
+     "id": "o69",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-c.png",
+     "alt": "Wrist with yaw, pitch and roll joints",
+     "steps": [
+      {
+       "text": "A wrist with three revolute joints: yaw about the vertical, pitch about a horizontal axis, and roll about the axis of the hand."
+      },
+      {
+       "text": "Z₀ is along the yaw axis (vertical), Z₁ along the pitch axis, Z₂ along the roll axis, and Z₃ parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Each pair of axes meets at 90°, so a₁ = a₂ = 0, α₁ = −90° and α₂ = 90°. The last frame is parallel to the one before it, so α₃ = 0 and a₃ = 0."
+      },
+      {
+       "text": "d₁ is the height from the base to the pitch axis, and d₃ is the distance from the pitch axis to the hand. Both are constant."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-wrist.png",
+       "alt": "Frames 0 to 3 on the wrist"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "d₁",
+          "0",
+          "−90°"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "R",
+          "θ₃*",
+          "d₃",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "In the position drawn, θ₂ = 90°. If you place frame 0 at the point where the axes meet, d₁ = 0. Choosing Z₁ in the opposite direction swaps the signs of α₁ and α₂.",
+     "group": "Q5c"
+    }
+   ]
+  },
+  {
+   "id": "f25j",
+   "tag": "Final Jan 2025",
+   "name": "Header cut off",
+   "scope": "January 2025 · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t10",
+     "lecture": "l4",
+     "group": "Q1 · 1",
+     "text": "An incremental encoder provides the absolute angular position of a shaft.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "An incremental encoder only detects changes from a datum position. The absolute encoder gives the actual position."
+    },
+    {
+     "kind": "mcq",
+     "id": "t11",
+     "lecture": "l4",
+     "group": "Q1 · 2",
+     "text": "Absolute encoders require a homing procedure at startup.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Incremental encoders need homing. Absolute encoders know their position as soon as they are switched on."
+    },
+    {
+     "kind": "mcq",
+     "id": "t12",
+     "lecture": "l4",
+     "group": "Q1 · 3",
+     "text": "The most common type of laser rangefinder uses the time-of-flight principle to determine distance.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The most common laser rangefinder measures the time the laser pulse takes to return."
+    },
+    {
+     "kind": "mcq",
+     "id": "t13",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Tactile sensors in robotics are primarily used for object recognition.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "They measure contact: the force and its distribution between the finger and the object, and touch on a robot skin."
+    },
+    {
+     "kind": "mcq",
+     "id": "t7",
+     "lecture": "mot",
+     "group": "Q1 · 5",
+     "text": "Stepper motors offer greater control and smoother movements compared to servo motors.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Of the three motors, the servo offers the smoothest and greatest control. A stepper moves in steps."
+    },
+    {
+     "kind": "mcq",
+     "id": "t8",
+     "lecture": "mot",
+     "group": "Q1 · 6",
+     "text": "A DC motor can be wired directly to a microcontroller without any additional components.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A microcontroller pin cannot supply the motor's current. A driver stage such as a transistor or an H-bridge must stand between them."
+    },
+    {
+     "kind": "mcq",
+     "id": "t9",
+     "lecture": "mot",
+     "group": "Q1 · 7",
+     "text": "Gearboxes are used with electric motors in robotics to solely increase the output speed.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Gearboxes are mainly used to reduce the speed and increase the torque."
+    },
+    {
+     "kind": "mcq",
+     "id": "m5",
+     "lecture": "kin2",
+     "group": "Q2 · 1",
+     "text": "What does the term “forward kinematics” in robotics refer to?",
+     "options": [
+      "Determining the position and orientation of the end effector given the joint angles",
+      "Determining the joint angles required to reach a specific end effector position",
+      "The study of forces and torques in a robotic system",
+      "Calculating the trajectory of the end effector"
+     ],
+     "answer": 0,
+     "why": "Forward kinematics goes from the joint variables to the pose of the hand. Option (B) is inverse kinematics."
+    },
+    {
+     "kind": "mcq",
+     "id": "m6",
+     "lecture": "l2",
+     "group": "Q2 · 2",
+     "text": "Which of the following describes the “workspace” of a robot arm?",
+     "options": [
+      "The range of motion of the robot’s joints",
+      "The set of all positions the end effector can reach",
+      "The path taken by the end effector from start to finish",
+      "The amount of torque the robot can apply"
+     ],
+     "answer": 1,
+     "why": "The workspace (work envelope) is the collection of points the robot can reach."
+    },
+    {
+     "kind": "mcq",
+     "id": "m9",
+     "lecture": "mot",
+     "group": "Q2 · 3",
+     "text": "Which type of motor is known for its ability to rotate to specific positions, making it ideal for (word cut off) movements in robotic arms?",
+     "options": [
+      "DC motor",
+      "Stepper motor",
+      "Servo motor",
+      "Brushless DC motor"
+     ],
+     "answer": 2,
+     "why": "Servos can be told to rotate to a specific point, which makes them ideal for precise movements."
+    },
+    {
+     "kind": "mcq",
+     "id": "m7",
+     "lecture": "l3",
+     "group": "Q2 · 4",
+     "text": "What is the primary function of a sensor in a robotic system?",
+     "options": [
+      "To control the movement of actuators",
+      "To provide information about the robot’s environment",
+      "To process and execute complex algorithms",
+      "To store and retrieve data"
+     ],
+     "answer": 1,
+     "why": "Sensors collect information about the environment, and about the robot itself, for the controller."
+    },
+    {
+     "kind": "mcq",
+     "id": "m10",
+     "lecture": "l3",
+     "group": "Q2 · 5",
+     "text": "Which type of proximity switch is specifically designed to detect the presence of ferrous metals?",
+     "options": [
+      "Capacitive proximity switch",
+      "Inductive proximity switch",
+      "Magnetic proximity switch",
+      "Photoelectric switch"
+     ],
+     "answer": 1,
+     "why": "The inductive switch works by the variation of magnetic inductance, so it responds to metals, especially ferrous ones."
+    },
+    {
+     "kind": "mcq",
+     "id": "m8",
+     "lecture": "l3",
+     "group": "Q2 · 6",
+     "text": "What happens to the resistance of a light sensor when exposed to brighter light?",
+     "options": [
+      "The resistance decreases",
+      "The resistance increases",
+      "The resistance remains constant",
+      "The sensor malfunctions"
+     ],
+     "answer": 0,
+     "why": "A light sensor is a light-dependent resistor: brighter light gives lower resistance."
+    },
+    {
+     "kind": "open",
+     "id": "o4",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the differences (only 2) between incremental and absolute encoders?",
+     "steps": [
+      {
+       "text": "Incremental: detects changes in displacement from a datum position. Absolute: gives the actual position directly, with a unique code for each position."
+      },
+      {
+       "text": "Incremental: loses its position when the power fails and must be homed again. Absolute: keeps its position, so no homing is needed."
+      }
+     ],
+     "why": "Also accepted: the incremental type is simpler and cheaper, with a disk of equal lines and an output of pulses. The absolute type has several tracks and gives a multi-bit word.",
+     "group": "Q3.1"
+    },
+    {
+     "kind": "open",
+     "id": "o7",
+     "lecture": "l4",
+     "style": "written",
+     "text": "How does an incremental encoder determine the direction of movement?",
+     "steps": [
+      {
+       "text": "It has two output channels, A and B, that are 90° out of phase."
+      },
+      {
+       "text": "The channel that leads shows the direction: if A comes before B it turns one way, and if B comes before A it turns the other way."
+      }
+     ],
+     "group": "Q3.2"
+    },
+    {
+     "kind": "open",
+     "id": "o5",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the limitations (main problems) of sonar sensors in robotics?",
+     "steps": [
+      {
+       "text": "Reflections: if the signal bounces off a wall at an angle, the pulse takes a longer path and the obstacle seems farther away than it is."
+      },
+      {
+       "text": "Interference (crosstalk): when several sonar sensors work together, one can receive the echo of another and give a wrong distance."
+      }
+     ],
+     "why": "Other limits in the book: a wide beam, soft targets that absorb sound, and a speed of sound that changes with temperature.",
+     "group": "Q3.3"
+    },
+    {
+     "kind": "open",
+     "id": "o3",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the different sensing principles used in tactile sensors?",
+     "steps": [
+      {
+       "text": "Deformation-based: the surface changes its length under force, measured with strain gauges."
+      },
+      {
+       "text": "Resistive-based: the resistance changes with the applied pressure."
+      },
+      {
+       "text": "Capacitive-based: the distance between two plates, and so the capacitance, changes."
+      },
+      {
+       "text": "Optical, magnetic and mechanical principles."
+      }
+     ],
+     "group": "Q3.4"
+    },
+    {
+     "kind": "open",
+     "id": "o2",
+     "lecture": "mot",
+     "style": "written",
+     "text": "What are the three types of electric motors discussed in the lectures?",
+     "steps": [
+      {
+       "text": "DC motor, stepper motor, and servo motor."
+      }
+     ],
+     "group": "Q3.5"
+    },
+    {
+     "kind": "open",
+     "id": "o8",
+     "lecture": "mot",
+     "style": "written",
+     "text": "What is the purpose of gearing in robotics?",
+     "steps": [
+      {
+       "text": "Electric motors turn too fast and give too little torque for a robot joint or wheel."
+      },
+      {
+       "text": "Gears reduce the speed and increase the torque by about the same ratio: τ₂ ÷ τ₁ = N₂ ÷ N₁."
+      }
+     ],
+     "group": "Q3.6"
+    },
+    {
+     "kind": "open",
+     "id": "o1",
+     "lecture": "l3",
+     "style": "written",
+     "text": "What are the different types of proximity switches and how do they work?",
+     "steps": [
+      {
+       "text": "Inductive: works by the variation of magnetic inductance. A coil makes an electromagnetic field, and a metal object that comes near changes it. It detects metals only."
+      },
+      {
+       "text": "Capacitive: works by the variation of capacitance. The sensor is one plate of a capacitor and the object acts as the other plate, or changes the dielectric. It detects metals and non-metals."
+      },
+      {
+       "text": "Magnetic: works by the variation of the magnetic flow. A permanent magnet on the moving part operates a reed switch or a Hall-effect device."
+      }
+     ],
+     "group": "Q3.7"
+    },
+    {
+     "kind": "open",
+     "id": "o6",
+     "lecture": "l3",
+     "style": "written",
+     "text": "What are the three basic types of photoelectric switches?",
+     "steps": [
+      {
+       "text": "Through-beam: emitter and receiver in separate housings, facing each other. Longest range."
+      },
+      {
+       "text": "Retro-reflective: both in one housing, and a reflector sends the beam back."
+      },
+      {
+       "text": "Diffuse-reflective: both in one housing, and the object itself reflects the light."
+      }
+     ],
+     "group": "Q3.8"
+    },
+    {
+     "kind": "open",
+     "id": "o56",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 60°, θ₂ = 30°, the length of the 1st link = 5 and the length of the 2nd link = 8 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "60°",
+          "0",
+          "5",
+          "0"
+         ],
+         [
+          "2",
+          "30°",
+          "0",
+          "8",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "2.5"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "4.33"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "6.928"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "4"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 90°, so x = 5·cos 60° + 8·cos 90° = 2.5 + 0 = 2.5 and y = 5·sin 60° + 8·sin 90° = 4.33 + 8 = 12.33.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0",
+          "−1",
+          "0",
+          "2.5"
+         ],
+         [
+          "1",
+          "0",
+          "0",
+          "12.33"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (2.5, 12.33, 0), rotated 90° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "Q4a"
+    },
+    {
+     "kind": "open",
+     "id": "o61",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (7 units) in X_A and translated (5 units) in Y_A. Find ᴮP, where ᴬP = [11 3 8]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [7 5 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [11 − 7, 3 − 5, 8 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [4 −2 8]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q4b"
+    },
+    {
+     "kind": "open",
+     "id": "o65",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is rotated (30°) about Z_A, translated (8 units) in X_A and translated (5 units) in Y_A. Find ᴬP, where ᴮP = [6 7 5]ᵀ.",
+     "steps": [
+      {
+       "text": "ᴬP = R_z(30°)·ᴮP + t.",
+       "table": {
+        "caption": "R_z(30°)",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Rotate: x = 0.866×6 − 0.5×7 = 1.696, y = 0.5×6 + 0.866×7 = 9.062, z = 5."
+      },
+      {
+       "text": "Translate: x = 1.696 + 8 = 9.696, y = 9.062 + 5 = 14.062."
+      }
+     ],
+     "answer": "ᴬP = [9.696 14.062 5]ᵀ",
+     "why": "Both translations are along the axes of the fixed frame {A}, so they are added after the rotation.",
+     "group": "Q4c"
+    },
+    {
+     "kind": "open",
+     "id": "o66",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-a.png",
+     "alt": "Arm with a revolute base, a vertical prismatic joint and a horizontal prismatic joint",
+     "steps": [
+      {
+       "text": "The arm is cylindrical (RPP): joint 1 turns about the vertical column, joint 2 slides up and down, joint 3 slides out horizontally."
+      },
+      {
+       "text": "Z axes: Z₀ along the axis of joint 1 (vertical), Z₁ along the slide of joint 2 (vertical), Z₂ along the slide of joint 3 (horizontal), Z₃ parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ and Z₁ are on the same line, so α₁ = 0 and a₁ = 0. Z₁ and Z₂ meet at 90°, so a₂ = 0 and α₂ = −90°. Z₂ and Z₃ are parallel, so α₃ = 0."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rpp.png",
+       "alt": "Frames 0 to 3 on the cylindrical arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "2",
+          "P",
+          "0",
+          "d₂*",
+          "0",
+          "−90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "This is Example 9.2 in the course book. If you put the origin of frame 1 at a fixed height on the column, d₁ is that height, not 0. The sign of α₂ depends on the direction you choose for X₂.",
+     "group": "Q5a"
+    },
+    {
+     "kind": "open",
+     "id": "o67",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-b.png",
+     "alt": "Planar arm with two revolute joints and a sliding second link",
+     "steps": [
+      {
+       "text": "Joints 1 and 2 are revolute with parallel axes out of the page, and joint 3 is prismatic along the second link (RRP, planar)."
+      },
+      {
+       "text": "Z₀ and Z₁ point out of the page at the two pivots. Z₂ points along the second link, the direction of the slide. Z₃ is parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 on the planar RRP arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "X₂ is perpendicular to the second link, so θ₂ is the elbow angle plus 90°. If you point X₂ the other way, α₂ becomes −90°.",
+     "group": "Q5b"
+    },
+    {
+     "kind": "open",
+     "id": "o70",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-3r.png",
+     "alt": "Arm with a vertical revolute base and two more revolute joints",
+     "steps": [
+      {
+       "text": "An articulated arm with three revolute joints: the base turns about the vertical, and the shoulder and elbow turn about horizontal parallel axes."
+      },
+      {
+       "text": "Z₀ is vertical along joint 1. Z₁ and Z₂ are horizontal, along joints 2 and 3. Z₃ is parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ and Z₁ meet at 90°, so a₁ = 0 and α₁ = 90°, and d₁ is the height L₁ of the shoulder. Z₁ ∥ Z₂ ∥ Z₃, so α₂ = α₃ = 0, d₂ = d₃ = 0, and a₂ and a₃ are the two link lengths."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-3r.png",
+       "alt": "Frames 0 to 3 on the articulated arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "L₁",
+          "0",
+          "90°"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "L₂",
+          "0"
+         ],
+         [
+          "3",
+          "R",
+          "θ₃*",
+          "0",
+          "L₃",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "If you point Z₁ the other way (into the page), α₁ becomes −90°. Both are accepted when the drawing matches the table.",
+     "group": "Q5c"
+    }
+   ]
+  },
+  {
+   "id": "f24",
+   "tag": "Final Jan 2024",
+   "name": "Dr. Mahmoud",
+   "scope": "18 Jan 2024 · AI · 2 hours · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t14",
+     "lecture": "mot",
+     "group": "Q1 · 1",
+     "text": "The velocity of a DC motor can be changed by reversing the polarity of the motor supply voltage.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Reversing the polarity changes the direction of rotation. The velocity changes with the value of the voltage."
+    },
+    {
+     "kind": "mcq",
+     "id": "t15",
+     "lecture": "mot",
+     "group": "Q1 · 2",
+     "text": "Servo motors are suitable for driving wheels in mobile robots.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A servo turns only through a limited range (90° to 180° for most), so it cannot rotate continuously. DC motors drive wheels."
+    },
+    {
+     "kind": "mcq",
+     "id": "t16",
+     "lecture": "mot",
+     "group": "Q1 · 3",
+     "text": "The DC motor is controlled by the sequential turning on and off of these coils.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That describes the stepper motor."
+    },
+    {
+     "kind": "mcq",
+     "id": "t17",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Encoders are able to provide a motion control system with feedback information concerning position or distance, rotation speed or velocity, and direction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "An encoder turns motion into digital pulses that give position, velocity and direction."
+    },
+    {
+     "kind": "mcq",
+     "id": "t18",
+     "lecture": "l2",
+     "group": "Q1 · 5",
+     "text": "End-effectors are considered as the muscles of the manipulators.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The actuators are the muscles. The end effector is the hand or tool."
+    },
+    {
+     "kind": "open",
+     "id": "o9",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: The ____ motor is controlled by the sequential turning on and off of these coils.",
+     "steps": [
+      {
+       "text": "Each pulse energizes the next coil, and the rotor moves by one step."
+      }
+     ],
+     "answer": "stepper",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o10",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: The number of degrees that a stepper motor turns with each pulse is called the ____.",
+     "steps": [
+      {
+       "text": "For example, a step angle of 1.8° gives 360 ÷ 1.8 = 200 steps per revolution."
+      }
+     ],
+     "answer": "step angle",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o11",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: Tactile sensor has different types such as ____, ____, ____.",
+     "steps": [
+      {
+       "text": "Any three of the sensing principles are accepted."
+      }
+     ],
+     "answer": "deformation-based, resistive-based, capacitive-based",
+     "why": "The others are optical, magnetic and mechanical.",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o12",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: These 3-D laser-scanners used in autonomous vehicles are called ____.",
+     "steps": [
+      {
+       "text": "LiDAR stands for light detection and ranging. It scans the laser beam to build a 3-D picture of the surroundings."
+      }
+     ],
+     "answer": "LiDAR",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o13",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: In robotics, the Degrees of Freedom (DOF) is ____.",
+     "steps": [
+      {
+       "text": "In a serial arm it usually equals the number of joints."
+      }
+     ],
+     "answer": "the number of independent motions a device can make",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o14",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Explain the operation of the tachometer.",
+     "steps": [
+      {
+       "text": "It is a small electric generator joined to the rotating shaft."
+      },
+      {
+       "text": "When the shaft turns, it generates a voltage that is proportional to the angular velocity of the rotor. Measuring the voltage gives the speed."
+      },
+      {
+       "text": "It can be of the DC type or the AC type."
+      }
+     ],
+     "group": "Q3.1"
+    },
+    {
+     "kind": "open",
+     "id": "o15",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Explain the operation of the infrared sensor.",
+     "steps": [
+      {
+       "text": "An LED sends out infrared light, which is reflected by the object and falls on a detector array."
+      },
+      {
+       "text": "The angle of the returning light, and so the place where it falls on the array, depends on the distance. This is triangulation."
+      },
+      {
+       "text": "It does not use the time-of-flight principle, because light is too fast to time in a cheap circuit."
+      }
+     ],
+     "group": "Q3.2"
+    },
+    {
+     "kind": "open",
+     "id": "o5",
+     "lecture": "l4",
+     "style": "written",
+     "text": "What are the limitations (main problems) of sonar sensors in robotics?",
+     "steps": [
+      {
+       "text": "Reflections: if the signal bounces off a wall at an angle, the pulse takes a longer path and the obstacle seems farther away than it is."
+      },
+      {
+       "text": "Interference (crosstalk): when several sonar sensors work together, one can receive the echo of another and give a wrong distance."
+      }
+     ],
+     "why": "Other limits in the book: a wide beam, soft targets that absorb sound, and a speed of sound that changes with temperature.",
+     "group": "Q3.3"
+    },
+    {
+     "kind": "open",
+     "id": "o16",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Write three differences between the two types of proximity switches.",
+     "steps": [
+      {
+       "text": "The two most used types are inductive and capacitive.",
+       "table": {
+        "head": [
+         "Point",
+         "Inductive",
+         "Capacitive"
+        ],
+        "rows": [
+         [
+          "Works by",
+          "Variation of magnetic inductance",
+          "Variation of capacitance"
+         ],
+         [
+          "Detects",
+          "Metal (conductive) objects only",
+          "Metallic and non-metallic objects, and liquids"
+         ],
+         [
+          "Sensing part",
+          "A coil that makes an electromagnetic field",
+          "One plate of a capacitor"
+         ],
+         [
+          "Affected by",
+          "The kind of metal",
+          "Moisture and mounting conditions"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q3.4"
+    },
+    {
+     "kind": "open",
+     "id": "o17",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Explain how the “gear shaped toothed” stepper motor works.",
+     "steps": [
+      {
+       "text": "A simple stepper with a magnet and four coils has steps of 90°, which is not smooth."
+      },
+      {
+       "text": "So the magnet in the centre is replaced by a gear-shaped toothed steel disc, with four toothed electromagnets around it."
+      },
+      {
+       "text": "When one electromagnet is energized, the nearest teeth of the disc line up with its teeth. They are then slightly out of line with the next electromagnet."
+      },
+      {
+       "text": "Turning that one off and the next one on moves the disc by a small angle to line up again. Repeating the sequence turns the shaft in small, smooth steps."
+      }
+     ],
+     "group": "Q3.5"
+    },
+    {
+     "kind": "open",
+     "id": "o18",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Write three differences between the DC motor and the servo motor.",
+     "steps": [
+      {
+       "text": "The differences:",
+       "table": {
+        "head": [
+         "Point",
+         "DC motor",
+         "Servo motor"
+        ],
+        "rows": [
+         [
+          "Control",
+          "Open loop: no position feedback",
+          "Closed loop: position feedback from a potentiometer"
+         ],
+         [
+          "Rotation",
+          "Continuous",
+          "Limited, 90° to 180° for most"
+         ],
+         [
+          "Wires",
+          "Two (supply only)",
+          "Three (0 V, 5 V, signal)"
+         ],
+         [
+          "Best for",
+          "Driving wheels",
+          "Robot arm joints and precise positions"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q3.6"
+    },
+    {
+     "kind": "open",
+     "id": "o57",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 30°, θ₂ = 60°, the length of the 1st link = 2 and the length of the 2nd link = 4 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "30°",
+          "0",
+          "2",
+          "0"
+         ],
+         [
+          "2",
+          "60°",
+          "0",
+          "4",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "1.732"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "2"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "3.464"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 90°, so x = 2·cos 30° + 4·cos 90° = 1.732 + 0 = 1.732 and y = 2·sin 30° + 4·sin 90° = 1 + 4 = 5.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0",
+          "−1",
+          "0",
+          "1.732"
+         ],
+         [
+          "1",
+          "0",
+          "0",
+          "5"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (1.732, 5, 0), rotated 90° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "Q4a"
+    },
+    {
+     "kind": "open",
+     "id": "o62",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (10 units) in X_A and translated (4 units) in Y_A. Find ᴮP, where ᴬP = [10 7 3]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [10 4 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [10 − 10, 7 − 4, 3 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [0 3 3]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q4b"
+    },
+    {
+     "kind": "open",
+     "id": "o66",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-a.png",
+     "alt": "Arm with a revolute base, a vertical prismatic joint and a horizontal prismatic joint",
+     "steps": [
+      {
+       "text": "The arm is cylindrical (RPP): joint 1 turns about the vertical column, joint 2 slides up and down, joint 3 slides out horizontally."
+      },
+      {
+       "text": "Z axes: Z₀ along the axis of joint 1 (vertical), Z₁ along the slide of joint 2 (vertical), Z₂ along the slide of joint 3 (horizontal), Z₃ parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ and Z₁ are on the same line, so α₁ = 0 and a₁ = 0. Z₁ and Z₂ meet at 90°, so a₂ = 0 and α₂ = −90°. Z₂ and Z₃ are parallel, so α₃ = 0."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rpp.png",
+       "alt": "Frames 0 to 3 on the cylindrical arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "0",
+          "0"
+         ],
+         [
+          "2",
+          "P",
+          "0",
+          "d₂*",
+          "0",
+          "−90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "This is Example 9.2 in the course book. If you put the origin of frame 1 at a fixed height on the column, d₁ is that height, not 0. The sign of α₂ depends on the direction you choose for X₂.",
+     "group": "Q5a"
+    },
+    {
+     "kind": "open",
+     "id": "o67",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-b.png",
+     "alt": "Planar arm with two revolute joints and a sliding second link",
+     "steps": [
+      {
+       "text": "Joints 1 and 2 are revolute with parallel axes out of the page, and joint 3 is prismatic along the second link (RRP, planar)."
+      },
+      {
+       "text": "Z₀ and Z₁ point out of the page at the two pivots. Z₂ points along the second link, the direction of the slide. Z₃ is parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 on the planar RRP arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "X₂ is perpendicular to the second link, so θ₂ is the elbow angle plus 90°. If you point X₂ the other way, α₂ becomes −90°.",
+     "group": "Q5b"
+    },
+    {
+     "kind": "open",
+     "id": "o70",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the D-H parameters table for this robot arm. Show all the frames on the arm.",
+     "image": "/qa/robotics/final-drill/arm-3r.png",
+     "alt": "Arm with a vertical revolute base and two more revolute joints",
+     "steps": [
+      {
+       "text": "An articulated arm with three revolute joints: the base turns about the vertical, and the shoulder and elbow turn about horizontal parallel axes."
+      },
+      {
+       "text": "Z₀ is vertical along joint 1. Z₁ and Z₂ are horizontal, along joints 2 and 3. Z₃ is parallel to Z₂ at the hand."
+      },
+      {
+       "text": "Z₀ and Z₁ meet at 90°, so a₁ = 0 and α₁ = 90°, and d₁ is the height L₁ of the shoulder. Z₁ ∥ Z₂ ∥ Z₃, so α₂ = α₃ = 0, d₂ = d₃ = 0, and a₂ and a₃ are the two link lengths."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-3r.png",
+       "alt": "Frames 0 to 3 on the articulated arm"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "L₁",
+          "0",
+          "90°"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "L₂",
+          "0"
+         ],
+         [
+          "3",
+          "R",
+          "θ₃*",
+          "0",
+          "L₃",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "If you point Z₁ the other way (into the page), α₁ becomes −90°. Both are accepted when the drawing matches the table.",
+     "group": "Q5c"
+    }
+   ]
+  },
+  {
+   "id": "f23",
+   "tag": "Final Jan 2023",
+   "name": "Dr. Mahmoud",
+   "scope": "22 Jan 2023 · AI · 2 hours · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t17",
+     "lecture": "l4",
+     "group": "Q1 · 1",
+     "text": "Encoders are able to provide a motion control system with feedback information concerning position or distance, rotation speed or velocity, and direction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "An encoder turns motion into digital pulses that give position, velocity and direction."
+    },
+    {
+     "kind": "mcq",
+     "id": "t19",
+     "lecture": "l4",
+     "group": "Q1 · 2",
+     "text": "In sonar sensors, the measured time-of-flight is proportional to twice the distance of the nearest obstacle in the sensor cone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The pulse travels to the obstacle and back, so d = v·t ÷ 2."
+    },
+    {
+     "kind": "mcq",
+     "id": "t20",
+     "lecture": "l3",
+     "group": "Q1 · 3",
+     "text": "The operation of capacitive proximity switches is based on the variation of the magnetic inductance.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "It is based on the variation of capacitance. Magnetic inductance is the principle of the inductive switch."
+    },
+    {
+     "kind": "mcq",
+     "id": "t21",
+     "lecture": "mot",
+     "group": "Q1 · 4",
+     "text": "In a DC motor, the torque is in general proportional to the current.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "τ = K·i, where K is the motor's torque constant."
+    },
+    {
+     "kind": "mcq",
+     "id": "t22",
+     "lecture": "mot",
+     "group": "Q1 · 5",
+     "text": "The stepper motor has 6 wires that will connect to the microcontroller board.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Two wires are for 0 V and 5 V, and four energize the coils in sequence."
+    },
+    {
+     "kind": "mcq",
+     "id": "t23",
+     "lecture": "mot",
+     "group": "Q1 · 6",
+     "text": "Stepper motor has a feedback position control, so it is an example of closed loop control.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The stepper is open loop. The servo motor has position feedback, so it is the closed-loop one."
+    },
+    {
+     "kind": "mcq",
+     "id": "t24",
+     "lecture": "l3",
+     "group": "Q1 · 7",
+     "text": "In a diffuse-reflective photoelectric switch, the emitter and receiver are embedded in the same housing unit.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The light is reflected by the object itself, so both parts sit in one housing."
+    },
+    {
+     "kind": "open",
+     "id": "o19",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: A/An ____ detects changes in angular or linear displacement from some datum position, while a/an ____ gives the actual angular or linear position.",
+     "steps": [
+      {
+       "text": "The word \"changes\" points to incremental, and \"actual\" points to absolute."
+      }
+     ],
+     "answer": "incremental encoder, absolute encoder",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o12",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: These 3-D laser-scanners used in autonomous vehicles are called ____.",
+     "steps": [
+      {
+       "text": "LiDAR stands for light detection and ranging. It scans the laser beam to build a 3-D picture of the surroundings."
+      }
+     ],
+     "answer": "LiDAR",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o20",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: ____ is a variable resistor that changes based on the light.",
+     "steps": [
+      {
+       "text": "Brighter light gives lower resistance."
+      }
+     ],
+     "answer": "Light sensor (light-dependent resistor, photocell)",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o21",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: The ____ is monitored by the control circuit ensuring that the servo is in the correct position.",
+     "steps": [
+      {
+       "text": "The potentiometer turns with the output shaft, so its resistance tells the position."
+      }
+     ],
+     "answer": "potentiometer (its resistance)",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o13",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: In robotics, the Degrees of Freedom (DOF) is ____.",
+     "steps": [
+      {
+       "text": "In a serial arm it usually equals the number of joints."
+      }
+     ],
+     "answer": "the number of independent motions a device can make",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 5"
+    },
+    {
+     "kind": "mcq",
+     "id": "m11",
+     "lecture": "mot",
+     "group": "Q3 · 1",
+     "text": "____ are suitable for driving wheels in mobile robots.",
+     "options": [
+      "Servo motors",
+      "DC motor",
+      "Stepper motor"
+     ],
+     "answer": 1,
+     "why": "Wheels need continuous rotation, which DC motors give. Servos are limited to a part of a turn."
+    },
+    {
+     "kind": "mcq",
+     "id": "m12",
+     "lecture": "l3",
+     "group": "Q3 · 2",
+     "text": "In a capacitive proximity switch, the capacitance of a pair of plates separated by some distance depends on the separation: the smaller the separation, ____ the capacitance.",
+     "options": [
+      "the same",
+      "the smaller",
+      "the higher"
+     ],
+     "answer": 2,
+     "why": "Capacitance rises as the plates come closer together."
+    },
+    {
+     "kind": "mcq",
+     "id": "m13",
+     "lecture": "l3",
+     "group": "Q3 · 3",
+     "text": "The operation of ____ proximity switches is based on the variation of the magnetic inductance.",
+     "options": [
+      "capacitive",
+      "inductive",
+      "magnetic"
+     ],
+     "answer": 1,
+     "why": "Inductive: inductance. Capacitive: capacitance. Magnetic: magnetic flow (flux)."
+    },
+    {
+     "kind": "mcq",
+     "id": "m14",
+     "lecture": "mot",
+     "group": "Q3 · 4",
+     "text": "____ has a feedback position control, so it is an example of closed loop control.",
+     "options": [
+      "DC motor",
+      "Stepper motor",
+      "Servo motor"
+     ],
+     "answer": 2,
+     "why": "The potentiometer inside the servo feeds the position back to the control circuit."
+    },
+    {
+     "kind": "mcq",
+     "id": "m15",
+     "lecture": "l2",
+     "group": "Q3 · 5",
+     "text": "____: receives its data from the computer and controls the motion of the actuators.",
+     "options": [
+      "Sensor",
+      "Controller",
+      "Software"
+     ],
+     "answer": 1,
+     "why": "The controller receives its data from the computer and controls the motion of the actuators."
+    },
+    {
+     "kind": "mcq",
+     "id": "m16",
+     "lecture": "l3",
+     "group": "Q3 · 6",
+     "text": "____ photoelectric switch has the advantage of a longer sensing distance, in comparison to other types of photoelectric switches.",
+     "options": [
+      "Through-beam",
+      "Retro-reflective",
+      "Diffuse-reflective"
+     ],
+     "answer": 0,
+     "why": "The beam crosses the distance only once and goes straight into the receiver."
+    },
+    {
+     "kind": "open",
+     "id": "o22",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: Encoders are specific sensors that generate “sinusoidal waves” in response to a wide range of motion tasks.",
+     "steps": [
+      {
+       "text": "An encoder has a digital output."
+      }
+     ],
+     "answer": "digital signals (pulses)",
+     "group": "Q4 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o23",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Correct the underlined word: The “velocity” of a DC motor can be changed by reversing the polarity of the motor supply voltage.",
+     "steps": [
+      {
+       "text": "Reversing the supply reverses the current, so the motor turns the other way."
+      }
+     ],
+     "answer": "direction (of rotation)",
+     "group": "Q4 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o24",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Correct the underlined word: “End-effectors” are the muscles of the manipulators.",
+     "steps": [
+      {
+       "text": "Actuators are motors, and pneumatic or hydraulic devices. They move the joints."
+      }
+     ],
+     "answer": "Actuators",
+     "group": "Q4 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o25",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: In “resistive-based” tactile sensors, the material surface deforms (changes length) when it is subjected to external forces.",
+     "steps": [
+      {
+       "text": "A change of length is a deformation, measured with strain gauges."
+      }
+     ],
+     "answer": "deformation-based",
+     "group": "Q4 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o26",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Correct the underlined word: The “DC motor” is controlled by the sequential turning on and off of these coils.",
+     "steps": [
+      {
+       "text": "The coils of a stepper are energized one after the other."
+      }
+     ],
+     "answer": "Stepper motor",
+     "group": "Q4 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o27",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Correct the underlined words: The term “proximity switch” is used for a switch which is used to detect the presence or passage of a moving part. It can be actuated by a cam, roller or lever.",
+     "steps": [
+      {
+       "text": "A cam, roller or lever means mechanical contact. A proximity switch has no contact."
+      }
+     ],
+     "answer": "limit switch",
+     "group": "Q4 · 6"
+    },
+    {
+     "kind": "open",
+     "id": "o58",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 45°, θ₂ = 30°, the length of the 1st link = 3 and the length of the 2nd link = 6 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "45°",
+          "0",
+          "3",
+          "0"
+         ],
+         [
+          "2",
+          "30°",
+          "0",
+          "6",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.707",
+          "−0.707",
+          "0",
+          "2.121"
+         ],
+         [
+          "0.707",
+          "0.707",
+          "0",
+          "2.121"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "5.196"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "3"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 75°, so x = 3·cos 45° + 6·cos 75° = 2.121 + 1.553 = 3.674 and y = 3·sin 45° + 6·sin 75° = 2.121 + 5.796 = 7.917.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0.259",
+          "−0.966",
+          "0",
+          "3.674"
+         ],
+         [
+          "0.966",
+          "0.259",
+          "0",
+          "7.917"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (3.674, 7.917, 0), rotated 75° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "No. 5"
+    },
+    {
+     "kind": "open",
+     "id": "o62",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (10 units) in X_A and translated (4 units) in Y_A. Find ᴮP, where ᴬP = [10 7 3]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [10 4 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [10 − 10, 7 − 4, 3 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [0 3 3]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q6a"
+    },
+    {
+     "kind": "open",
+     "id": "o68",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the DH parameters table for the robot arm in the figure. The frames are already marked.",
+     "image": "/qa/robotics/final-drill/arm-frames.png",
+     "alt": "Robot arm with frames 0 to 3 marked",
+     "steps": [
+      {
+       "text": "Read the frames: Z₀ and Z₁ come out of the page (from X and Y with the right-hand rule), Z₂ and Z₃ point along the second link."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 redrawn"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "It is the same arm as (b) in the later finals. θ₂ goes from X₁ to X₂, so it is the elbow angle plus 90°.",
+     "group": "Q6b"
+    },
+    {
+     "kind": "open",
+     "id": "o71",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "A robot manipulator is described by the parameters given in the table. Draw the coordinate frames.",
+     "given": [
+      {
+       "head": [
+        "Joint i",
+        "θᵢ (deg)",
+        "dᵢ (cm)",
+        "αᵢ (deg)",
+        "aᵢ (cm)"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "11",
+         "−90",
+         "0"
+        ],
+        [
+         "2",
+         "0",
+         "0",
+         "0",
+         "9"
+        ],
+        [
+         "3",
+         "−90",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "text": "For each row, start from the last frame: turn by θ about Z, move d along Z, move a along the new X, then turn by α about the new X."
+      },
+      {
+       "text": "Row 1: move 11 up along Z₀, then turn −90° about X. X₁ ∥ X₀, Z₁ is horizontal (along +Y₀), and Y₁ points down."
+      },
+      {
+       "text": "Row 2: move 9 along X₁. No turning, so frame 2 is parallel to frame 1."
+      },
+      {
+       "text": "Row 3: turn −90° about Z₂. The origin does not move, X₃ points up and Y₃ points along X₂. In the drawing frame 3 is moved aside to make it clear."
+      },
+      {
+       "text": "The drawing.",
+       "image": "/qa/robotics/final-drill/frames-t23.png",
+       "alt": "The four coordinate frames"
+      },
+      {
+       "text": "Origins and axis directions, seen from frame 0.",
+       "table": {
+        "head": [
+         "Frame",
+         "Origin (cm)",
+         "X",
+         "Y",
+         "Z"
+        ],
+        "rows": [
+         [
+          "0",
+          "(0, 0, 0)",
+          "+x₀",
+          "+y₀",
+          "+z₀"
+         ],
+         [
+          "1",
+          "(0, 0, 11)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "2",
+          "(9, 0, 11)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "3",
+          "(9, 0, 11)",
+          "+z₀",
+          "+x₀",
+          "+y₀"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q6c"
+    }
+   ]
+  },
+  {
+   "id": "f22s",
+   "tag": "Final Jun 2022",
+   "name": "2nd term",
+   "scope": "22 Jun 2022 · AI · 2 hours · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t18",
+     "lecture": "l2",
+     "group": "Q1 · 1",
+     "text": "End-effectors are the muscles of the manipulators.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The actuators are the muscles. The end effector is the hand or tool."
+    },
+    {
+     "kind": "mcq",
+     "id": "t17",
+     "lecture": "l4",
+     "group": "Q1 · 2",
+     "text": "Encoders are able to provide a motion control system with feedback information concerning position or distance, rotation speed or velocity, and direction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "An encoder turns motion into digital pulses that give position, velocity and direction."
+    },
+    {
+     "kind": "mcq",
+     "id": "t26",
+     "lecture": "l2",
+     "group": "Q1 · 3",
+     "text": "Sensor: receives its data from the computer and controls the motion of the actuators.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is the controller. A sensor collects information about the environment and the robot."
+    },
+    {
+     "kind": "mcq",
+     "id": "t19",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "In sonar sensors, the measured time-of-flight is proportional to twice the distance of the nearest obstacle in the sensor cone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The pulse travels to the obstacle and back, so d = v·t ÷ 2."
+    },
+    {
+     "kind": "mcq",
+     "id": "t27",
+     "lecture": "l4",
+     "group": "Q1 · 5",
+     "text": "The possibility of the laser sensors is to compute light-wave phase shift by analyzing the incoming light and comparing it to a reference signal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Phase shift is the second way a laser sensor can measure distance, after time of flight."
+    },
+    {
+     "kind": "mcq",
+     "id": "t16",
+     "lecture": "mot",
+     "group": "Q1 · 6",
+     "text": "The DC motor is controlled by the sequential turning on and off of these coils.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That describes the stepper motor."
+    },
+    {
+     "kind": "open",
+     "id": "o19",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: A/An ____ detects changes in angular or linear displacement from some datum position, while a/an ____ gives the actual angular or linear position.",
+     "steps": [
+      {
+       "text": "The word \"changes\" points to incremental, and \"actual\" points to absolute."
+      }
+     ],
+     "answer": "incremental encoder, absolute encoder",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o12",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: These 3-D laser-scanners used in autonomous vehicles are called ____.",
+     "steps": [
+      {
+       "text": "LiDAR stands for light detection and ranging. It scans the laser beam to build a 3-D picture of the surroundings."
+      }
+     ],
+     "answer": "LiDAR",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o29",
+     "lecture": "l4",
+     "style": "problem",
+     "text": "Complete: An absolute encoder with 10 tracks: the number of positions that can be detected is ____, and the resolution is ____°.",
+     "steps": [
+      {
+       "text": "10 tracks give 10 bits, so the number of positions is 2¹⁰ = 1024."
+      },
+      {
+       "text": "Resolution = 360° ÷ 1024 = 0.3516°."
+      }
+     ],
+     "answer": "1024 positions, 0.35°",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o31",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: The “Light On” operation means ____.",
+     "steps": [
+      {
+       "text": "The opposite is Dark On, energized when the beam is interrupted."
+      }
+     ],
+     "answer": "the switch is energized when the beam of light reaches the receiver",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "mcq",
+     "id": "m17",
+     "lecture": "l4",
+     "group": "Q3 · 1",
+     "text": "____ can be divided into direct current (DC) and alternate current (AC) types.",
+     "options": [
+      "Tachometers",
+      "Infrared sensors",
+      "Laser sensors"
+     ],
+     "answer": 0,
+     "why": "A tachometer is a small generator, and it can be of the DC or the AC type."
+    },
+    {
+     "kind": "mcq",
+     "id": "m12",
+     "lecture": "l3",
+     "group": "Q3 · 2",
+     "text": "In a capacitive proximity switch, the capacitance of a pair of plates separated by some distance depends on the separation: the smaller the separation, ____ the capacitance.",
+     "options": [
+      "the same",
+      "the smaller",
+      "the higher"
+     ],
+     "answer": 2,
+     "why": "Capacitance rises as the plates come closer together."
+    },
+    {
+     "kind": "mcq",
+     "id": "m16",
+     "lecture": "l3",
+     "group": "Q3 · 3",
+     "text": "____ photoelectric switch has the advantage of a longer sensing distance, in comparison to other types of photoelectric switches.",
+     "options": [
+      "Through-beam",
+      "Retro-reflective",
+      "Diffuse-reflective"
+     ],
+     "answer": 0,
+     "why": "The beam crosses the distance only once and goes straight into the receiver."
+    },
+    {
+     "kind": "mcq",
+     "id": "m11",
+     "lecture": "mot",
+     "group": "Q3 · 4",
+     "text": "____ are suitable for driving wheels in mobile robots.",
+     "options": [
+      "Servo motors",
+      "DC motor",
+      "Stepper motor"
+     ],
+     "answer": 1,
+     "why": "Wheels need continuous rotation, which DC motors give. Servos are limited to a part of a turn."
+    },
+    {
+     "kind": "mcq",
+     "id": "m13",
+     "lecture": "l3",
+     "group": "Q3 · 5",
+     "text": "The operation of ____ proximity switches is based on the variation of the magnetic inductance.",
+     "options": [
+      "capacitive",
+      "inductive",
+      "magnetic"
+     ],
+     "answer": 1,
+     "why": "Inductive: inductance. Capacitive: capacitance. Magnetic: magnetic flow (flux)."
+    },
+    {
+     "kind": "mcq",
+     "id": "m18",
+     "lecture": "l4",
+     "group": "Q3 · 6",
+     "text": "In an incremental encoder, ____ resolution is achieved when both rising and falling edges are counted from one channel.",
+     "options": [
+      "Single",
+      "Double",
+      "Quadruple"
+     ],
+     "answer": 1,
+     "why": "Both edges of one channel: double. Rising edges of one channel: single. Both edges of both channels: quadruple."
+    },
+    {
+     "kind": "open",
+     "id": "o25",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: In “resistive-based” tactile sensors, the material surface deforms (changes length) when it is subjected to external forces.",
+     "steps": [
+      {
+       "text": "A change of length is a deformation, measured with strain gauges."
+      }
+     ],
+     "answer": "deformation-based",
+     "group": "Q4 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o22",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: Encoders are specific sensors that generate “sinusoidal waves” in response to a wide range of motion tasks.",
+     "steps": [
+      {
+       "text": "An encoder has a digital output."
+      }
+     ],
+     "answer": "digital signals (pulses)",
+     "group": "Q4 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o27",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Correct the underlined words: The term “proximity switch” is used for a switch which is used to detect the presence or passage of a moving part. It can be actuated by a cam, roller or lever.",
+     "steps": [
+      {
+       "text": "A cam, roller or lever means mechanical contact. A proximity switch has no contact."
+      }
+     ],
+     "answer": "limit switch",
+     "group": "Q4 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o23",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Correct the underlined word: The “velocity” of a DC motor can be changed by reversing the polarity of the motor supply voltage.",
+     "steps": [
+      {
+       "text": "Reversing the supply reverses the current, so the motor turns the other way."
+      }
+     ],
+     "answer": "direction (of rotation)",
+     "group": "Q4 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o28",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: In an incremental encoder, “Single” resolution is achieved when both rising and falling edges are counted from both channels.",
+     "steps": [
+      {
+       "text": "Two edges × two channels = four counts per period."
+      }
+     ],
+     "answer": "Quadruple",
+     "group": "Q4 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o59",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 45°, θ₂ = 60°, the length of the 1st link = 1 and the length of the 2nd link = 3 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "45°",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "2",
+          "60°",
+          "0",
+          "3",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.707",
+          "−0.707",
+          "0",
+          "0.707"
+         ],
+         [
+          "0.707",
+          "0.707",
+          "0",
+          "0.707"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "1.5"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "2.598"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 105°, so x = 1·cos 45° + 3·cos 105° = 0.707 − 0.776 = −0.069 and y = 1·sin 45° + 3·sin 105° = 0.707 + 2.898 = 3.605.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "−0.259",
+          "−0.966",
+          "0",
+          "−0.069"
+         ],
+         [
+          "0.966",
+          "−0.259",
+          "0",
+          "3.605"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (−0.069, 3.605, 0), rotated 105° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "No. 5"
+    },
+    {
+     "kind": "open",
+     "id": "o62",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (10 units) in X_A and translated (4 units) in Y_A. Find ᴮP, where ᴬP = [10 7 3]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [10 4 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [10 − 10, 7 − 4, 3 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [0 3 3]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q6a"
+    },
+    {
+     "kind": "open",
+     "id": "o68",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the DH parameters table for the robot arm in the figure. The frames are already marked.",
+     "image": "/qa/robotics/final-drill/arm-frames.png",
+     "alt": "Robot arm with frames 0 to 3 marked",
+     "steps": [
+      {
+       "text": "Read the frames: Z₀ and Z₁ come out of the page (from X and Y with the right-hand rule), Z₂ and Z₃ point along the second link."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 redrawn"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "It is the same arm as (b) in the later finals. θ₂ goes from X₁ to X₂, so it is the elbow angle plus 90°.",
+     "group": "Q6b"
+    },
+    {
+     "kind": "open",
+     "id": "o72",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "A robot manipulator is described by the parameters given in the table. Draw the coordinate frames.",
+     "given": [
+      {
+       "head": [
+        "Joint i",
+        "θᵢ (deg)",
+        "dᵢ (cm)",
+        "αᵢ (deg)",
+        "aᵢ (cm)"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "11",
+         "−90",
+         "0"
+        ],
+        [
+         "2",
+         "0",
+         "0",
+         "0",
+         "9"
+        ],
+        [
+         "3",
+         "0",
+         "0",
+         "0",
+         "5"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "text": "For each row, start from the last frame: turn by θ about Z, move d along Z, move a along the new X, then turn by α about the new X."
+      },
+      {
+       "text": "Row 1: move 11 up along Z₀, then turn −90° about X. X₁ ∥ X₀, Z₁ is horizontal (along +Y₀), and Y₁ points down."
+      },
+      {
+       "text": "Row 2: move 9 along X₁. No turning, so frame 2 is parallel to frame 1."
+      },
+      {
+       "text": "Row 3: move 5 along X₂. Frame 3 is parallel to frame 2."
+      },
+      {
+       "text": "The drawing.",
+       "image": "/qa/robotics/final-drill/frames-t22s.png",
+       "alt": "The four coordinate frames"
+      },
+      {
+       "text": "Origins and axis directions, seen from frame 0.",
+       "table": {
+        "head": [
+         "Frame",
+         "Origin (cm)",
+         "X",
+         "Y",
+         "Z"
+        ],
+        "rows": [
+         [
+          "0",
+          "(0, 0, 0)",
+          "+x₀",
+          "+y₀",
+          "+z₀"
+         ],
+         [
+          "1",
+          "(0, 0, 11)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "2",
+          "(9, 0, 11)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "3",
+          "(14, 0, 11)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q6c"
+    }
+   ]
+  },
+  {
+   "id": "f22w",
+   "tag": "Final Jan 2022",
+   "name": "General major",
+   "scope": "26 Jan 2022 · 2 hours · 50 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t17",
+     "lecture": "l4",
+     "group": "Q1 · 1",
+     "text": "Encoders are able to provide a motion control system with feedback information concerning position or distance, rotation speed or velocity, and direction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "An encoder turns motion into digital pulses that give position, velocity and direction."
+    },
+    {
+     "kind": "mcq",
+     "id": "t15",
+     "lecture": "mot",
+     "group": "Q1 · 2",
+     "text": "Servo motors are suitable for driving wheels in mobile robots.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A servo turns only through a limited range (90° to 180° for most), so it cannot rotate continuously. DC motors drive wheels."
+    },
+    {
+     "kind": "mcq",
+     "id": "t19",
+     "lecture": "l4",
+     "group": "Q1 · 3",
+     "text": "In sonar sensors, the measured time-of-flight is proportional to twice the distance of the nearest obstacle in the sensor cone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The pulse travels to the obstacle and back, so d = v·t ÷ 2."
+    },
+    {
+     "kind": "mcq",
+     "id": "t27",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "The possibility of the laser sensors is to compute light-wave phase shift by analyzing the incoming light and comparing it to a reference signal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Phase shift is the second way a laser sensor can measure distance, after time of flight."
+    },
+    {
+     "kind": "mcq",
+     "id": "t20",
+     "lecture": "l3",
+     "group": "Q1 · 5",
+     "text": "The operation of capacitive proximity switches is based on the variation of the magnetic inductance.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "It is based on the variation of capacitance. Magnetic inductance is the principle of the inductive switch."
+    },
+    {
+     "kind": "mcq",
+     "id": "t14",
+     "lecture": "mot",
+     "group": "Q1 · 6",
+     "text": "The velocity of a DC motor can be changed by reversing the polarity of the motor supply voltage.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Reversing the polarity changes the direction of rotation. The velocity changes with the value of the voltage."
+    },
+    {
+     "kind": "open",
+     "id": "o19",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: A/An ____ detects changes in angular or linear displacement from some datum position, while a/an ____ gives the actual angular or linear position.",
+     "steps": [
+      {
+       "text": "The word \"changes\" points to incremental, and \"actual\" points to absolute."
+      }
+     ],
+     "answer": "incremental encoder, absolute encoder",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o12",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: These 3-D laser-scanners used in autonomous vehicles are called ____.",
+     "steps": [
+      {
+       "text": "LiDAR stands for light detection and ranging. It scans the laser beam to build a 3-D picture of the surroundings."
+      }
+     ],
+     "answer": "LiDAR",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o10",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: The number of degrees that a stepper motor turns with each pulse is called the ____.",
+     "steps": [
+      {
+       "text": "For example, a step angle of 1.8° gives 360 ÷ 1.8 = 200 steps per revolution."
+      }
+     ],
+     "answer": "step angle",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o20",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: ____ is a variable resistor that changes based on the light.",
+     "steps": [
+      {
+       "text": "Brighter light gives lower resistance."
+      }
+     ],
+     "answer": "Light sensor (light-dependent resistor, photocell)",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o30",
+     "lecture": "l4",
+     "style": "problem",
+     "text": "Complete: An absolute encoder with 6 tracks: the number of positions that can be detected is ____, and the resolution is ____°.",
+     "steps": [
+      {
+       "text": "6 tracks give 6 bits, so the number of positions is 2⁶ = 64."
+      },
+      {
+       "text": "Resolution = 360° ÷ 64 = 5.625°."
+      }
+     ],
+     "answer": "64 positions, 5.625°",
+     "group": "Q2 · 5"
+    },
+    {
+     "kind": "mcq",
+     "id": "m14",
+     "lecture": "mot",
+     "group": "Q3 · 1",
+     "text": "____ has a feedback position control, so it is an example of closed loop control.",
+     "options": [
+      "DC motor",
+      "Stepper motor",
+      "Servo motor"
+     ],
+     "answer": 2,
+     "why": "The potentiometer inside the servo feeds the position back to the control circuit."
+    },
+    {
+     "kind": "mcq",
+     "id": "m17",
+     "lecture": "l4",
+     "group": "Q3 · 2",
+     "text": "____ can be divided into direct current (DC) and alternate current (AC) types.",
+     "options": [
+      "Tachometers",
+      "Infrared sensors",
+      "Laser sensors"
+     ],
+     "answer": 0,
+     "why": "A tachometer is a small generator, and it can be of the DC or the AC type."
+    },
+    {
+     "kind": "mcq",
+     "id": "m12",
+     "lecture": "l3",
+     "group": "Q3 · 3",
+     "text": "In a capacitive proximity switch, the capacitance of a pair of plates separated by some distance depends on the separation: the smaller the separation, ____ the capacitance.",
+     "options": [
+      "the same",
+      "the smaller",
+      "the higher"
+     ],
+     "answer": 2,
+     "why": "Capacitance rises as the plates come closer together."
+    },
+    {
+     "kind": "mcq",
+     "id": "m19",
+     "lecture": "l4",
+     "group": "Q3 · 4",
+     "text": "In an incremental encoder, ____ resolution is achieved when both rising and falling edges are counted from both channels.",
+     "options": [
+      "Single",
+      "Double",
+      "Quadruple"
+     ],
+     "answer": 2,
+     "why": "Both edges of both channels: quadruple, which gives four counts per period."
+    },
+    {
+     "kind": "mcq",
+     "id": "m15",
+     "lecture": "l2",
+     "group": "Q3 · 5",
+     "text": "____: receives its data from the computer and controls the motion of the actuators.",
+     "options": [
+      "Sensor",
+      "Controller",
+      "Software"
+     ],
+     "answer": 1,
+     "why": "The controller receives its data from the computer and controls the motion of the actuators."
+    },
+    {
+     "kind": "mcq",
+     "id": "m16",
+     "lecture": "l3",
+     "group": "Q3 · 6",
+     "text": "____ photoelectric switch has the advantage of a longer sensing distance, in comparison to other types of photoelectric switches.",
+     "options": [
+      "Through-beam",
+      "Retro-reflective",
+      "Diffuse-reflective"
+     ],
+     "answer": 0,
+     "why": "The beam crosses the distance only once and goes straight into the receiver."
+    },
+    {
+     "kind": "open",
+     "id": "o24",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Correct the underlined word: “End-effectors” are the muscles of the manipulators.",
+     "steps": [
+      {
+       "text": "Actuators are motors, and pneumatic or hydraulic devices. They move the joints."
+      }
+     ],
+     "answer": "Actuators",
+     "group": "Q4 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o25",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: In “resistive-based” tactile sensors, the material surface deforms (changes length) when it is subjected to external forces.",
+     "steps": [
+      {
+       "text": "A change of length is a deformation, measured with strain gauges."
+      }
+     ],
+     "answer": "deformation-based",
+     "group": "Q4 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o26",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Correct the underlined word: The “DC motor” is controlled by the sequential turning on and off of these coils.",
+     "steps": [
+      {
+       "text": "The coils of a stepper are energized one after the other."
+      }
+     ],
+     "answer": "Stepper motor",
+     "group": "Q4 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o22",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Correct the underlined word: Encoders are specific sensors that generate “sinusoidal waves” in response to a wide range of motion tasks.",
+     "steps": [
+      {
+       "text": "An encoder has a digital output."
+      }
+     ],
+     "answer": "digital signals (pulses)",
+     "group": "Q4 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o27",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Correct the underlined words: The term “proximity switch” is used for a switch which is used to detect the presence or passage of a moving part. It can be actuated by a cam, roller or lever.",
+     "steps": [
+      {
+       "text": "A cam, roller or lever means mechanical contact. A proximity switch has no contact."
+      }
+     ],
+     "answer": "limit switch",
+     "group": "Q4 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o57",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 30°, θ₂ = 60°, the length of the 1st link = 2 and the length of the 2nd link = 4 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "30°",
+          "0",
+          "2",
+          "0"
+         ],
+         [
+          "2",
+          "60°",
+          "0",
+          "4",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "1.732"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "1"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "2"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "3.464"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 90°, so x = 2·cos 30° + 4·cos 90° = 1.732 + 0 = 1.732 and y = 2·sin 30° + 4·sin 90° = 1 + 4 = 5.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0",
+          "−1",
+          "0",
+          "1.732"
+         ],
+         [
+          "1",
+          "0",
+          "0",
+          "5"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (1.732, 5, 0), rotated 90° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "No. 5"
+    },
+    {
+     "kind": "open",
+     "id": "o63",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (8 units) in X_A and translated (7 units) in Y_A. Find ᴮP, where ᴬP = [10 13 2]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [8 7 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [10 − 8, 13 − 7, 2 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [2 6 2]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q6a"
+    },
+    {
+     "kind": "open",
+     "id": "o68",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "Find the DH parameters table for the robot arm in the figure. The frames are already marked.",
+     "image": "/qa/robotics/final-drill/arm-frames.png",
+     "alt": "Robot arm with frames 0 to 3 marked",
+     "steps": [
+      {
+       "text": "Read the frames: Z₀ and Z₁ come out of the page (from X and Y with the right-hand rule), Z₂ and Z₃ point along the second link."
+      },
+      {
+       "text": "Z₀ ∥ Z₁, so α₁ = 0 and a₁ = L₁, the first link. Z₁ and Z₂ meet at the elbow, so a₂ = 0, d₂ = 0, and X₂ is perpendicular to both. From Z₁ to Z₂ about X₂ is 90°."
+      },
+      {
+       "text": "Z₂ and Z₃ are on the same line and X₃ ∥ X₂, so θ₃, a₃ and α₃ are 0, and d₃ is the variable."
+      },
+      {
+       "text": "The frames on the arm.",
+       "image": "/qa/robotics/final-drill/dh-rrp.png",
+       "alt": "Frames 0 to 3 redrawn"
+      },
+      {
+       "text": "The D-H table (the joint variable has a star).",
+       "table": {
+        "head": [
+         "Joint",
+         "Type",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "R",
+          "θ₁*",
+          "0",
+          "L₁",
+          "0"
+         ],
+         [
+          "2",
+          "R",
+          "θ₂*",
+          "0",
+          "0",
+          "90°"
+         ],
+         [
+          "3",
+          "P",
+          "0",
+          "d₃*",
+          "0",
+          "0"
+         ]
+        ]
+       }
+      }
+     ],
+     "why": "It is the same arm as (b) in the later finals. θ₂ goes from X₁ to X₂, so it is the elbow angle plus 90°.",
+     "group": "Q6b"
+    },
+    {
+     "kind": "open",
+     "id": "o73",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "A robot manipulator is described by the parameters given in the table. Draw the coordinate frames.",
+     "given": [
+      {
+       "head": [
+        "Joint i",
+        "θᵢ (deg)",
+        "dᵢ (cm)",
+        "αᵢ (deg)",
+        "aᵢ (cm)"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "6",
+         "−90",
+         "0"
+        ],
+        [
+         "2",
+         "0",
+         "0",
+         "0",
+         "5"
+        ],
+        [
+         "3",
+         "0",
+         "0",
+         "0",
+         "7"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "text": "For each row, start from the last frame: turn by θ about Z, move d along Z, move a along the new X, then turn by α about the new X."
+      },
+      {
+       "text": "Row 1: move 6 up along Z₀, then turn −90° about X. X₁ ∥ X₀, Z₁ is horizontal (along +Y₀), and Y₁ points down."
+      },
+      {
+       "text": "Row 2: move 5 along X₁. No turning, so frame 2 is parallel to frame 1."
+      },
+      {
+       "text": "Row 3: move 7 along X₂. Frame 3 is parallel to frame 2."
+      },
+      {
+       "text": "The drawing.",
+       "image": "/qa/robotics/final-drill/frames-t22w.png",
+       "alt": "The four coordinate frames"
+      },
+      {
+       "text": "Origins and axis directions, seen from frame 0.",
+       "table": {
+        "head": [
+         "Frame",
+         "Origin (cm)",
+         "X",
+         "Y",
+         "Z"
+        ],
+        "rows": [
+         [
+          "0",
+          "(0, 0, 0)",
+          "+x₀",
+          "+y₀",
+          "+z₀"
+         ],
+         [
+          "1",
+          "(0, 0, 6)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "2",
+          "(5, 0, 6)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ],
+         [
+          "3",
+          "(12, 0, 6)",
+          "+x₀",
+          "−z₀",
+          "+y₀"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q6c"
+    }
+   ]
+  },
+  {
+   "id": "m25",
+   "tag": "Midterm Nov 2025",
+   "name": "Dr. Mahmoud",
+   "scope": "AI · 45 minutes · 20 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t28",
+     "lecture": "l2",
+     "group": "Q1 · 1",
+     "text": "End effectors on industrial robots are designed to be universal, meaning they can perform any task, from gripping to welding, without the need for customization.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "End effectors are designed for a particular task, such as a gripper, a welding torch or a paint gun."
+    },
+    {
+     "kind": "mcq",
+     "id": "t29",
+     "lecture": "l2",
+     "group": "Q1 · 2",
+     "text": "The joint coordinates of a robot refer to the actual angle or position of each joint in relation to the robot’s base frame.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Joint coordinates give the angle or displacement of every joint, not the x, y, z of the tool. Strictly, each joint is measured from the link before it, so this wording is loose.",
+     "check": true
+    },
+    {
+     "kind": "mcq",
+     "id": "t30",
+     "lecture": "l2",
+     "group": "Q1 · 3",
+     "text": "An industrial robot with a 6-DOF arm can rotate in all directions, but it cannot move in a straight line along all three axes simultaneously.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "With six DOF the arm can reach any position and orientation, and it can move in a straight line by moving its joints together."
+    },
+    {
+     "kind": "mcq",
+     "id": "t31",
+     "lecture": "l2",
+     "group": "Q1 · 4",
+     "text": "The term Degrees of Freedom (DOF) in a robot refers to the number of possible positions or orientations a robot can achieve without any constraint.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "DOF is the number of independent motions the robot can make, not the number of positions."
+    },
+    {
+     "kind": "mcq",
+     "id": "m20",
+     "lecture": "l2",
+     "group": "Q2 · 1",
+     "text": "Which type of joint is typically used in a robot arm to allow rotation around a fixed axis?",
+     "options": [
+      "Revolute joint",
+      "Prismatic joint",
+      "Spherical joint",
+      "Universal joint"
+     ],
+     "answer": 0,
+     "why": "A revolute joint rotates about one axis. A prismatic joint slides along one."
+    },
+    {
+     "kind": "mcq",
+     "id": "m21",
+     "lecture": "l2",
+     "group": "Q2 · 2",
+     "text": "The workspace of a robot is:",
+     "options": [
+      "The space within which the robot can execute tasks without collisions",
+      "The region within which the robot’s control algorithms can be executed",
+      "The area where the robot is programmed to perform specific actions",
+      "The physical area where the robot is stored when not in use"
+     ],
+     "answer": 0,
+     "why": "The workspace is the space the robot can reach and work in."
+    },
+    {
+     "kind": "mcq",
+     "id": "m22",
+     "lecture": "l2",
+     "group": "Q2 · 3",
+     "text": "A robot with a prismatic joint typically provides:",
+     "options": [
+      "Rotational motion along a fixed axis",
+      "Linear motion along a straight line",
+      "Flexibility to bend in multiple directions",
+      "No motion, only force transmission"
+     ],
+     "answer": 1,
+     "why": "A prismatic joint is a slide: linear motion with no rotation."
+    },
+    {
+     "kind": "mcq",
+     "id": "m23",
+     "lecture": "l2",
+     "group": "Q2 · 4",
+     "text": "In a robot arm, each revolute joint provides:",
+     "options": [
+      "Linear motion in one direction",
+      "Rotational motion around a fixed axis",
+      "Both rotational and linear motion",
+      "No motion, only force transmission"
+     ],
+     "answer": 1,
+     "why": "A revolute joint gives one rotation about a fixed axis, which is one DOF."
+    },
+    {
+     "kind": "mcq",
+     "id": "m24",
+     "lecture": "l2",
+     "group": "Q2 · 5",
+     "text": "What does “degrees of freedom (DOF)” refer to in the context of a robot?",
+     "options": [
+      "The number of sensors the robot uses",
+      "The number of independent movements a robot can make",
+      "The number of motors required to control the robot",
+      "The number of tasks a robot can perform"
+     ],
+     "answer": 1,
+     "why": "DOF is the number of independent motions the robot can make."
+    },
+    {
+     "kind": "mcq",
+     "id": "m5",
+     "lecture": "kin2",
+     "group": "Q2 · 6",
+     "text": "What does the term “forward kinematics” in robotics refer to?",
+     "options": [
+      "Determining the position and orientation of the end effector given the joint angles",
+      "Determining the joint angles required to reach a specific end effector position",
+      "The study of forces and torques in a robotic system",
+      "Calculating the trajectory of the end effector"
+     ],
+     "answer": 0,
+     "why": "Forward kinematics goes from the joint variables to the pose of the hand. Option (B) is inverse kinematics."
+    },
+    {
+     "kind": "mcq",
+     "id": "m7",
+     "lecture": "l3",
+     "group": "Q2 · 7",
+     "text": "What is the primary function of a sensor in a robotic system?",
+     "options": [
+      "To control the movement of actuators",
+      "To provide information about the robot’s environment",
+      "To process and execute complex algorithms",
+      "To store and retrieve data"
+     ],
+     "answer": 1,
+     "why": "Sensors collect information about the environment, and about the robot itself, for the controller."
+    },
+    {
+     "kind": "open",
+     "id": "o56",
+     "lecture": "kin2",
+     "style": "problem",
+     "text": "For the 2DOF planar robot arm in the figure, solve the FKP (show the steps to get the value of the arm matrix ⁰T₂), if θ₁ = 60°, θ₂ = 30°, the length of the 1st link = 5 and the length of the 2nd link = 8 units.",
+     "image": "/qa/robotics/final-drill/planar-arm.png",
+     "alt": "2DOF planar robot arm with links Lk1 and Lk2",
+     "steps": [
+      {
+       "text": "Step 1, label the links: base = 0, first link = 1, second link = 2. Step 2, frames: Z₀ and Z₁ are along the two joint axes (both out of the page, parallel), X₁ is along link 1 and X₂ along link 2."
+      },
+      {
+       "text": "Step 3, the D-H parameters.",
+       "table": {
+        "head": [
+         "Joint",
+         "θ",
+         "d",
+         "a",
+         "α"
+        ],
+        "rows": [
+         [
+          "1",
+          "60°",
+          "0",
+          "5",
+          "0"
+         ],
+         [
+          "2",
+          "30°",
+          "0",
+          "8",
+          "0"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 4, substitute in the D-H matrix with α = 0 and d = 0: rows [C −S 0 a·C], [S C 0 a·S], [0 0 1 0], [0 0 0 1].",
+       "table": {
+        "caption": "⁰T₁",
+        "rows": [
+         [
+          "0.5",
+          "−0.866",
+          "0",
+          "2.5"
+         ],
+         [
+          "0.866",
+          "0.5",
+          "0",
+          "4.33"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "The same for joint 2.",
+       "table": {
+        "caption": "¹T₂",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0",
+          "6.928"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0",
+          "4"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Step 5, multiply: ⁰T₂ = ⁰T₁ · ¹T₂. The angles add up to 90°, so x = 5·cos 60° + 8·cos 90° = 2.5 + 0 = 2.5 and y = 5·sin 60° + 8·sin 90° = 4.33 + 8 = 12.33.",
+       "table": {
+        "caption": "⁰T₂, the arm matrix",
+        "rows": [
+         [
+          "0",
+          "−1",
+          "0",
+          "2.5"
+         ],
+         [
+          "1",
+          "0",
+          "0",
+          "12.33"
+         ],
+         [
+          "0",
+          "0",
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "The hand is at (2.5, 12.33, 0), rotated 90° from the base.",
+     "why": "Check: the fourth column is the position and the upper-left 3 × 3 block is the rotation. θ₂ is measured from link 1, so the second link uses θ₁ + θ₂.",
+     "group": "Q3a"
+    },
+    {
+     "kind": "open",
+     "id": "o61",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is translated (7 units) in X_A and translated (5 units) in Y_A. Find ᴮP, where ᴬP = [11 3 8]ᵀ.",
+     "steps": [
+      {
+       "text": "Only a translation, so ᴬP = ᴮP + t, which gives ᴮP = ᴬP − t."
+      },
+      {
+       "text": "t = [7 5 0]ᵀ, because nothing moves along Z."
+      },
+      {
+       "text": "ᴮP = [11 − 7, 3 − 5, 8 − 0]ᵀ"
+      }
+     ],
+     "answer": "ᴮP = [4 −2 8]ᵀ",
+     "why": "Here ᴬP is known and ᴮP is wanted, so you subtract. Adding t is the usual mistake.",
+     "group": "Q3b"
+    },
+    {
+     "kind": "open",
+     "id": "o65",
+     "lecture": "kin1",
+     "style": "problem",
+     "text": "A frame {B} is moved relative to frame {A}. It is rotated (30°) about Z_A, translated (8 units) in X_A and translated (5 units) in Y_A. Find ᴬP, where ᴮP = [6 7 5]ᵀ.",
+     "steps": [
+      {
+       "text": "ᴬP = R_z(30°)·ᴮP + t.",
+       "table": {
+        "caption": "R_z(30°)",
+        "rows": [
+         [
+          "0.866",
+          "−0.5",
+          "0"
+         ],
+         [
+          "0.5",
+          "0.866",
+          "0"
+         ],
+         [
+          "0",
+          "0",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Rotate: x = 0.866×6 − 0.5×7 = 1.696, y = 0.5×6 + 0.866×7 = 9.062, z = 5."
+      },
+      {
+       "text": "Translate: x = 1.696 + 8 = 9.696, y = 9.062 + 5 = 14.062."
+      }
+     ],
+     "answer": "ᴬP = [9.696 14.062 5]ᵀ",
+     "why": "Both translations are along the axes of the fixed frame {A}, so they are added after the rotation.",
+     "group": "Q3c"
+    }
+   ]
+  },
+  {
+   "id": "m24",
+   "tag": "Midterm Nov 2024",
+   "name": "Dr. Mahmoud",
+   "scope": "AI · 45 minutes · 20 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t32",
+     "lecture": "l3",
+     "group": "Q1 · 1",
+     "text": "Photoelectric sensors with analog output can provide continuous measurements of the distance to an object, rather than just detecting presence or absence.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "With an analog output, the signal varies with the received light, so it can follow the distance."
+    },
+    {
+     "kind": "mcq",
+     "id": "t33",
+     "lecture": "l3",
+     "group": "Q1 · 2",
+     "text": "The installation of photoelectric sensors requires precise alignment between the emitter and receiver, especially in through-beam configurations.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "In a through-beam switch the emitter and receiver are in separate housings, so they must face each other exactly."
+    },
+    {
+     "kind": "mcq",
+     "id": "t34",
+     "lecture": "l3",
+     "group": "Q1 · 3",
+     "text": "Diffuse photoelectric sensors are best used in environments with constant light interference because they adjust their sensitivity accordingly.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Ambient light disturbs photoelectric sensors, and the diffuse type is weaker because it depends on light reflected by the object."
+    },
+    {
+     "kind": "mcq",
+     "id": "t35",
+     "lecture": "l3",
+     "group": "Q1 · 4",
+     "text": "A diffuse photoelectric sensor uses a separate reflector placed at a specific distance from the sensor to return light when an object is detected.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is the retro-reflective type. The diffuse type uses the object itself as the reflector."
+    },
+    {
+     "kind": "mcq",
+     "id": "t36",
+     "lecture": "l3",
+     "group": "Q1 · 5",
+     "text": "The output of a proximity sensor is typically analog, providing continuous data about the object’s distance from the sensor.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A proximity switch normally gives a digital output: object present or not."
+    },
+    {
+     "kind": "mcq",
+     "id": "t37",
+     "lecture": "l3",
+     "group": "Q1 · 6",
+     "text": "Inductive proximity sensors can be used to detect non-metallic objects as effectively as they detect metallic objects.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The inductive type needs a conductive (metal) target. Use a capacitive switch for non-metals."
+    },
+    {
+     "kind": "mcq",
+     "id": "t38",
+     "lecture": "l3",
+     "group": "Q1 · 7",
+     "text": "Inductive proximity switches can only detect ferrous metals, such as iron and steel, due to their electromagnetic field detection method.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "It detects any conductive metal, such as aluminium and copper. Ferrous metals are only easier to detect."
+    },
+    {
+     "kind": "mcq",
+     "id": "t39",
+     "lecture": "l3",
+     "group": "Q1 · 8",
+     "text": "The electrical output of a limit switch is typically analog in nature, allowing for proportional feedback about the object’s position.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A limit switch has contacts that are open or closed, so its output is digital."
+    },
+    {
+     "kind": "mcq",
+     "id": "t40",
+     "lecture": "l3",
+     "group": "Q1 · 9",
+     "text": "Limit switches are typically used in applications where continuous sensing of an object’s position is required.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A limit switch only tells whether the object is present or has passed."
+    },
+    {
+     "kind": "mcq",
+     "id": "t40",
+     "lecture": "l3",
+     "group": "Q1 · 10",
+     "text": "Limit switches are primarily used for high-precision tasks where continuous feedback of the position is required.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A limit switch only tells whether the object is present or has passed."
+    },
+    {
+     "kind": "mcq",
+     "id": "t28",
+     "lecture": "l2",
+     "group": "Q1 · 11",
+     "text": "End effectors on industrial robots are designed to be universal, meaning they can perform any task, from gripping to welding, without the need for customization.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "End effectors are designed for a particular task, such as a gripper, a welding torch or a paint gun."
+    },
+    {
+     "kind": "mcq",
+     "id": "t29",
+     "lecture": "l2",
+     "group": "Q1 · 12",
+     "text": "The joint coordinates of a robot refer to the actual angle or position of each joint in relation to the robot’s base frame.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Joint coordinates give the angle or displacement of every joint, not the x, y, z of the tool. Strictly, each joint is measured from the link before it, so this wording is loose.",
+     "check": true
+    },
+    {
+     "kind": "mcq",
+     "id": "t30",
+     "lecture": "l2",
+     "group": "Q1 · 13",
+     "text": "An industrial robot with a 6-DOF arm can rotate in all directions, but it cannot move in a straight line along all three axes simultaneously.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "With six DOF the arm can reach any position and orientation, and it can move in a straight line by moving its joints together."
+    },
+    {
+     "kind": "mcq",
+     "id": "t31",
+     "lecture": "l2",
+     "group": "Q1 · 14",
+     "text": "The term Degrees of Freedom (DOF) in a robot refers to the number of possible positions or orientations a robot can achieve without any constraint.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "DOF is the number of independent motions the robot can make, not the number of positions."
+    },
+    {
+     "kind": "mcq",
+     "id": "m25",
+     "lecture": "l3",
+     "group": "Q2 · 1",
+     "text": "For proximity sensors using a voltage output configuration, what is the most typical output voltage range when the sensor detects an object?",
+     "options": [
+      "0-5 V",
+      "4-20 mA",
+      "0-10 V",
+      "1-24 V"
+     ],
+     "answer": 2,
+     "why": "0-10 V is the usual industrial range for a voltage output. This is general sensor knowledge, not in the course book.",
+     "check": true
+    },
+    {
+     "kind": "mcq",
+     "id": "m26",
+     "lecture": "l3",
+     "group": "Q2 · 2",
+     "text": "In a sensor with a 4-20 mA output, if the sensor is measuring temperature, what would a 4 mA output typically indicate?",
+     "options": [
+      "Maximum temperature",
+      "Minimum temperature",
+      "No temperature detected",
+      "A fault condition"
+     ],
+     "answer": 1,
+     "why": "In a 4-20 mA loop, 4 mA is the bottom of the measuring range and 20 mA is the top. 0 mA would mean a broken wire."
+    },
+    {
+     "kind": "mcq",
+     "id": "m27",
+     "lecture": "l3",
+     "group": "Q2 · 3",
+     "text": "Current sensors used for measuring electrical current are often outputting signals in the form of 4-20 mA. What does the 4 mA represent in this context?",
+     "options": [
+      "The highest measured current",
+      "The lowest measurable current (0% full scale)",
+      "The sensor is malfunctioning",
+      "The current measurement is in the negative range"
+     ],
+     "answer": 1,
+     "why": "4 mA stands for 0% of full scale."
+    },
+    {
+     "kind": "mcq",
+     "id": "m28",
+     "lecture": "l3",
+     "group": "Q2 · 4",
+     "text": "What is the primary principle behind the operation of a photoelectric sensor?",
+     "options": [
+      "It detects changes in temperature due to the presence of an object",
+      "It uses a magnetic field to detect ferrous materials",
+      "It detects the presence or absence of an object by measuring changes in light intensity",
+      "It measures the physical displacement of an object"
+     ],
+     "answer": 2,
+     "why": "A photoelectric sensor sends out light and watches for a change in the light received."
+    },
+    {
+     "kind": "mcq",
+     "id": "m29",
+     "lecture": "l3",
+     "group": "Q2 · 5",
+     "text": "Which of the following would most likely affect the performance of a photoelectric sensor?",
+     "options": [
+      "The ambient temperature of the environment",
+      "The color of the object being detected",
+      "The material composition of the robot’s chassis",
+      "The weight of the object being detected"
+     ],
+     "answer": 1,
+     "why": "The light that comes back depends on the colour and texture of the object's surface."
+    },
+    {
+     "kind": "mcq",
+     "id": "m30",
+     "lecture": "l3",
+     "group": "Q2 · 6",
+     "text": "In a proximity sensor, what is typically used to detect the presence of an object?",
+     "options": [
+      "Light emissions",
+      "Electric or magnetic fields",
+      "Sound waves",
+      "Pressure changes"
+     ],
+     "answer": 1,
+     "why": "Inductive and capacitive proximity sensors use electromagnetic and electric fields."
+    },
+    {
+     "kind": "mcq",
+     "id": "m31",
+     "lecture": "l3",
+     "group": "Q2 · 7",
+     "text": "What type of output is typically produced by a limit switch?",
+     "options": [
+      "Analog voltage signal",
+      "Digital on/off signal",
+      "PWM signal",
+      "Continuous current signal"
+     ],
+     "answer": 1,
+     "why": "Its contacts are open or closed: on or off."
+    },
+    {
+     "kind": "mcq",
+     "id": "m20",
+     "lecture": "l2",
+     "group": "Q2 · 8",
+     "text": "Which type of joint is typically used in a robot arm to allow rotation around a fixed axis?",
+     "options": [
+      "Revolute joint",
+      "Prismatic joint",
+      "Spherical joint",
+      "Universal joint"
+     ],
+     "answer": 0,
+     "why": "A revolute joint rotates about one axis. A prismatic joint slides along one."
+    },
+    {
+     "kind": "mcq",
+     "id": "m21",
+     "lecture": "l2",
+     "group": "Q2 · 9",
+     "text": "The workspace of a robot is:",
+     "options": [
+      "The space within which the robot can execute tasks without collisions",
+      "The region within which the robot’s control algorithms can be executed",
+      "The area where the robot is programmed to perform specific actions",
+      "The physical area where the robot is stored when not in use"
+     ],
+     "answer": 0,
+     "why": "The workspace is the space the robot can reach and work in."
+    },
+    {
+     "kind": "mcq",
+     "id": "m22",
+     "lecture": "l2",
+     "group": "Q2 · 10",
+     "text": "A robot with a prismatic joint typically provides:",
+     "options": [
+      "Rotational motion along a fixed axis",
+      "Linear motion along a straight line",
+      "Flexibility to bend in multiple directions",
+      "No motion, only force transmission"
+     ],
+     "answer": 1,
+     "why": "A prismatic joint is a slide: linear motion with no rotation."
+    },
+    {
+     "kind": "mcq",
+     "id": "m23",
+     "lecture": "l2",
+     "group": "Q2 · 11",
+     "text": "In a robot arm, each revolute joint provides:",
+     "options": [
+      "Linear motion in one direction",
+      "Rotational motion around a fixed axis",
+      "Both rotational and linear motion",
+      "No motion, only force transmission"
+     ],
+     "answer": 1,
+     "why": "A revolute joint gives one rotation about a fixed axis, which is one DOF."
+    },
+    {
+     "kind": "mcq",
+     "id": "m24",
+     "lecture": "l2",
+     "group": "Q2 · 12",
+     "text": "What does “degrees of freedom (DOF)” refer to in the context of a robot?",
+     "options": [
+      "The number of sensors the robot uses",
+      "The number of independent movements a robot can make",
+      "The number of motors required to control the robot",
+      "The number of tasks a robot can perform"
+     ],
+     "answer": 1,
+     "why": "DOF is the number of independent motions the robot can make."
+    },
+    {
+     "kind": "mcq",
+     "id": "m32",
+     "lecture": "ros",
+     "group": "Q2 · 13",
+     "text": "Which command is used to start the ROS Master node, which acts as the name service for ROS and helps nodes find each other?",
+     "options": [
+      "rosstart",
+      "rosrun",
+      "roscore",
+      "rosmaster"
+     ],
+     "answer": 2,
+     "why": "`roscore` starts the ROS master, which must run before any node."
+    },
+    {
+     "kind": "mcq",
+     "id": "m33",
+     "lecture": "ros",
+     "group": "Q2 · 14",
+     "text": "What is a Node in ROS?",
+     "options": [
+      "A type of message that is exchanged between nodes",
+      "An executable file within a ROS package that can publish or subscribe to topics and provide or use services",
+      "A configuration file that defines the parameters for communication between nodes",
+      "A graphical tool used to visualize robot data in ROS"
+     ],
+     "answer": 1,
+     "why": "A node is an executable that communicates with other nodes through topics and services."
+    },
+    {
+     "kind": "mcq",
+     "id": "m34",
+     "lecture": "ros",
+     "group": "Q2 · 15",
+     "text": "Which file is the input to the build system in ROS for building software packages and describes how to build the code?",
+     "options": [
+      "CMakeLists.txt",
+      "package.xml",
+      "setup.bash",
+      "build.srv"
+     ],
+     "answer": 0,
+     "why": "CMakeLists.txt tells the build system how to build the code. package.xml holds the package's name, version and dependencies."
+    },
+    {
+     "kind": "mcq",
+     "id": "m35",
+     "lecture": "l3",
+     "group": "Q2 · 16",
+     "text": "What type of photoelectric sensor would be ideal for detecting an object moving at high speeds in a conveyor system?",
+     "options": [
+      "Diffuse photoelectric sensor",
+      "Through-beam photoelectric sensor",
+      "Retro-reflective photoelectric sensor",
+      "Inductive proximity sensor"
+     ],
+     "answer": 1,
+     "why": "A through-beam sensor responds fast and reliably, because the object simply breaks a strong beam."
+    },
+    {
+     "kind": "open",
+     "id": "o42",
+     "lecture": "l3",
+     "style": "written",
+     "text": "When using a photoelectric sensor in retro-reflective mode, how is the light beam directed toward the object?",
+     "steps": [
+      {
+       "text": "The emitter and receiver are in the same housing. The emitter sends the beam across the path of the object to a reflector on the other side."
+      },
+      {
+       "text": "The reflector sends the beam back to the receiver."
+      },
+      {
+       "text": "When an object passes, it interrupts the beam, and this is how it is detected."
+      }
+     ],
+     "group": "Q3.1"
+    },
+    {
+     "kind": "open",
+     "id": "o43",
+     "lecture": "l3",
+     "style": "written",
+     "text": "What is the primary purpose of sensors in a robot?",
+     "steps": [
+      {
+       "text": "To collect information about the environment, so the robot can react to it."
+      },
+      {
+       "text": "To report the robot's own state (position, speed, force) back to the controller, which closes the control loop."
+      }
+     ],
+     "group": "Q3.2"
+    },
+    {
+     "kind": "open",
+     "id": "o44",
+     "lecture": "ros",
+     "style": "written",
+     "text": "What is the use of ROS launch files? Write the command used to run them.",
+     "steps": [
+      {
+       "text": "A launch file starts several nodes together, with their parameters, from one command. It also starts roscore if it is not running."
+      }
+     ],
+     "answer": "`roslaunch package_name file_name.launch`",
+     "why": "This is ROS 1, the version in the paper. In ROS 2 the command is `ros2 launch package_name file_name.launch.py`.",
+     "group": "Q3.3"
+    },
+    {
+     "kind": "open",
+     "id": "o45",
+     "lecture": "ros",
+     "style": "written",
+     "text": "What is the difference between Publisher-Subscriber communication and Client-Server communication?",
+     "steps": [
+      {
+       "text": "The differences:",
+       "table": {
+        "head": [
+         "Point",
+         "Publisher-Subscriber (topics)",
+         "Client-Server (services)"
+        ],
+        "rows": [
+         [
+          "Direction",
+          "One-way",
+          "Two-way: request and response"
+         ],
+         [
+          "Who",
+          "Many publishers and many subscribers",
+          "One server answers its clients"
+         ],
+         [
+          "Waiting",
+          "The publisher does not wait",
+          "The client waits for the response"
+         ],
+         [
+          "Good for",
+          "Continuous data, such as sensor readings",
+          "A single task done on request"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q3.4"
+    },
+    {
+     "kind": "open",
+     "id": "o46",
+     "lecture": "ros",
+     "style": "written",
+     "text": "`ros::NodeHandle n;` then `n.advertise<std_msgs::String>(\"chatter\", 1000);` Describe the purpose of the code, what the two parameters of advertise represent, and what std_msgs::String means here.",
+     "steps": [
+      {
+       "text": "Purpose: it tells the ROS master that this node will publish messages on a topic, and returns a publisher object."
+      },
+      {
+       "text": "\"chatter\": the name of the topic."
+      },
+      {
+       "text": "1000: the size of the outgoing queue. If messages are published faster than they can be sent, up to 1000 are kept before the oldest are dropped."
+      },
+      {
+       "text": "std_msgs::String: the type of the messages on the topic, a String from the std_msgs package."
+      }
+     ],
+     "group": "Q3.5"
+    }
+   ]
+  },
+  {
+   "id": "m23",
+   "tag": "Midterm Nov 2023",
+   "name": "Dr. Mahmoud",
+   "scope": "20 Nov 2023 · AI · 45 minutes · 20 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t27",
+     "lecture": "l4",
+     "group": "Q1 · 1",
+     "text": "The possibility of the laser sensors is to compute light-wave phase shift by analyzing the incoming light and comparing it to a reference signal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Phase shift is the second way a laser sensor can measure distance, after time of flight."
+    },
+    {
+     "kind": "mcq",
+     "id": "t42",
+     "lecture": "l4",
+     "group": "Q1 · 2",
+     "text": "Reflections and interference are the most significant problems only for sonar sensors.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The course names reflections and interference as the most significant problems of sonar sensors.",
+     "check": true
+    },
+    {
+     "kind": "mcq",
+     "id": "t43",
+     "lecture": "l4",
+     "group": "Q1 · 3",
+     "text": "Tachometer is used to detect the angular position for a moving object.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "A tachometer measures angular velocity. An encoder or potentiometer gives the angular position."
+    },
+    {
+     "kind": "mcq",
+     "id": "t44",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Infrared (IR) distance sensors follow the same principle as sonar sensors, using the time-of-flight principle.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "IR sensors find the distance from the angle at which the light returns (triangulation). Light is too fast for a cheap time-of-flight circuit."
+    },
+    {
+     "kind": "open",
+     "id": "o35",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: Accuracy is ____.",
+     "steps": [
+      {
+       "text": "Accuracy is measured against a specified point, repeatability against a point visited before."
+      }
+     ],
+     "answer": "how close the robot can come to a given point within its workspace",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o36",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: Repeatability is ____.",
+     "steps": [
+      {
+       "text": "A robot can be very repeatable and still inaccurate."
+      }
+     ],
+     "answer": "how close the robot can return to a previously taught point",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o37",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: Some of the commonly used configurations in robotics are ____, ____, ____, ____.",
+     "steps": [
+      {
+       "text": "Any of the six is accepted, as many as the paper has blanks."
+      }
+     ],
+     "answer": "Cartesian/gantry, cylindrical, spherical, articulated (also SCARA and parallel)",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o38",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: Deformation-based tactile sensor can sense based on the change of ____.",
+     "steps": [
+      {
+       "text": "The material surface deforms under force, and strain gauges measure it."
+      }
+     ],
+     "answer": "length",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o39",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: Inductive proximity switch is based on ____.",
+     "steps": [
+      {
+       "text": "That is why it detects only metals."
+      }
+     ],
+     "answer": "the variation of the magnetic inductance",
+     "group": "Q2 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o40",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: There are three basic types of photoelectric switches, which can be categorized as ____, ____, and ____.",
+     "steps": [
+      {
+       "text": "They differ in how the beam gets back to the receiver."
+      }
+     ],
+     "answer": "through-beam, retro-reflective, diffuse-reflective",
+     "group": "Q2 · 6"
+    },
+    {
+     "kind": "mcq",
+     "id": "m17",
+     "lecture": "l4",
+     "group": "Q3 · 1",
+     "text": "____ can be divided into direct current (DC) and alternate current (AC) types.",
+     "options": [
+      "Tachometers",
+      "Infrared sensors",
+      "Laser sensors"
+     ],
+     "answer": 0,
+     "why": "A tachometer is a small generator, and it can be of the DC or the AC type."
+    },
+    {
+     "kind": "mcq",
+     "id": "m19",
+     "lecture": "l4",
+     "group": "Q3 · 2",
+     "text": "In an incremental encoder, ____ resolution is achieved when both rising and falling edges are counted from both channels.",
+     "options": [
+      "Single",
+      "Double",
+      "Quadruple"
+     ],
+     "answer": 2,
+     "why": "Both edges of both channels: quadruple, which gives four counts per period."
+    },
+    {
+     "kind": "mcq",
+     "id": "m36",
+     "lecture": "l3",
+     "group": "Q3 · 3",
+     "text": "The term ____ is used for a switch which is used to detect the presence or passage of a moving part. It can be actuated by a cam, roller, or lever.",
+     "options": [
+      "proximity switches",
+      "limit switch",
+      "photocell"
+     ],
+     "answer": 1,
+     "why": "A limit switch is mechanical: a cam, roller or lever touches it."
+    },
+    {
+     "kind": "mcq",
+     "id": "m37",
+     "lecture": "l3",
+     "group": "Q3 · 4",
+     "text": "____ is the operation that means the switch is energized when the beam of light reaches the receiver.",
+     "options": [
+      "Light On",
+      "Light Off",
+      "Interruption"
+     ],
+     "answer": 0,
+     "why": "Light On: energized when the beam reaches the receiver. Dark On: energized when the beam is interrupted."
+    },
+    {
+     "kind": "open",
+     "id": "o47",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Write the differences between the two types of encoders. Show an example for each one. Use a neat sketch if necessary.",
+     "steps": [
+      {
+       "text": "The differences:",
+       "table": {
+        "head": [
+         "Point",
+         "Incremental",
+         "Absolute"
+        ],
+        "rows": [
+         [
+          "Gives",
+          "Changes in displacement from a datum",
+          "The actual position"
+         ],
+         [
+          "Output",
+          "Pulses on channels A and B, and Z once per turn",
+          "A unique multi-bit word for each position"
+         ],
+         [
+          "Disk (sketch)",
+          "One ring of equal lines",
+          "Several tracks, one bit each"
+         ],
+         [
+          "After a power failure",
+          "Position lost, homing needed",
+          "Position kept"
+         ],
+         [
+          "Cost",
+          "Simpler and cheaper",
+          "More complex and expensive"
+         ]
+        ]
+       }
+      },
+      {
+       "text": "Example, incremental: 360 lines with quadruple counting give 1440 counts per turn, which is 0.25°."
+      },
+      {
+       "text": "Example, absolute: 10 tracks give 2¹⁰ = 1024 positions, which is 0.35°."
+      }
+     ],
+     "group": "Q4.1"
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "tag": "Midterm Nov 2022",
+   "name": "Dr. Mahmoud",
+   "scope": "23 Nov 2022 · AI · 1 hour · 20 marks",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t26",
+     "lecture": "l2",
+     "group": "Q1 · 1",
+     "text": "Sensor: receives its data from the computer and controls the motion of the actuators.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is the controller. A sensor collects information about the environment and the robot."
+    },
+    {
+     "kind": "mcq",
+     "id": "t27",
+     "lecture": "l4",
+     "group": "Q1 · 2",
+     "text": "The possibility of the laser sensors is to compute light-wave phase shift by analyzing the incoming light and comparing it to a reference signal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Phase shift is the second way a laser sensor can measure distance, after time of flight."
+    },
+    {
+     "kind": "mcq",
+     "id": "t45",
+     "lecture": "l2",
+     "group": "Q1 · 3",
+     "text": "The Repeatability is how close the robot can come to a given point within its workspace.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is accuracy. Repeatability is how close the robot returns to a previously taught point."
+    },
+    {
+     "kind": "mcq",
+     "id": "t44",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Infrared (IR) distance sensors follow the same principle as sonar sensors, using the time-of-flight principle.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "IR sensors find the distance from the angle at which the light returns (triangulation). Light is too fast for a cheap time-of-flight circuit."
+    },
+    {
+     "kind": "open",
+     "id": "o29",
+     "lecture": "l4",
+     "style": "problem",
+     "text": "Complete: An absolute encoder with 10 tracks: the number of positions that can be detected is ____, and the resolution is ____°.",
+     "steps": [
+      {
+       "text": "10 tracks give 10 bits, so the number of positions is 2¹⁰ = 1024."
+      },
+      {
+       "text": "Resolution = 360° ÷ 1024 = 0.3516°."
+      }
+     ],
+     "answer": "1024 positions, 0.35°",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o31",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: The “Light On” operation means ____.",
+     "steps": [
+      {
+       "text": "The opposite is Dark On, energized when the beam is interrupted."
+      }
+     ],
+     "answer": "the switch is energized when the beam of light reaches the receiver",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o37",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: Some of the commonly used configurations in robotics are ____, ____, ____, ____.",
+     "steps": [
+      {
+       "text": "Any of the six is accepted, as many as the paper has blanks."
+      }
+     ],
+     "answer": "Cartesian/gantry, cylindrical, spherical, articulated (also SCARA and parallel)",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o41",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: ____ are considered as the muscles of the manipulators.",
+     "steps": [
+      {
+       "text": "One actuator drives each degree of freedom."
+      }
+     ],
+     "answer": "Actuators",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "mcq",
+     "id": "m38",
+     "lecture": "l3",
+     "group": "Q3 · 1",
+     "text": "The switch that can be used with metallic and non-metallic objects is the ____.",
+     "options": [
+      "capacitive proximity switch",
+      "inductive proximity switch",
+      "potentiometer"
+     ],
+     "answer": 0,
+     "why": "The capacitive switch also reacts to non-metals, because they change the dielectric."
+    },
+    {
+     "kind": "mcq",
+     "id": "m17",
+     "lecture": "l4",
+     "group": "Q3 · 2",
+     "text": "____ can be divided into direct current (DC) and alternate current (AC) types.",
+     "options": [
+      "Tachometers",
+      "Infrared sensors",
+      "Laser sensors"
+     ],
+     "answer": 0,
+     "why": "A tachometer is a small generator, and it can be of the DC or the AC type."
+    },
+    {
+     "kind": "mcq",
+     "id": "m19",
+     "lecture": "l4",
+     "group": "Q3 · 3",
+     "text": "In an incremental encoder, ____ resolution is achieved when both rising and falling edges are counted from both channels.",
+     "options": [
+      "Single",
+      "Double",
+      "Quadruple"
+     ],
+     "answer": 2,
+     "why": "Both edges of both channels: quadruple, which gives four counts per period."
+    },
+    {
+     "kind": "mcq",
+     "id": "m36",
+     "lecture": "l3",
+     "group": "Q3 · 4",
+     "text": "The term ____ is used for a switch which is used to detect the presence or passage of a moving part. It can be actuated by a cam, roller, or lever.",
+     "options": [
+      "proximity switches",
+      "limit switch",
+      "photocell"
+     ],
+     "answer": 1,
+     "why": "A limit switch is mechanical: a cam, roller or lever touches it."
+    },
+    {
+     "kind": "open",
+     "id": "o48",
+     "lecture": "ros",
+     "style": "written",
+     "text": "After writing a publisher node (in Python), we got this error. How can we solve it? `[rosrun] Couldn't find executable named pubb.py below /home/saharrr/catkin_ws/src/ros_001`",
+     "steps": [
+      {
+       "text": "rosrun found the package but no executable file with this name. The usual reason is that the script does not have execute permission."
+      },
+      {
+       "text": "Go to the folder of the script and run `chmod +x pubb.py`."
+      },
+      {
+       "text": "Also check that the name is spelled correctly, that the first line is `#!/usr/bin/env python3`, and that the workspace is sourced: `source devel/setup.bash`."
+      }
+     ],
+     "answer": "`chmod +x pubb.py`",
+     "group": "Q4.1"
+    },
+    {
+     "kind": "open",
+     "id": "o49",
+     "lecture": "ros",
+     "style": "written",
+     "text": "Someone runs a publisher node and a subscriber node, then he got an error. Why did he get an error, and how can he solve it?",
+     "steps": [
+      {
+       "text": "Most likely the ROS master is not running, so the nodes cannot register or find each other."
+      },
+      {
+       "text": "Solution: run `roscore` in its own terminal first, then run each node in a separate terminal."
+      }
+     ],
+     "why": "The question does not show the error text, so this is the usual cause. Next, check that both nodes use the same topic name and the same message type.",
+     "check": true,
+     "group": "Q4.2"
+    },
+    {
+     "kind": "open",
+     "id": "o50",
+     "lecture": "ros",
+     "style": "written",
+     "text": "What is the benefit of using roscore?",
+     "steps": [
+      {
+       "text": "It starts the ROS master, the name service that lets nodes find each other."
+      },
+      {
+       "text": "It also starts the parameter server and the rosout logging node. No node can communicate without it."
+      }
+     ],
+     "group": "Q4.3"
+    },
+    {
+     "kind": "open",
+     "id": "o51",
+     "lecture": "ros",
+     "style": "written",
+     "text": "If we make a node publisher and a node subscriber in Python, what is the dependency that we need?",
+     "steps": [
+      {
+       "text": "`rospy` is the Python client library for ROS. `std_msgs` is also needed for the standard message types."
+      }
+     ],
+     "answer": "`rospy` (with `std_msgs`)",
+     "why": "In C++ it would be `roscpp`. In ROS 2 the Python library is `rclpy`.",
+     "group": "Q4.4"
+    }
+   ]
+  },
+  {
+   "id": "m21",
+   "tag": "Midterm Dec 2021",
+   "name": "General major",
+   "scope": "1 Dec 2021 · 1 hour · 20 marks · answer model for Q1 to Q3",
+   "questions": [
+    {
+     "kind": "mcq",
+     "id": "t21",
+     "lecture": "mot",
+     "group": "Q1 · 1",
+     "text": "In a DC motor, the torque is in general proportional to the current.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "τ = K·i, where K is the motor's torque constant.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "t45",
+     "lecture": "l2",
+     "group": "Q1 · 2",
+     "text": "The Repeatability is how close the robot can come to a given point within its workspace.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "That is accuracy. Repeatability is how close the robot returns to a previously taught point.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "t24",
+     "lecture": "l3",
+     "group": "Q1 · 3",
+     "text": "In a diffuse-reflective photoelectric switch, the emitter and receiver are embedded in the same housing unit.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The light is reflected by the object itself, so both parts sit in one housing.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "t44",
+     "lecture": "l4",
+     "group": "Q1 · 4",
+     "text": "Infrared (IR) distance sensors follow the same principle as sonar sensors, using the time-of-flight principle.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "IR sensors find the distance from the angle at which the light returns (triangulation). Light is too fast for a cheap time-of-flight circuit.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "open",
+     "id": "o33",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: DC motor, consisting of ____, ____, ____.",
+     "steps": [
+      {
+       "text": "The stator gives the fixed magnetic field, the rotor turns, and the commutation mechanism (brushes and commutator) switches the current."
+      }
+     ],
+     "answer": "a stator, a rotor, a commutation mechanism",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 1"
+    },
+    {
+     "kind": "open",
+     "id": "o13",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: In robotics, the Degrees of Freedom (DOF) is ____.",
+     "steps": [
+      {
+       "text": "In a serial arm it usually equals the number of joints."
+      }
+     ],
+     "answer": "the number of independent motions a device can make",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 2"
+    },
+    {
+     "kind": "open",
+     "id": "o37",
+     "lecture": "l2",
+     "style": "written",
+     "text": "Complete: Some of the commonly used configurations in robotics are ____, ____, ____, ____.",
+     "steps": [
+      {
+       "text": "Any of the six is accepted, as many as the paper has blanks."
+      }
+     ],
+     "answer": "Cartesian/gantry, cylindrical, spherical, articulated (also SCARA and parallel)",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 3"
+    },
+    {
+     "kind": "open",
+     "id": "o21",
+     "lecture": "mot",
+     "style": "written",
+     "text": "Complete: The ____ is monitored by the control circuit ensuring that the servo is in the correct position.",
+     "steps": [
+      {
+       "text": "The potentiometer turns with the output shaft, so its resistance tells the position."
+      }
+     ],
+     "answer": "potentiometer (its resistance)",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 4"
+    },
+    {
+     "kind": "open",
+     "id": "o32",
+     "lecture": "l3",
+     "style": "written",
+     "text": "Complete: The “Dark On” operation means ____.",
+     "steps": [
+      {
+       "text": "In other words, the switch is on when it is “in the dark”."
+      }
+     ],
+     "answer": "the photoelectric switch is energized when the beam of light is interrupted",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 5"
+    },
+    {
+     "kind": "open",
+     "id": "o34",
+     "lecture": "l4",
+     "style": "written",
+     "text": "Complete: The term encoder is used for a device that ____.",
+     "steps": [
+      {
+       "text": "Rotary encoders measure angle and linear encoders measure distance."
+      }
+     ],
+     "answer": "provides a digital output as a result of angular or linear displacement",
+     "ref": "Answer model of the December 2021 midterm",
+     "group": "Q2 · 6"
+    },
+    {
+     "kind": "mcq",
+     "id": "m39",
+     "lecture": "mot",
+     "group": "Q3 · 1",
+     "text": "The stepper motor has ____ that will connect to the microcontroller board.",
+     "options": [
+      "2 wires",
+      "6 wires",
+      "3 wires"
+     ],
+     "answer": 1,
+     "why": "Two for 0 V and 5 V, and four for the coils.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "m38",
+     "lecture": "l3",
+     "group": "Q3 · 2",
+     "text": "The switch that can be used with metallic and non-metallic objects is the ____.",
+     "options": [
+      "capacitive proximity switch",
+      "inductive proximity switch",
+      "potentiometer"
+     ],
+     "answer": 0,
+     "why": "The capacitive switch also reacts to non-metals, because they change the dielectric.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "m40",
+     "lecture": "l4",
+     "group": "Q3 · 3",
+     "text": "The most significant problems of ____ sensors are reflections and interference.",
+     "options": [
+      "infrared",
+      "sonar",
+      "laser"
+     ],
+     "answer": 1,
+     "why": "Sound can bounce off a wall at an angle, and other sonars can interfere.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "mcq",
+     "id": "m41",
+     "lecture": "l4",
+     "group": "Q3 · 4",
+     "text": "The ____ output voltage is proportional to the angular velocity of the rotor.",
+     "options": [
+      "encoder",
+      "tachometer",
+      "potentiometer"
+     ],
+     "answer": 1,
+     "why": "The voltage a tachometer generates is proportional to the angular velocity of its rotor.",
+     "ref": "Answer model of this midterm"
+    },
+    {
+     "kind": "open",
+     "id": "o52",
+     "lecture": "ros",
+     "style": "written",
+     "text": "Explain what a node is in ROS (Robot Operating System) and how messages are passed between nodes using topics.",
+     "steps": [
+      {
+       "text": "A node is an executable program that does one job, such as reading a sensor or controlling a motor. A robot system is made of many nodes."
+      },
+      {
+       "text": "A topic is a named channel that carries one type of message."
+      },
+      {
+       "text": "A publisher node sends messages to the topic, and every subscriber of that topic receives them. The nodes do not need to know each other."
+      },
+      {
+       "text": "The ROS master introduces the publisher to the subscribers, then the data flows directly between them."
+      }
+     ],
+     "group": "Q4.1"
+    },
+    {
+     "kind": "open",
+     "id": "o53",
+     "lecture": "ros",
+     "style": "written",
+     "text": "ROS is an operating system: true or false? Explain your answer.",
+     "steps": [
+      {
+       "text": "It does not manage the hardware, memory or processes of the computer. It runs on top of a real operating system such as Linux (Ubuntu)."
+      },
+      {
+       "text": "It is a set of libraries, tools and conventions (middleware) for writing robot software, and it passes messages between nodes."
+      }
+     ],
+     "answer": "False",
+     "group": "Q4.2"
+    },
+    {
+     "kind": "open",
+     "id": "o54",
+     "lecture": "ros",
+     "style": "written",
+     "text": "Write the output of the following commands: a) `rostopic echo /topic` b) `rostopic info /chatter`",
+     "steps": [
+      {
+       "text": "a) It prints every message published on `/topic`, one after another, until you stop it with Ctrl+C. For a String message: `data: \"hello world\"` then `---`."
+      },
+      {
+       "text": "b) It prints the information of the topic: its message type, its publishers and its subscribers.",
+       "table": {
+        "caption": "Output of rostopic info /chatter",
+        "head": [
+         "Line",
+         "Example"
+        ],
+        "rows": [
+         [
+          "Type",
+          "std_msgs/String"
+         ],
+         [
+          "Publishers",
+          "/talker (http://host:port/)"
+         ],
+         [
+          "Subscribers",
+          "/listener (http://host:port/)"
+         ]
+        ]
+       }
+      }
+     ],
+     "group": "Q4.3"
+    }
+   ]
+  }
+ ]
+}

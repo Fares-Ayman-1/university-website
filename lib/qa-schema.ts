@@ -16,8 +16,12 @@ const tableSchema = z
     message: "Every table row (and the head) must have the same number of cells",
   });
 
+/** Final drills only: the same id marks the same question in several exams; lecture is where it belongs. */
+const placement = { id: z.string().optional(), lecture: z.string().optional() };
+
 const mcqSchema = z.object({
   kind: z.literal("mcq"),
+  ...placement,
   /** Shown on the card, e.g. "Chapter 2a" or "Dr. Shadia · Nov 2025" */
   group: z.string(),
   text: z.string(),
@@ -25,6 +29,8 @@ const mcqSchema = z.object({
   given: z.array(tableSchema).optional(),
   image: z.string().optional(),
   alt: z.string().optional(),
+  /** A wide figure (several pictures in a row): may use the full card width */
+  wide: z.boolean().optional(),
   options: z.array(z.string()).min(2).max(5),
   /** Index into options */
   answer: z.number().int().nonnegative(),
@@ -36,6 +42,7 @@ const mcqSchema = z.object({
 
 const sortSchema = z.object({
   kind: z.literal("sort"),
+  ...placement,
   group: z.string(),
   text: z.string(),
   categories: z.array(z.string()).min(2),
@@ -50,12 +57,25 @@ const sortSchema = z.object({
  */
 const openSchema = z.object({
   kind: z.literal("open"),
+  ...placement,
   style: z.enum(["problem", "written"]),
   group: z.string(),
   text: z.string(),
   given: z.array(tableSchema).optional(),
+  image: z.string().optional(),
+  alt: z.string().optional(),
+  wide: z.boolean().optional(),
   /** The model answer, one step or point per entry */
-  steps: z.array(z.object({ text: z.string(), table: tableSchema.optional() })).min(1),
+  steps: z
+    .array(
+      z.object({
+        text: z.string(),
+        table: tableSchema.optional(),
+        image: z.string().optional(),
+        alt: z.string().optional(),
+      }),
+    )
+    .min(1),
   /** The final result, shown in bold after the steps */
   answer: z.string().optional(),
   why: z.string().optional(),
@@ -79,6 +99,14 @@ export const qaDrillSchema = z.object({
   order: z.number().default(0),
   /** The HTML file it was imported from */
   source: z.string(),
+  /**
+   * Set on a final drill: its banks are the exams, and every question names one of these lectures,
+   * so the student can choose to sort by lecture or by exam (components/qa/FinalDrill.tsx).
+   */
+  lectures: z
+    .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), tag: z.string(), name: z.string(), scope: z.string() }))
+    .min(1)
+    .optional(),
   banks: z
     .array(
       z.object({
@@ -99,4 +127,5 @@ export type QaOpen = z.infer<typeof openSchema>;
 export type QaTable = z.infer<typeof tableSchema>;
 export type QaDrillData = z.infer<typeof qaDrillSchema>;
 export type QaBank = QaDrillData["banks"][number];
+export type QaLecture = NonNullable<QaDrillData["lectures"]>[number];
 export type QaDrill = QaDrillData & { slug: string; subject: string; questionCount: number };

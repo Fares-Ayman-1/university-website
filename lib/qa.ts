@@ -33,7 +33,14 @@ export const getDrills = cache((subject: string): QaDrill[] => {
           if (bad) throw new Error(`Bad answer key in ${subject}/qa/${file}: ${bank.id} question ${i + 1}`);
         }),
       );
-      const questionCount = data.banks.reduce((n, bank) => n + bank.questions.length, 0);
+      const questions = data.banks.flatMap((bank) => bank.questions);
+      if (data.lectures) {
+        const lectures = new Set(data.lectures.map((lecture) => lecture.id));
+        const lost = questions.find((q) => !q.id || !q.lecture || !lectures.has(q.lecture));
+        if (lost) throw new Error(`Question without an id or a known lecture in ${subject}/qa/${file}: ${lost.text}`);
+      }
+      // A final drill repeats a question in every exam that asked it: count it once.
+      const questionCount = data.lectures ? new Set(questions.map((q) => q.id)).size : questions.length;
       return { ...data, slug, subject, questionCount };
     })
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
