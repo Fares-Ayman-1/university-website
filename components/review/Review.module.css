@@ -231,8 +231,14 @@
   margin-bottom: var(--space-3);
 }
 
-.select select {
+/* Without a limit here, the longest lecture title set the width and pushed phones sideways. */
+.select {
+  min-width: 0;
   max-width: min(100%, 340px);
+}
+
+.select select {
+  max-width: 100%;
   padding: 9px 12px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
@@ -258,6 +264,8 @@
 
 .card {
   display: grid;
+  /* A long equation on the back must not make the card wider than the page. */
+  grid-template-columns: minmax(0, 1fr);
   min-height: 280px;
   padding: 28px;
   border: 1px solid var(--border);
@@ -363,6 +371,27 @@
 
 .definition :global(.katex-display) {
   margin: 0.6em 0;
+}
+
+/* Long equations continue on a second line instead of being cut at the edge of the card. */
+.definition :global(.katex-display > .katex) {
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .definition :global(.katex-display) {
+    font-size: 0.88em;
+  }
+}
+
+@media (max-width: 374px) {
+  .term {
+    font-size: var(--text-2xl);
+  }
 }
 
 .cardFooter {

@@ -103,12 +103,39 @@
   margin-left: auto;
 }
 
-@media (min-width: 640px) {
+/* The subject links need this much room; below it the bar keeps the phone layout. */
+@media (min-width: 700px) {
   .nav {
     display: flex;
   }
 
   .actions {
     margin-left: 0;
+  }
+}
+
+/* Upright tablets: all the links fit once they sit closer together. */
+@media (min-width: 700px) and (max-width: 839px) {
+  .inner {
+    gap: 12px;
+  }
+
+  .navLink {
+    padding-inline: 7px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 374px) {
+  .inner {
+    gap: 8px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .wordmarkText {
+    font-size: 1.05rem;
   }
 }
