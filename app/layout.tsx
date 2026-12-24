@@ -8,6 +8,8 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+// Keep the "katex" version in package.json equal to the one rehype-katex uses: other versions
+// rename the classes, and exponents then lose their size.
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";

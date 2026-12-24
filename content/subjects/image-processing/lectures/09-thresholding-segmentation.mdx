@@ -403,9 +403,15 @@ A threshold $T$ splits the levels into class 1, levels $0 \dots T$, and class 2,
 
 $$
 \begin{aligned}
-q_1(T) &= \sum_{i=0}^{T} p(i) & q_2(T) &= \sum_{i=T+1}^{L-1} p(i) = 1 - q_1(T) \\
-\mu_1(T) &= \sum_{i=0}^{T} i\,\frac{p(i)}{q_1(T)} & \mu_2(T) &= \sum_{i=T+1}^{L-1} i\,\frac{p(i)}{q_2(T)} \\
-\sigma_1^2(T) &= \sum_{i=0}^{T} \big(i - \mu_1(T)\big)^2 \frac{p(i)}{q_1(T)} & \sigma_2^2(T) &= \sum_{i=T+1}^{L-1} \big(i - \mu_2(T)\big)^2 \frac{p(i)}{q_2(T)}
+q_1(T) &= \sum_{i=0}^{T} p(i) \\
+\mu_1(T) &= \sum_{i=0}^{T} i\,\frac{p(i)}{q_1(T)} \\
+\sigma_1^2(T) &= \sum_{i=0}^{T} \big(i - \mu_1(T)\big)^2 \frac{p(i)}{q_1(T)}
+\end{aligned}
+\qquad
+\begin{aligned}
+q_2(T) &= \sum_{i=T+1}^{L-1} p(i) = 1 - q_1(T) \\
+\mu_2(T) &= \sum_{i=T+1}^{L-1} i\,\frac{p(i)}{q_2(T)} \\
+\sigma_2^2(T) &= \sum_{i=T+1}^{L-1} \big(i - \mu_2(T)\big)^2 \frac{p(i)}{q_2(T)}
 \end{aligned}
 $$
 
@@ -484,14 +490,18 @@ In this example the slides use the threshold the other way round: "threshold $T$
 
 $$
 \begin{aligned}
-W_b &= \tfrac{8+7+2}{36} = 0.4722 &
+W_b &= \tfrac{8+7+2}{36} = 0.4722 \\
 \mu_b &= \tfrac{0\times 8 + 1\times 7 + 2\times 2}{17} = 0.6471 \\
-\sigma_b^2 &= \tfrac{0.4187\times 8 + 0.1246\times 7 + 1.8304\times 2}{17} = 0.4637 \\[4pt]
-W_f &= \tfrac{6+9+4}{36} = 0.5278 &
-\mu_f &= \tfrac{3\times 6 + 4\times 9 + 5\times 4}{19} = 3.8947 \\
-\sigma_f^2 &= \tfrac{0.8006\times 6 + 0.0111\times 9 + 1.2216\times 4}{19} = 0.5152 \\[4pt]
-\sigma_w^2 &= W_b\,\sigma_b^2 + W_f\,\sigma_f^2 = 0.4722 \times 0.4637 + 0.5278 \times 0.5152 = 0.4909
+\sigma_b^2 &= \tfrac{0.4187\times 8 + 0.1246\times 7 + 1.8304\times 2}{17} = 0.4637
 \end{aligned}
+\qquad
+\begin{aligned}
+W_f &= \tfrac{6+9+4}{36} = 0.5278 \\
+\mu_f &= \tfrac{3\times 6 + 4\times 9 + 5\times 4}{19} = 3.8947 \\
+\sigma_f^2 &= \tfrac{0.8006\times 6 + 0.0111\times 9 + 1.2216\times 4}{19} = 0.5152
+\end{aligned}
+\qquad
+\sigma_w^2 = W_b\,\sigma_b^2 + W_f\,\sigma_f^2 = 0.4722 \times 0.4637 + 0.5278 \times 0.5152 = 0.4909
 $$
 
 Each number like 0.4187 is a squared distance from the class mean, e.g. $(0 - 0.6471)^2$ and $(3 - 3.8947)^2 = 0.8006$. (On the slide, the middle line of the foreground variance shows the products $0.8006 \times 6 = 4.8033$, $0.0111 \times 9 = 0.0997$ and $1.2216 \times 4 = 4.8864$ in place of the squares; the final 0.5152 is right.)
@@ -535,11 +545,20 @@ The histogram has a dark peak at level 1, a bright peak at level 6, and a valley
 
 $$
 \begin{aligned}
-n_1 &= 6 + 12 + 8 + 2 = 28, & \mu_1 &= \tfrac{0\cdot 6 + 1\cdot 12 + 2\cdot 8 + 3\cdot 2}{28} = \tfrac{34}{28} = 1.2143 \\
-n_2 &= 3 + 10 + 15 + 8 = 36, & \mu_2 &= \tfrac{4\cdot 3 + 5\cdot 10 + 6\cdot 15 + 7\cdot 8}{36} = \tfrac{208}{36} = 5.7778 \\
-q_1 &= \tfrac{28}{64} = 0.4375, & q_2 &= \tfrac{36}{64} = 0.5625 \\
-\sigma_B^2(3) &= 0.4375 \times 0.5625 \times (1.2143 - 5.7778)^2 = 0.24609375 \times 20.8255 = 5.1250
+n_1 &= 6 + 12 + 8 + 2 = 28 \\
+\mu_1 &= \tfrac{0\cdot 6 + 1\cdot 12 + 2\cdot 8 + 3\cdot 2}{28} = \tfrac{34}{28} = 1.2143
 \end{aligned}
+\qquad
+\begin{aligned}
+n_2 &= 3 + 10 + 15 + 8 = 36 \\
+\mu_2 &= \tfrac{4\cdot 3 + 5\cdot 10 + 6\cdot 15 + 7\cdot 8}{36} = \tfrac{208}{36} = 5.7778
+\end{aligned}
+\qquad
+q_1 = \tfrac{28}{64} = 0.4375
+\qquad
+q_2 = \tfrac{36}{64} = 0.5625
+\qquad
+\sigma_B^2(3) = 0.4375 \times 0.5625 \times (1.2143 - 5.7778)^2 = 0.24609375 \times 20.8255 = 5.1250
 $$
 
 Repeating this for every $t$:

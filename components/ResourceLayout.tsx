@@ -8,6 +8,7 @@ import {
   type ResourceItem,
   type Subject,
 } from "@/lib/content";
+import { FitContent } from "./FitContent";
 import { ArLine, ArText } from "./mdx/Arabic";
 import { TableOfContents } from "./TableOfContents";
 import styles from "./ResourceLayout.module.css";
@@ -90,7 +91,10 @@ export function ResourceLayout({
       <div className={`container ${styles.layout}`}>
         <div className={styles.mainCol}>
           <TableOfContents headings={item.headings} variant="inline" />
-          <div className="prose">{children}</div>
+          <div className="prose">
+            {children}
+            <FitContent />
+          </div>
 
           {item.data.sources.length > 0 || item.data.bookRefs.length > 0 ? (
             <section className={styles.sources} aria-labelledby="source-material">

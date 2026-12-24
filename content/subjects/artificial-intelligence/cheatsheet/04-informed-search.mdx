@@ -9,7 +9,7 @@ titleAr: "البحث المُوجَّه"
 <Ar>الدالة الاستدلالية h(n) والمسافات بخط مستقيم</Ar>
 
 $$
-h(n) = \text{estimated cost of the cheapest path from } n \text{ to a goal}, \qquad h(n) \ge 0, \qquad h(\text{goal}) = 0
+h(n) = \text{estimated cost of the cheapest path}\allowbreak\text{ from } n \text{ to a goal}, \qquad h(n) \ge 0, \qquad h(\text{goal}) = 0
 $$
 
 $h(n)$ depends only on the state at $n$, not on the path that reached it; $h_{\text{SLD}}(n)$ is the straight-line distance from city $n$ to Bucharest, in km.
@@ -166,7 +166,7 @@ Fagaras (415) is expanded before Pitesti (417) although it is off the optimal ro
 <Ar>قاعدة توقف `A*`: اختبار الهدف عند الإزالة</Ar>
 
 $$
-\text{return the goal when it is removed: } f(\text{goal}) = g(\text{goal}) \le f(m) \text{ for every } m \text{ on the fringe}
+\text{return the goal when it is removed: }\allowbreak f(\text{goal}) = g(\text{goal}) \le f(m) \text{ for every } m \text{ on the fringe}
 $$
 
 Since $h(\text{goal}) = 0$, a goal's $f$ is its real path cost $g$; generating a goal only puts a candidate on the fringe.

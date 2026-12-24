@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FitContent } from "@/components/FitContent";
 import { ArLine } from "@/components/mdx/Arabic";
 import { getSubject } from "@/lib/content";
 import { getCheatsheet } from "@/lib/cheatsheet";
@@ -58,7 +59,10 @@ export default async function CheatsheetPage({ params }: Props) {
                 {part.title}
                 <ArLine>{part.titleAr}</ArLine>
               </h2>
-              <div className="prose">{rendered[i]}</div>
+              <div className="prose">
+                {rendered[i]}
+                <FitContent />
+              </div>
             </section>
           ))}
         </>

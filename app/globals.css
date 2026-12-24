@@ -363,6 +363,7 @@ html:has(dialog[open]) {
   line-height: 1.75;
   color: var(--text);
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .prose > * + * {
@@ -477,7 +478,8 @@ html:has(dialog[open]) {
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  /* --fit and data-squeeze are set by FitContent when the columns are too wide for the page. */
+  font-size: calc(0.95rem * var(--fit, 1));
 }
 
 .prose th,
@@ -492,9 +494,28 @@ html:has(dialog[open]) {
   background: var(--navy);
   color: var(--cream);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--fit, 1));
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+/* On phones, headings wrap and cells tighten so every column shows at once. */
+@media (max-width: 640px) {
+  .prose table {
+    font-size: calc(0.85rem * var(--fit, 1));
+    hyphens: auto;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 8px 7px;
+  }
+
+  .prose th {
+    font-size: calc(0.78rem * var(--fit, 1));
+    letter-spacing: 0;
+    white-space: normal;
+  }
 }
 
 :root[data-theme="dark"] .prose th {
@@ -510,6 +531,15 @@ html:has(dialog[open]) {
   border-bottom: 0;
 }
 
+.prose .table-wrap[data-squeeze~="tight"] :is(th, td) {
+  padding-inline: 4px;
+}
+
+.prose .table-wrap[data-squeeze~="headings"] th,
+.prose .table-wrap[data-squeeze~="values"] td {
+  overflow-wrap: anywhere;
+}
+
 /* KaTeX */
 .prose .katex-display {
   margin: 1.4em 0;
@@ -523,6 +553,41 @@ html:has(dialog[open]) {
 
 .prose .katex {
   font-size: 1.08em;
+}
+
+/* Statements written side by side move to a new line when they do not fit (see rehype-fit.ts);
+   --fit is set by FitContent when one still cannot. */
+.prose .katex-display > .katex {
+  white-space: normal;
+  font-size: calc(1.08em * var(--fit, 1));
+}
+
+.prose .katex-display .eq-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em 2em;
+}
+
+.prose .katex-display .eq-part {
+  max-width: 100%;
+}
+
+.prose .katex-display[data-one-line] .eq-part {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .prose .katex-display {
+    padding: 16px 8px;
+  }
+}
+
+@media (max-width: 374px) {
+  .prose .katex {
+    font-size: 0.95em;
+  }
 }
 
 /* Code blocks (rehype-pretty-code) */
@@ -548,19 +613,24 @@ html:has(dialog[open]) {
   padding: 16px 0;
   overflow-x: auto;
   font-family: var(--font-code);
-  font-size: 0.875rem;
+  /* Shrinks a little so the longest line (--cols characters, 0.6em each) fits, then wraps. */
+  font-size: clamp(0.75rem, (100cqi - 42px) / (var(--cols, 60) * 0.6), 0.875rem);
   line-height: 1.7;
   background: var(--code-bg) !important;
 }
 
 .prose pre > code {
   display: grid;
-  min-width: 100%;
-  width: max-content;
+  grid-template-columns: minmax(0, 1fr);
 }
 
+/* A wrapped line continues two characters deeper than it started. */
 .prose pre [data-line] {
-  padding-inline: 20px;
+  --hang: calc((min(var(--indent, 0), 8) + 2) * 1ch);
+  padding-inline: calc(20px + var(--hang)) 20px;
+  text-indent: calc(-1 * var(--hang));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .prose pre [data-highlighted-line] {

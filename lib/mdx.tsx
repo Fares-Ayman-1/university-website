@@ -9,6 +9,7 @@ import rehypeKatex from "rehype-katex";
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
 import { createMdxComponents } from "@/components/mdx";
 import { quantroCodeTheme } from "./code-theme";
+import { rehypeFit } from "./rehype-fit";
 import { remarkArabic } from "./remark-arabic";
 import type { Collection, ResourceItem } from "./content";
 
@@ -38,6 +39,7 @@ async function compile(source: string, context: RenderContext, overrides: MDXCom
           ],
           rehypeKatex,
           [rehypePrettyCode, prettyCodeOptions],
+          rehypeFit,
         ],
       },
     },
