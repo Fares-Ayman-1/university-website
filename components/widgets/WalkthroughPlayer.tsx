@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Enlarge } from "@/components/Enlarge";
-import { ArLine, isolateLatin } from "@/components/mdx/Arabic";
+import { ArLine, richArabic } from "@/components/mdx/Arabic";
 import type { WalkthroughDef } from "@/lib/widgets/walkthrough";
 import { stepOf } from "./i18n";
 import { bi, type Bi } from "./types";
@@ -24,12 +24,9 @@ const T = {
 
 const both = (text: Bi) => `${text.en} · ${text.ar}`;
 
-/** `**bold**` inside a point's text. Arabic pieces keep their English runs isolated. */
-function rich(text: string, arabic = false) {
-  return text.split("**").map((part, i) => {
-    const content = arabic ? isolateLatin(part) : part;
-    return i % 2 ? <strong key={i}>{content}</strong> : <Fragment key={i}>{content}</Fragment>;
-  });
+/** `**bold**` inside a point's text (`richArabic` does the same for the Arabic). */
+function rich(text: string) {
+  return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
 }
 
 /** English, with the Arabic line only when it says something different ("SQL" needs none). */
@@ -46,7 +43,7 @@ function RichBi({ text }: { text: Bi }) {
   return (
     <>
       {rich(text.en)}
-      <ArLine>{rich(text.ar, true)}</ArLine>
+      <ArLine>{richArabic(text.ar)}</ArLine>
     </>
   );
 }
@@ -208,7 +205,7 @@ export function WalkthroughPlayer({ def }: { def: WalkthroughDef }) {
         <p className={w.analogy}>
           <span className={w.analogyLabel}>{T.analogy.en}</span> {rich(def.analogy.en)}
           <ArLine>
-            <span className={w.analogyLabel}>{T.analogy.ar}</span> {rich(def.analogy.ar, true)}
+            <span className={w.analogyLabel}>{T.analogy.ar}</span> {richArabic(def.analogy.ar)}
           </ArLine>
         </p>
       ) : null}

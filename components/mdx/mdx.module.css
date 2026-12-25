@@ -137,6 +137,11 @@
   color: #fff;
 }
 
+/* The band is dark in both themes, so its Arabic must not take the page's text colour. */
+.definitionText :global(.ar) {
+  color: inherit !important;
+}
+
 .definitionText strong {
   color: var(--gold);
 }
