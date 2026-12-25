@@ -15,7 +15,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RevealObserver } from "@/components/RevealObserver";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { THEME_COLOR, THEME_STORAGE_KEY } from "@/lib/theme";
 import { ARABIC_STORAGE_KEY } from "@/lib/arabic";
 
 export const metadata: Metadata = {
@@ -24,16 +24,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F1EA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C1A40" },
-  ],
+  // The default theme's colour; ThemeToggle updates it when the visitor's saved theme is dark.
+  themeColor: THEME_COLOR.light,
 };
 
+// Light is the default whatever the device setting; dark applies only once the visitor picks it.
 // Runs before first paint so the page never flashes the wrong theme.
 const themeInitScript = `(function(){try{var t=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,
-)});if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme="light"}})();`;
+)});if(t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme="light"}})();`;
 
 // Arabic translations are shown unless the visitor turned them off; also set before paint.
 const arabicInitScript = `(function(){var a="on";try{if(localStorage.getItem(${JSON.stringify(

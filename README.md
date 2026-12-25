@@ -162,7 +162,7 @@ The favicon and touch icon are `app/icon.png` and `app/apple-icon.png`: the crea
 
 ## Theme
 
-Colour tokens live in `app/globals.css` under `:root[data-theme="light"]` and `:root[data-theme="dark"]`. An inline script in `app/layout.tsx` applies the saved theme (or the OS preference) before the first paint, so the page never flashes the wrong theme. `components/ThemeToggle.tsx` uses the View Transitions API to reveal the new theme as a circle growing from the toggle button. When the browser has no View Transitions support, or the user prefers reduced motion, the theme switches instantly.
+Colour tokens live in `app/globals.css` under `:root[data-theme="light"]` and `:root[data-theme="dark"]`. An inline script in `app/layout.tsx` applies the saved theme before the first paint (light is the default, whatever the device setting; dark applies once the visitor picks it), so the page never flashes the wrong theme. `components/ThemeToggle.tsx` uses the View Transitions API to reveal the new theme as a circle growing from the toggle button. When the browser has no View Transitions support, or the user prefers reduced motion, the theme switches instantly.
 
 ## Deploy on Vercel
 

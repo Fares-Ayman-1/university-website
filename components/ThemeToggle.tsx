@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { applyTheme, hasStoredTheme, readTheme } from "@/lib/theme";
+import { applyTheme, readTheme, syncThemeColor } from "@/lib/theme";
 import { DUR_MS, EASE_CSS, prefersReducedMotion } from "@/lib/motion";
 import styles from "./ThemeToggle.module.css";
 
@@ -11,14 +11,13 @@ const REVEAL_EASING = EASE_CSS.inOutSmooth;
 export function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Follow OS theme changes until the visitor picks a theme themselves.
+  // Next.js writes the light theme's browser bar colour on load and again on every navigation;
+  // put back the current theme's colour each time.
   useEffect(() => {
-    const query = matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (event: MediaQueryListEvent) => {
-      if (!hasStoredTheme()) applyTheme(event.matches ? "dark" : "light", false);
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    syncThemeColor();
+    const observer = new MutationObserver(syncThemeColor);
+    observer.observe(document.head, { childList: true, subtree: true, attributeFilter: ["content"] });
+    return () => observer.disconnect();
   }, []);
 
   function toggle() {
