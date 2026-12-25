@@ -29,21 +29,21 @@
   },
   {
    "id": "mot",
-   "tag": "Ch 7",
-   "name": "Motors",
-   "scope": "DC, stepper, servo, gearing"
+   "tag": "Lecture 5",
+   "name": "Actuators",
+   "scope": "DC, stepper and servo motors, gears, PWM"
   },
   {
    "id": "kin1",
-   "tag": "Ch 8",
-   "name": "Frames",
-   "scope": "Moving a point between frames"
+   "tag": "Lecture 6",
+   "name": "Robot Kinematics I",
+   "scope": "Frames, moving a point between frames"
   },
   {
    "id": "kin2",
-   "tag": "Ch 9",
-   "name": "Forward Kinematics",
-   "scope": "FKP and D-H tables"
+   "tag": "Lectures 7 & 8",
+   "name": "Robot Kinematics II",
+   "scope": "Forward kinematics and D-H tables"
   },
   {
    "id": "ros",

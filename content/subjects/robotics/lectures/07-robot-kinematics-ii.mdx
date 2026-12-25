@@ -1,0 +1,472 @@
+---
+number: 7
+title: "Robot Kinematics II: Forward Kinematics (Lectures 7 & 8)"
+titleAr: "حركيات الروبوت 2: الحركيات الأمامية (المحاضرتان 7 و8)"
+summary: Where is the hand, given the joint values? Covers the five-step Denavit–Hartenberg method, how to place each frame, the four D-H parameters, the D-H matrix, and four arms solved from drawing to answer.
+summaryAr: "أين اليد إذا عُرفت قيم المفاصل؟ طريقة دينافيت–هارتنبرغ (D-H) بخطواتها الخمس، وكيفية وضع كل إطار، والمعاملات الأربعة، ومصفوفة D-H، وأربع أذرع محلولة من الرسم حتى الناتج."
+topics: [Forward kinematics, D-H convention, Joint angle, Link offset, Link length, Link twist, D-H matrix, Planar arm]
+duration: 75 min study
+sources:
+  - file: lectures/Lecture 7 8_Robot Kinematics II.pdf
+    label: Robotics Lectures 7 & 8 – Robot Kinematics II (slides)
+    pages: "1-41"
+bookRefs:
+  - book: robotics-book
+    chapter: Ch 9 · Forward Kinematics and the D-H Convention
+    pages: "184–203"
+---
+
+<Objectives>
+
+- State the **forward kinematics problem** and solve it by multiplying link matrices.
+  <Ar>صياغة **مسألة الحركيات الأمامية** وحلّها بضرب مصفوفات الوصلات.</Ar>
+- Attach a frame to every link with the **D-H rules**.
+  <Ar>تثبيت إطار على كل وصلة باستخدام **قواعد D-H**.</Ar>
+- Read the four parameters **θ, d, a, α** off a drawing and say which one varies.
+  <Ar>استخراج المعاملات الأربعة **θ و d و a و α** من الرسم، وتحديد أيها يتغير.</Ar>
+- Write the **D-H matrix** of each row and find the arm matrix.
+  <Ar>كتابة **مصفوفة D-H** لكل صف وإيجاد مصفوفة الذراع.</Ar>
+- Solve a two-link planar arm and arms with **prismatic** joints.
+  <Ar>حلّ ذراع مستوية بوصلتين، وأذرع فيها مفاصل **منزلقة (prismatic)**.</Ar>
+
+</Objectives>
+
+## The forward kinematics problem
+
+<Ar>مسألة الحركيات الأمامية</Ar>
+
+<Walkthrough id="rob7-fkp" expect="given-find, cancel, steps" />
+
+<Definition term="Forward kinematics problem (FKP)" termAr="مسألة الحركيات الأمامية (FKP)">
+  <strong>Given</strong> the joint variables of the robot, <strong>determine</strong> the position and orientation of the end effector.
+
+  <Ar><strong>المعطى</strong> متغيرات مفاصل الروبوت، و<strong>المطلوب</strong> تحديد موضع المؤثِّر النهائي واتجاهه.</Ar>
+</Definition>
+
+The answer is one matrix, the **arm matrix**. It is the product of one matrix per link:
+
+<Ar>الناتج مصفوفة واحدة هي **مصفوفة الذراع (arm matrix)**، وهي حاصل ضرب مصفوفة لكل وصلة:</Ar>
+
+$$
+{}^0T_6 = {}^0T_1\,{}^1T_2\,{}^2T_3\,{}^3T_4\,{}^4T_5\,{}^5T_6 = {}^0T_3\;{}^3T_6
+$$
+
+The method has five steps, and it never changes:
+
+<Ar>للطريقة خمس خطوات لا تتغير أبدًا:</Ar>
+
+1. **Label the links** from the base (link 0) to the hand (link n).
+   <Ar>**رقّم الوصلات** من القاعدة (الوصلة 0) إلى اليد (الوصلة n).</Ar>
+2. **Attach a frame** to every link, following the three rules below.
+   <Ar>**ثبّت إطارًا** على كل وصلة وفق القواعد الثلاث أدناه.</Ar>
+3. **Fill the D-H table**: four parameters for each joint.
+   <Ar>**املأ جدول D-H**: أربعة معاملات لكل مفصل.</Ar>
+4. **Substitute** each row in the D-H matrix.
+   <Ar>**عوّض** بكل صف في مصفوفة D-H.</Ar>
+5. **Multiply** the matrices to get the arm matrix as a function of the joint variables.
+   <Ar>**اضرب** المصفوفات لتحصل على مصفوفة الذراع بدلالة متغيرات المفاصل.</Ar>
+
+## Attaching the frames
+
+<Ar>تثبيت الإطارات</Ar>
+
+<Walkthrough id="rob7-frames" expect="rules, cases, ends" />
+
+Frames could be placed anywhere, but then every engineer would get a different table. The **Denavit–Hartenberg (D-H) convention** fixes the choice:
+
+<Ar>يمكن وضع الإطارات في أي مكان، لكن حينها سيحصل كل مهندس على جدول مختلف. لذلك يثبّت **اصطلاح دينافيت–هارتنبرغ (D-H)** هذا الاختيار:</Ar>
+
+1. $Z_{i-1}$ lies along the **axis of motion of joint i**.
+   <Ar>يقع $Z_{i-1}$ على **محور حركة المفصل i**.</Ar>
+2. $X_i$ is **normal to** $Z_{i-1}$ and points away from it.
+   <Ar>يكون $X_i$ **عموديًا على** $Z_{i-1}$ ويشير بعيدًا عنه.</Ar>
+3. $Y_i$ completes the **right-handed** coordinate system.
+   <Ar>يكمل $Y_i$ نظام الإحداثيات **بقاعدة اليد اليمنى**.</Ar>
+
+| $Z_{i-1}$ and $Z_i$ are <Ar>محورا Z</Ar> | Put $X_i$ <Ar>ضع $X_i$</Ar> | What becomes simple <Ar>ما الذي يصبح بسيطًا</Ar> |
+|---|---|---|
+| Not coplanar <Ar>غير مستويين</Ar> | Along their only common normal <Ar>على عمودهما المشترك الوحيد</Ar> | Nothing, all four may be non-zero <Ar>لا شيء، فقد تكون الأربعة كلها غير صفرية</Ar> |
+| Parallel <Ar>متوازيان</Ar> | Along the common normal through $O_{i-1}$ <Ar>على العمود المشترك المار بـ $O_{i-1}$</Ar> | $d_i = 0$ and $\alpha_i = 0$ <Ar>المعاملان $d_i = 0$ و $\alpha_i = 0$</Ar> |
+| Intersecting <Ar>متقاطعان</Ar> | Normal to the plane of the two axes <Ar>عموديًا على مستوى المحورين</Ar> | $a_i = 0$ |
+
+At the ends there is some freedom. $X_0$ and $Y_0$ are your choice. The last frame takes $Z_n$ parallel to $Z_{n-1}$, with its origin at the centre of the end effector.
+
+<Ar>عند الطرفين توجد بعض الحرية: $X_0$ و $Y_0$ من اختيارك. وفي الإطار الأخير يكون $Z_n$ موازيًا لـ $Z_{n-1}$ ونقطة أصله في مركز المؤثِّر النهائي.</Ar>
+
+<Callout type="warning" title="The numbers are one apart" titleAr="الفرق بين الرقمين واحد">
+
+Joint 1 carries $Z_0$, joint 2 carries $Z_1$, and so on. Placing $Z_i$ on joint i shifts the whole table by one row, and it is the commonest mistake in the method.
+
+<Ar>المفصل 1 يحمل $Z_0$ والمفصل 2 يحمل $Z_1$ وهكذا. وضع $Z_i$ على المفصل i يزيح الجدول كله صفًا واحدًا، وهو أكثر الأخطاء شيوعًا في هذه الطريقة.</Ar>
+</Callout>
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+Slide 35 says $z_i$ lies along joint i, but slides 8 and 10 give the rule used everywhere else: $Z_{i-1}$ lies along joint i. Slide 35 also says that $z_0$ "intersects" $z_1$, while in its figure the two axes lie on the same vertical line. That is why $\alpha_1 = 0$ and $a_1 = 0$ there.
+
+<Ar>تقول الشريحة 35 إن $z_i$ يقع على المفصل i، لكن الشريحتين 8 و10 تعطيان القاعدة المستخدمة في كل مكان آخر: يقع $Z_{i-1}$ على المفصل i. وتقول الشريحة 35 أيضًا إن $z_0$ "يتقاطع" مع $z_1$، بينما يقع المحوران في الرسم على الخط الرأسي نفسه. ولهذا يكون $\alpha_1 = 0$ و $a_1 = 0$ هناك.</Ar>
+</Callout>
+
+## The four parameters
+
+<Ar>المعاملات الأربعة</Ar>
+
+<Walkthrough id="rob7-parameters" expect="moves, variable" />
+
+Four numbers carry frame i−1 onto frame i. Two of them belong to the z axis and two to the x axis:
+
+<Ar>أربعة أرقام تنقل الإطار i−1 حتى ينطبق على الإطار i. اثنان منها يخصان المحور z واثنان يخصان المحور x:</Ar>
+
+| Parameter <Ar>المعامل</Ar> | Name <Ar>الاسم</Ar> | Measured <Ar>كيف يُقاس</Ar> | Varies when <Ar>يتغير عندما</Ar> |
+|---|---|---|---|
+| $\theta_i$ | Joint angle <Ar>زاوية المفصل</Ar> | From $X_{i-1}$ to $X_i$, about $Z_{i-1}$ <Ar>من $X_{i-1}$ إلى $X_i$ حول $Z_{i-1}$</Ar> | The joint is revolute <Ar>يكون المفصل دوّارًا</Ar> |
+| $d_i$ | Joint distance (link offset) <Ar>مسافة المفصل (إزاحة الوصلة)</Ar> | From $O_{i-1}$ to where $X_i$ meets $Z_{i-1}$, along $Z_{i-1}$ <Ar>من $O_{i-1}$ إلى نقطة التقاء $X_i$ مع $Z_{i-1}$ على امتداد $Z_{i-1}$</Ar> | The joint is prismatic <Ar>يكون المفصل منزلقًا</Ar> |
+| $a_i$ | Link length <Ar>طول الوصلة</Ar> | From where $X_i$ meets $Z_{i-1}$ to $O_i$, along $X_i$ <Ar>من نقطة التقاء $X_i$ مع $Z_{i-1}$ إلى $O_i$ على امتداد $X_i$</Ar> | Never <Ar>أبدًا</Ar> |
+| $\alpha_i$ | Link twist <Ar>التواء الوصلة</Ar> | From $Z_{i-1}$ to $Z_i$, about $X_i$ <Ar>من $Z_{i-1}$ إلى $Z_i$ حول $X_i$</Ar> | Never <Ar>أبدًا</Ar> |
+
+Angles follow the **right-hand rule**: point your thumb along the axis and your fingers curl in the positive direction.
+
+<Ar>تتبع الزوايا **قاعدة اليد اليمنى**: وجّه إبهامك على امتداد المحور فتلتف أصابعك في الاتجاه الموجب.</Ar>
+
+## The D-H matrix
+
+<Ar>مصفوفة D-H</Ar>
+
+<Walkthrough id="rob7-matrix" expect="build, read; position=(−0.6, 1.039, 1.1)" />
+
+Multiplying the four moves gives one matrix that works for every joint:
+
+<Ar>ضرب الحركات الأربع يعطي مصفوفة واحدة تصلح لكل مفصل:</Ar>
+
+$$
+{}^{i-1}T_i =
+\begin{bmatrix}
+C\theta & -S\theta C\alpha & S\theta S\alpha & aC\theta \\
+S\theta & C\theta C\alpha & -C\theta S\alpha & aS\theta \\
+0 & S\alpha & C\alpha & d \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$
+
+Slide 14 also prints a version for prismatic joints. It is the same matrix with $a = 0$, so there is nothing new to memorise.
+
+<Ar>تعرض الشريحة 14 أيضًا نسخة للمفاصل المنزلقة. وهي المصفوفة نفسها مع $a = 0$، فلا شيء جديد تحفظه.</Ar>
+
+In the final arm matrix, **column 4** is the position of the hand and **column 3** is its approach direction, both written in the base frame.
+
+<Ar>في مصفوفة الذراع النهائية يكون **العمود 4** موضع اليد و**العمود 3** اتجاه اقترابها، وكلاهما مكتوب في إطار القاعدة.</Ar>
+
+## Worked example: a two-link planar arm
+
+<Ar>مثال محلول: ذراع مستوية بوصلتين</Ar>
+
+<Walkthrough id="rob7-planar" expect="table, multiply, numbers; x=424.1; y=489.8; angle=75; distance=647.8; farthest=700; nearest=100" />
+
+This is example 1 of the lecture (slides 15 to 19). The same arm comes back in the past exams.
+
+<Ar>هذا هو المثال 1 في المحاضرة (الشرائح 15 إلى 19). وتتكرر هذه الذراع نفسها في امتحانات السنوات السابقة.</Ar>
+
+<SlideFigure page={16} caption="The frames and the D-H table of the two-link arm. Each X axis runs along its link and all the Z axes come out of the page." captionAr="إطارات الذراع ذات الوصلتين وجدول D-H. يمتد كل محور X على وصلته، وتخرج كل محاور Z من الصفحة." />
+
+With $\alpha = 0$ and $d = 0$ the D-H matrix becomes simple:
+
+<Ar>مع $\alpha = 0$ و $d = 0$ تصبح مصفوفة D-H بسيطة:</Ar>
+
+$$
+{}^0T_1 = \begin{bmatrix} C_1 & -S_1 & 0 & L_1C_1 \\ S_1 & C_1 & 0 & L_1S_1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+$$
+{}^1T_2 = \begin{bmatrix} C_2 & -S_2 & 0 & L_2C_2 \\ S_2 & C_2 & 0 & L_2S_2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+Multiply them, then use $C_1C_2 - S_1S_2 = C_{12}$ and $S_1C_2 + C_1S_2 = S_{12}$, where $C_{12} = \cos(\theta_1 + \theta_2)$:
+
+<Ar>اضربهما، ثم استخدم $C_1C_2 - S_1S_2 = C_{12}$ و $S_1C_2 + C_1S_2 = S_{12}$، حيث $C_{12} = \cos(\theta_1 + \theta_2)$:</Ar>
+
+$$
+{}^0T_2 = \begin{bmatrix} C_{12} & -S_{12} & 0 & L_1C_1 + L_2C_{12} \\ S_{12} & C_{12} & 0 & L_1S_1 + L_2S_{12} \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+<Callout type="example" title="With numbers" titleAr="بالأرقام">
+
+For $\theta_1 = 10°$ and $\theta_2 = -15°$ (slide 19), $\theta_1 + \theta_2 = -5°$:
+
+<Ar>عندما $\theta_1 = 10°$ و $\theta_2 = -15°$ (الشريحة 19) يكون $\theta_1 + \theta_2 = -5°$:</Ar>
+
+$$
+\begin{aligned}
+x &= 0.985\,L_1 + 0.996\,L_2 \\
+y &= 0.174\,L_1 - 0.087\,L_2
+\end{aligned}
+$$
+
+For $L_1 = 400$ mm, $L_2 = 300$ mm, $\theta_1 = 30°$ and $\theta_2 = 45°$ (book, p. 193):
+
+<Ar>وعندما $L_1 = 400$ mm و $L_2 = 300$ mm و $\theta_1 = 30°$ و $\theta_2 = 45°$ (الكتاب، ص 193):</Ar>
+
+$$
+\begin{aligned}
+x &= 400\cos 30° + 300\cos 75° = 424.1 \\
+y &= 400\sin 30° + 300\sin 75° = 489.8
+\end{aligned}
+$$
+
+The hand is 647.8 mm from the base, inside the arm's limits of 100 and 700 mm. (The book rounds each term first and prints x as 424.0.)
+
+<Ar>تبعد اليد 647.8 mm عن القاعدة، أي ضمن حدود الذراع 100 و700 mm. (يقرّب الكتاب كل حد أولًا فيكتب x على أنها 424.0.)</Ar>
+</Callout>
+
+<Callout type="warning" title="Two easy mistakes" titleAr="خطآن سهلان">
+
+Use $\theta_1 + \theta_2$ for the second link, not $\theta_2$ alone: $\theta_2$ is measured from link 1, not from the base. And the identity printed on slide 18 as "C + S = 1" should read $C^2 + S^2 = 1$.
+
+<Ar>استخدم $\theta_1 + \theta_2$ للوصلة الثانية، لا $\theta_2$ وحدها: تُقاس $\theta_2$ من الوصلة 1 لا من القاعدة. والمتطابقة المكتوبة في الشريحة 18 على صورة "C + S = 1" صوابها $C^2 + S^2 = 1$.</Ar>
+</Callout>
+
+## Three more arms
+
+<Ar>ثلاث أذرع أخرى</Ar>
+
+<Walkthrough id="rob7-arms" expect="rrr, rpp, rrp" />
+
+### Three revolute joints (slides 29–34)
+
+<Ar>ثلاثة مفاصل دوّارة (الشرائح 29–34)</Ar>
+
+{/* data-table */}
+
+| Joint <Ar>المفصل</Ar> | θ | α | a | d |
+|---|---|---|---|---|
+| 1 | $\theta_1$ | 90° | 0 | $a_1$ |
+| 2 | $\theta_2$ | 0 | $a_2$ | 0 |
+| 3 | $\theta_3$ | 0 | $a_3$ | 0 |
+
+$$
+\begin{aligned}
+x &= C_1\,(a_2C_2 + a_3C_{23}) \\
+y &= S_1\,(a_2C_2 + a_3C_{23}) \\
+z &= a_1 + a_2S_2 + a_3S_{23}
+\end{aligned}
+$$
+
+The bracket is how far the arm reaches out from the vertical axis. Joint 1 then swings that reach round.
+
+<Ar>القوس هو مدى امتداد الذراع بعيدًا عن المحور الرأسي، ثم يدير المفصل 1 هذا الامتداد حول المحور.</Ar>
+
+<SlideFigure page={30} caption="The three-revolute arm with its frames and table. It is drawn at θ₁ = 90°, with the arm stretched out straight." captionAr="الذراع ذات المفاصل الدوّارة الثلاثة بإطاراتها وجدولها. وهي مرسومة عند θ₁ = 90° والذراع ممدودة." />
+
+### Turn, lift and reach (slides 35–37)
+
+<Ar>دوران ورفع وامتداد (الشرائح 35–37)</Ar>
+
+{/* data-table */}
+
+| Joint <Ar>المفصل</Ar> | θ | α | a | d |
+|---|---|---|---|---|
+| 1 | $\theta_1$ | 0 | 0 | $d_1$ |
+| 2 | 0 | −90° | 0 | $d_2$ |
+| 3 | 0 | 0 | 0 | $d_3$ |
+
+$$
+x = -d_3S_1 \qquad y = d_3C_1 \qquad z = d_1 + d_2
+$$
+
+Here $d_1$ is a constant height. The variables are $\theta_1$, $d_2$ and $d_3$.
+
+<Ar>هنا $d_1$ ارتفاع ثابت، والمتغيرات هي $\theta_1$ و $d_2$ و $d_3$.</Ar>
+
+<SlideFigure page={37} caption="The turn-lift-reach arm and its table. The starred entries are the joint variables." captionAr="ذراع الدوران والرفع والامتداد وجدولها. الخانات المميزة بنجمة هي متغيرات المفاصل." />
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+Book Example 9.2 (pp. 194–195) solves this kind of arm and states $x = d_3\cos\theta_1$, $y = d_3\sin\theta_1$. Its own table gives $x = -d_3\sin\theta_1$, $y = d_3\cos\theta_1$. Test it at $\theta_1 = 0$: after the −90° twist, $z_2$ points along $y_0$, so the hand must be on the y axis. The radius is the same either way, but the direction is 90° apart.
+
+<Ar>يحل المثال 9.2 في الكتاب (ص 194–195) هذا النوع من الأذرع ويذكر $x = d_3\cos\theta_1$ و $y = d_3\sin\theta_1$. لكن جدوله نفسه يعطي $x = -d_3\sin\theta_1$ و $y = d_3\cos\theta_1$. اختبرها عند $\theta_1 = 0$: بعد الالتواء −90° يشير $z_2$ على امتداد $y_0$، فلا بد أن تكون اليد على المحور y. نصف القطر واحد في الحالتين، لكن الاتجاه يختلف بمقدار 90°.</Ar>
+</Callout>
+
+### Turn, turn and slide (slides 20–21)
+
+<Ar>دوران ودوران وانزلاق (الشريحتان 20–21)</Ar>
+
+{/* data-table */}
+
+| Joint <Ar>المفصل</Ar> | θ | α | a | d |
+|---|---|---|---|---|
+| 1 | $\theta_1$ | 0 | $L_1$ | 0 |
+| 2 | $\theta_2$ | 90° | 0 | 0 |
+| 3 | 0 | 0 | 0 | $d_3$ |
+
+$$
+x = L_1C_1 + d_3S_{12} \qquad y = L_1S_1 - d_3C_{12}
+$$
+
+$z_2$ must point along the slide, so $x_2$ stands across the link. The table's $\theta_2$ is therefore the drawing's angle $q_2$ plus 90°. Put $\theta_2 = q_2 + 90°$ in the result and it becomes the planar arm again, with $d_3$ in place of $L_2$.
+
+<Ar>يجب أن يشير $z_2$ على امتداد الانزلاق، لذلك يكون $x_2$ عموديًا على الوصلة. وعليه فإن $\theta_2$ في الجدول هي الزاوية $q_2$ في الرسم مضافًا إليها 90°. عوّض $\theta_2 = q_2 + 90°$ في الناتج فتعود الذراع المستوية نفسها مع $d_3$ بدلًا من $L_2$.</Ar>
+
+### Check your answer
+
+<Ar>تحقق من إجابتك</Ar>
+
+- **Rows and variables**: n joints give n rows, and each row has exactly one variable.
+  <Ar>**الصفوف والمتغيرات**: عدد n من المفاصل يعطي n صفًا، وفي كل صف متغير واحد بالضبط.</Ar>
+- **Test poses**: set the angles to 0° and 90° and compare with the drawing.
+  <Ar>**أوضاع اختبار**: اجعل الزوايا 0° و90° وقارن بالرسم.</Ar>
+- **Rotation block**: every column has length 1.
+  <Ar>**كتلة الدوران**: طول كل عمود 1.</Ar>
+
+<Takeaways>
+
+- **FKP**: joint values in, ${}^0T_n$ out. Label, attach frames, fill the table, substitute, multiply.
+  <Ar>**FKP**: تدخل قيم المفاصل وتخرج ${}^0T_n$. رقّم، ثبّت الإطارات، املأ الجدول، عوّض، اضرب.</Ar>
+- $Z_{i-1}$ is on joint i, and $X_i$ is normal to $Z_{i-1}$. Parallel axes give $d = 0$, intersecting axes give $a = 0$.
+  <Ar>$Z_{i-1}$ على المفصل i، و $X_i$ عمودي على $Z_{i-1}$. المحاور المتوازية تعطي $d = 0$ والمتقاطعة تعطي $a = 0$.</Ar>
+- One parameter varies per joint: **θ** if it is revolute, **d** if it is prismatic. **a** and **α** never change.
+  <Ar>يتغير معامل واحد لكل مفصل: **θ** إذا كان دوّارًا و**d** إذا كان منزلقًا. أما **a** و**α** فلا يتغيران أبدًا.</Ar>
+- Planar arm: $x = L_1C_1 + L_2C_{12}$ and $y = L_1S_1 + L_2S_{12}$.
+  <Ar>الذراع المستوية: $x = L_1C_1 + L_2C_{12}$ و $y = L_1S_1 + L_2S_{12}$.</Ar>
+- Column 4 of the arm matrix is the position, and column 3 is the approach direction.
+  <Ar>العمود 4 في مصفوفة الذراع هو الموضع، والعمود 3 هو اتجاه الاقتراب.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Test poses" titleAr="أوضاع اختبار" level="easy">
+
+For the two-link planar arm, find the hand position at (a) $\theta_1 = \theta_2 = 0$, (b) $\theta_1 = 90°, \theta_2 = 0$, (c) $\theta_1 = 0, \theta_2 = 90°$. Check each one against a sketch.
+
+<Ar>للذراع المستوية ذات الوصلتين، أوجد موضع اليد عند (a) $\theta_1 = \theta_2 = 0$ و (b) $\theta_1 = 90°, \theta_2 = 0$ و (c) $\theta_1 = 0, \theta_2 = 90°$. قارن كل ناتج برسم تخطيطي.</Ar>
+
+<Solution>
+
+(a) $(L_1 + L_2,\ 0)$: straight along x. (b) $(0,\ L_1 + L_2)$: straight up. (c) $(L_1,\ L_2)$: link 1 along x and link 2 up.
+
+<Ar>(a) $(L_1 + L_2,\ 0)$: ممدودة على x. (b) $(0,\ L_1 + L_2)$: ممدودة إلى أعلى. (c) $(L_1,\ L_2)$: الوصلة 1 على x والوصلة 2 إلى أعلى.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="Find the hand" titleAr="أوجد اليد" level="easy">
+
+$L_1 = 400$ mm, $L_2 = 300$ mm, $\theta_1 = 90°$, $\theta_2 = -90°$. Where is the hand, and which way does it point?
+
+<Ar>$L_1 = 400$ mm و $L_2 = 300$ mm و $\theta_1 = 90°$ و $\theta_2 = -90°$. أين اليد؟ وإلى أين تشير؟</Ar>
+
+<Solution>
+
+$\theta_1 + \theta_2 = 0$, so $x = 400 \times 0 + 300 \times 1 = 300$ and $y = 400 \times 1 + 300 \times 0 = 400$. The hand is at **(300, 400) mm** and points along x.
+
+<Ar>$\theta_1 + \theta_2 = 0$، إذن $x = 400 \times 0 + 300 \times 1 = 300$ و $y = 400 \times 1 + 300 \times 0 = 400$. اليد عند **(300, 400) mm** وتشير على امتداد x.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="Count the numbers" titleAr="عدّ الأرقام" level="easy">
+
+How many rows, variables and constants are in the D-H table of a six-axis arm with six revolute joints?
+
+<Ar>كم صفًا ومتغيرًا وثابتًا في جدول D-H لذراع بستة محاور كل مفاصلها دوّارة؟</Ar>
+
+<Solution>
+
+**6 rows**, one per joint. Each row has 4 numbers, so there are 24. Exactly one per row varies: **6 variables** ($\theta_1$ to $\theta_6$) and **18 constants**.
+
+<Ar>**6 صفوف**، صف لكل مفصل. في كل صف 4 أرقام، فالمجموع 24. ويتغير واحد فقط في كل صف: **6 متغيرات** (من $\theta_1$ إلى $\theta_6$) و**18 ثابتًا**.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="From table to position" titleAr="من الجدول إلى الموضع" level="medium">
+
+For the turn-lift-reach arm take $d_1 = 0.5$ m, $d_2 = 0.6$ m, $d_3 = 1.2$ m and $\theta_1 = 90°$. Write ${}^1T_2$, then find the hand.
+
+<Ar>لذراع الدوران والرفع والامتداد خذ $d_1 = 0.5$ m و $d_2 = 0.6$ m و $d_3 = 1.2$ m و $\theta_1 = 90°$. اكتب ${}^1T_2$ ثم أوجد موضع اليد.</Ar>
+
+<Solution>
+
+Row 2 has $\theta = 0$, $\alpha = -90°$, $a = 0$, $d = 0.6$, so $C\alpha = 0$ and $S\alpha = -1$:
+
+<Ar>في الصف 2: $\theta = 0$ و $\alpha = -90°$ و $a = 0$ و $d = 0.6$، إذن $C\alpha = 0$ و $S\alpha = -1$:</Ar>
+
+$$
+{}^1T_2 = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & -1 & 0 & 0.6 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+Then $x = -d_3S_1 = -1.2$, $y = d_3C_1 = 0$ and $z = d_1 + d_2 = 1.1$. The hand is at **(−1.2, 0, 1.1) m**.
+
+<Ar>ثم $x = -d_3S_1 = -1.2$ و $y = d_3C_1 = 0$ و $z = d_1 + d_2 = 1.1$. اليد عند **(−1.2, 0, 1.1) m**.</Ar>
+
+</Solution>
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "In the D-H convention, the axis of joint 3 carries:",
+      qAr: "في اصطلاح D-H، يحمل محور المفصل 3:",
+      options: ["z₂", "z₃", "z₄", "x₃"],
+      optionsAr: ["z₂", "z₃", "z₄", "x₃"],
+      answer: 0,
+      explain: "zᵢ₋₁ lies along the axis of joint i, so joint 3 has z₂.",
+      explainAr: "يقع zᵢ₋₁ على محور المفصل i، فللمفصل 3 المحور z₂.",
+    },
+    {
+      q: "Which parameter is the variable of a prismatic joint?",
+      qAr: "أي معامل هو المتغير في المفصل المنزلق (prismatic)؟",
+      options: ["θ", "d", "a", "α"],
+      optionsAr: ["θ", "d", "a", "α"],
+      answer: 1,
+      explain: "A prismatic joint slides along its z axis, and that distance is d. A revolute joint varies θ.",
+      explainAr: "ينزلق المفصل المنزلق على محوره z، وهذه المسافة هي d. أما المفصل الدوّار فيتغير فيه θ.",
+    },
+    {
+      q: "The angle from zᵢ₋₁ to zᵢ, measured about xᵢ, is:",
+      qAr: "الزاوية من zᵢ₋₁ إلى zᵢ مقيسة حول xᵢ هي:",
+      options: ["The joint angle θ", "The link twist α", "The link length a", "The joint distance d"],
+      optionsAr: ["زاوية المفصل θ", "التواء الوصلة α", "طول الوصلة a", "مسافة المفصل d"],
+      answer: 1,
+      explain: "α is the twist built into the link. It never changes when the robot moves.",
+      explainAr: "α هو الالتواء الموجود في تصميم الوصلة، ولا يتغير عندما يتحرك الروبوت.",
+    },
+    {
+      q: "Two neighbouring z axes intersect. Which parameter is zero?",
+      qAr: "تقاطع محورا z متجاوران. أي معامل يساوي صفرًا؟",
+      options: ["θ", "d", "a", "α"],
+      optionsAr: ["θ", "d", "a", "α"],
+      answer: 2,
+      explain: "The distance between intersecting lines is zero, so a = 0. Parallel axes let you choose d = 0 instead.",
+      explainAr: "المسافة بين خطين متقاطعين صفر، إذن a = 0. أما المحاور المتوازية فتتيح لك اختيار d = 0.",
+    },
+    {
+      q: "In a two-link planar arm, the second link makes which angle with the base x axis?",
+      qAr: "في الذراع المستوية ذات الوصلتين، ما الزاوية التي تصنعها الوصلة الثانية مع المحور x للقاعدة؟",
+      options: ["θ₂", "θ₁ − θ₂", "θ₁ + θ₂", "θ₁ · θ₂"],
+      optionsAr: ["θ₂", "θ₁ − θ₂", "θ₁ + θ₂", "θ₁ · θ₂"],
+      answer: 2,
+      explain: "θ₂ is measured from link 1, which is itself turned by θ₁, so the angles add.",
+      explainAr: "تُقاس θ₂ من الوصلة 1، وهي نفسها مُدارة بزاوية θ₁، فتُجمع الزاويتان.",
+    },
+    {
+      q: "Which column of the arm matrix gives the position of the hand?",
+      qAr: "أي عمود في مصفوفة الذراع يعطي موضع اليد؟",
+      options: ["The first", "The second", "The third", "The fourth"],
+      optionsAr: ["الأول", "الثاني", "الثالث", "الرابع"],
+      answer: 3,
+      explain: "Column 4 holds x, y and z. Column 3 is the approach direction.",
+      explainAr: "يحمل العمود 4 قيم x و y و z. والعمود 3 هو اتجاه الاقتراب.",
+    },
+    {
+      q: "Which of these can never change while the robot is moving?",
+      qAr: "أي مما يلي لا يمكن أن يتغير أثناء حركة الروبوت؟",
+      options: ["θ and d", "θ and a", "a and α", "d and α"],
+      optionsAr: ["المعاملان θ و d", "المعاملان θ و a", "المعاملان a و α", "المعاملان d و α"],
+      answer: 2,
+      explain: "a and α describe the shape of a rigid link. Only θ or d can be a joint variable.",
+      explainAr: "يصف a و α شكل وصلة صلبة. ولا يكون متغير المفصل إلا θ أو d.",
+    },
+  ]}
+/>

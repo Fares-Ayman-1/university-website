@@ -1,0 +1,443 @@
+---
+number: 6
+title: "Robot Kinematics I: Frames and Transformations"
+titleAr: "حركيات الروبوت 1: الإطارات والتحويلات"
+summary: How to say exactly where something is, and how to translate that description from one frame to another. Covers kinematics, frames, rotation matrices, the 4×4 homogeneous transformation and its inverse, with every worked example of the lecture.
+summaryAr: "كيف تصف موضع أي شيء بدقة، وكيف تنقل هذا الوصف من إطار إلى آخر: علم الحركة (kinematics)، والإطارات (frames)، ومصفوفات الدوران، والتحويل المتجانس 4×4 ومعكوسه، مع كل أمثلة المحاضرة المحلولة."
+topics: [Kinematics, Kinematic chain, Coordinate frames, Rotation matrix, Homogeneous transformation, Composition, Inverse transformation]
+duration: 60 min study
+sources:
+  - file: lectures/Lecture 6_Robot Kinematics I.pdf
+    label: Robotics Lecture 6 – Robot Kinematics I (slides)
+    pages: "1-31"
+bookRefs:
+  - book: robotics-book
+    chapter: Ch 8 · Spatial Descriptions and Transformations
+    pages: "165–183"
+---
+
+<Objectives>
+
+- Define **kinematics**, and tell the **forward** problem from the **inverse** one.
+  <Ar>تعريف **علم الحركة (kinematics)**، والتمييز بين المسألة **الأمامية (forward)** و**العكسية (inverse)**.</Ar>
+- Describe a body by its **position** and **orientation**, using a frame attached to it.
+  <Ar>وصف الجسم **بموضعه** و**اتجاهه** باستخدام إطار مثبّت عليه.</Ar>
+- Write the three basic **rotation matrices** and read a matrix column by column.
+  <Ar>كتابة **مصفوفات الدوران** الأساسية الثلاث، وقراءة المصفوفة عمودًا عمودًا.</Ar>
+- Combine a rotation and a translation in one **homogeneous transformation**, and move a point between frames.
+  <Ar>جمع الدوران والإزاحة في **تحويل متجانس** واحد، ونقل نقطة بين الإطارات.</Ar>
+- Find the **inverse** of a transformation without inverting a matrix by hand.
+  <Ar>إيجاد **معكوس** التحويل دون عكس المصفوفة يدويًا.</Ar>
+
+</Objectives>
+
+## What kinematics is
+
+<Ar>ما هو علم الحركة</Ar>
+
+<Walkthrough id="rob6-kinematics" expect="geometry, chain, problems" />
+
+<Definition term="Kinematics" termAr="علم الحركة (Kinematics)">
+  The science of motion that treats motion <strong>without regard to the forces</strong> which cause it. It covers position, velocity, acceleration and all higher derivatives of position.
+
+  <Ar>علم يدرس الحركة <strong>دون النظر إلى القوى</strong> المسبِّبة لها. ويشمل الموضع والسرعة والتسارع وكل المشتقات الأعلى للموضع.</Ar>
+</Definition>
+
+Leaving out the forces makes the subject pure geometry. The hand's position follows from the link lengths and joint values alone, whatever the robot is carrying.
+
+<Ar>استبعاد القوى يجعل الموضوع هندسة خالصة. فموضع اليد ينتج من أطوال الوصلات وقيم المفاصل وحدها، أيًّا كان ما يحمله الروبوت.</Ar>
+
+<SlideFigure page={3} caption="Kinematics sits on the left (position, orientation, velocity). Dynamics on the right adds accelerations, masses and forces. Design and control use both." captionAr="علم الحركة على اليسار (الموضع والاتجاه والسرعة). والديناميكا على اليمين تضيف التسارعات والكتل والقوى. ويستخدم التصميم والتحكم كليهما." />
+
+A manipulator is a **kinematic chain**: links connected by joints. A joint is typically **revolute** (it turns) or **prismatic** (it slides), and each one allows a single degree of freedom between its two links.
+
+<Ar>ذراع الروبوت **سلسلة حركية (kinematic chain)**: وصلات تربطها مفاصل. والمفصل عادةً **دوّار (revolute)** أو **منزلق (prismatic)**، وكل مفصل يسمح بدرجة حرية واحدة بين وصلتيه.</Ar>
+
+| Problem <Ar>المسألة</Ar> | Given <Ar>المعطى</Ar> | Find <Ar>المطلوب</Ar> | Answers <Ar>عدد الإجابات</Ar> |
+|---|---|---|---|
+| Forward kinematics <Ar>الحركيات الأمامية</Ar> | Joint values <Ar>قيم المفاصل</Ar> | Pose of the hand <Ar>وضع اليد</Ar> | Always one (serial arm) <Ar>واحدة دائمًا (ذراع متسلسلة)</Ar> |
+| Inverse kinematics <Ar>الحركيات العكسية</Ar> | Pose of the hand <Ar>وضع اليد</Ar> | Joint values <Ar>قيم المفاصل</Ar> | Several, or none <Ar>عدة إجابات، أو لا شيء</Ar> |
+
+## Position, orientation and frames
+
+<Ar>الموضع والاتجاه والإطارات</Ar>
+
+<Walkthrough id="rob6-frames" expect="six-numbers, cell-frames, two-descriptions; inA=(13, 12, 0); inB=(3, 7, 0)" />
+
+An object in 3D space is described by two attributes: **position** and **orientation**. That takes six numbers, three for each. A gripper at the right point but turned the wrong way will not close on the part.
+
+<Ar>يوصف الجسم في الفراغ ثلاثي الأبعاد بصفتين: **الموضع** و**الاتجاه**. ويحتاج ذلك ستة أرقام، ثلاثة لكل منهما. فالقابض الموجود عند النقطة الصحيحة لكن باتجاه خاطئ لن يُطبق على القطعة.</Ar>
+
+<Definition term="Frame" termAr="الإطار (Frame)">
+  A coordinate system attached <strong>rigidly</strong> to an object. The frame's origin gives the object's position, and the directions of its axes give the orientation.
+
+  <Ar>نظام إحداثيات مثبّت <strong>بإحكام</strong> على الجسم. نقطة أصل الإطار تعطي موضع الجسم، واتجاهات محاوره تعطي اتجاه الجسم.</Ar>
+</Definition>
+
+Every calculation in this lecture answers one question: a point is known in the **moving** frame, so what are its coordinates in the **fixed** frame? Two things separate the frames, and nothing else:
+
+<Ar>كل حساب في هذه المحاضرة يجيب عن سؤال واحد: النقطة معروفة في الإطار **المتحرك**، فما إحداثياتها في الإطار **الثابت**؟ ولا يفصل بين الإطارين إلا أمران:</Ar>
+
+- a **translation** P, where the moving origin sits;
+  <Ar>**إزاحة** P، أي مكان نقطة أصل الإطار المتحرك؛</Ar>
+- a **rotation** R, which way the moving axes point.
+  <Ar>**دوران** R، أي إلى أين تشير المحاور المتحركة.</Ar>
+
+<Callout type="warning" title="The point does not move" titleAr="النقطة لا تتحرك">
+
+A transformation between frames re-expresses a description. It changes the three numbers, not the place of the point.
+
+<Ar>التحويل بين الإطارات يعيد صياغة الوصف: يغيّر الأرقام الثلاثة، لا مكان النقطة.</Ar>
+</Callout>
+
+## Rotation matrices
+
+<Ar>مصفوفات الدوران</Ar>
+
+<Walkthrough id="rob6-rotation" expect="axis, columns, example; turned=(−0.598, 4.964, 2)" />
+
+When two frames share an origin and one is turned, a 3×3 matrix takes the point from the moving frame to the fixed one: $P_{xyz} = R\,P_{uvw}$.
+
+<Ar>عندما يشترك إطاران في نقطة الأصل ويكون أحدهما مُدارًا، تنقل مصفوفة 3×3 النقطة من الإطار المتحرك إلى الثابت: $P_{xyz} = R\,P_{uvw}$.</Ar>
+
+$$
+R_x = \begin{bmatrix} 1 & 0 & 0 \\ 0 & C\theta & -S\theta \\ 0 & S\theta & C\theta \end{bmatrix}
+$$
+
+$$
+R_y = \begin{bmatrix} C\theta & 0 & S\theta \\ 0 & 1 & 0 \\ -S\theta & 0 & C\theta \end{bmatrix}
+$$
+
+$$
+R_z = \begin{bmatrix} C\theta & -S\theta & 0 \\ S\theta & C\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+Here $C\theta = \cos\theta$ and $S\theta = \sin\theta$. You can rebuild all three from one rule: the axis you turn about gets a **1** where its row and column meet and zeros in the rest of them. Only $R_y$ has its minus sign at the lower left.
+
+<Ar>حيث $C\theta = \cos\theta$ و $S\theta = \sin\theta$. ويمكنك استنتاج الثلاث من قاعدة واحدة: المحور الذي تدور حوله يأخذ **1** عند تقاطع صفه وعموده وأصفارًا في باقيهما. و $R_y$ وحدها إشارتها السالبة في أسفل اليسار.</Ar>
+
+<SlideFigure page={11} caption="The three basic rotations, and a moving frame (red) turned by α about the fixed X axis (blue)." captionAr="الدورانات الأساسية الثلاثة، وإطار متحرك (أحمر) مُدار بزاوية α حول المحور الثابت X (أزرق)." />
+
+### Reading a rotation matrix
+
+<Ar>قراءة مصفوفة الدوران</Ar>
+
+- **Each column is an axis** of the moving frame, written in the fixed frame.
+  <Ar>**كل عمود هو محور** من محاور الإطار المتحرك، مكتوبًا في الإطار الثابت.</Ar>
+- Each column has **length 1**, and any two columns are **perpendicular**.
+  <Ar>طول كل عمود **1**، وأي عمودين **متعامدان**.</Ar>
+- So the inverse is simply the transpose: $R^{-1} = R^T$.
+  <Ar>لذلك فالمعكوس هو المنقول ببساطة: $R^{-1} = R^T$.</Ar>
+
+<Callout type="example" title="Example 1 (slide 12)" titleAr="المثال 1 (الشريحة 12)">
+
+The point (4, 3, 2) is turned 60° about the Z axis.
+
+<Ar>تُدار النقطة (4, 3, 2) بزاوية 60° حول المحور Z.</Ar>
+
+$$
+\begin{bmatrix} 0.5 & -0.866 & 0 \\ 0.866 & 0.5 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 4 \\ 3 \\ 2 \end{bmatrix} =
+\begin{bmatrix} -0.598 \\ 4.964 \\ 2 \end{bmatrix}
+$$
+
+</Callout>
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+Slide 12 prints the first row as [0.5 0.866 0] and the answer as (0.598, 4.964, 2). By the lecture's own $R_z$ on slide 11, that entry is $-\sin 60° = -0.866$, so x is $4 \times 0.5 - 3 \times 0.866 = -0.598$. The picture agrees: the point starts at about 37°, and 60° more takes it past the Y axis, where x is negative.
+
+<Ar>تكتب الشريحة 12 الصف الأول [0.5 0.866 0] والناتج (0.598, 4.964, 2). لكن حسب $R_z$ في الشريحة 11 من المحاضرة نفسها، هذه الخانة هي $-\sin 60° = -0.866$، فتكون x هي $4 \times 0.5 - 3 \times 0.866 = -0.598$. والرسم يؤكد ذلك: تبدأ النقطة عند نحو 37°، وإضافة 60° تأخذها إلى ما بعد المحور Y حيث x سالبة.</Ar>
+</Callout>
+
+## Homogeneous transformations
+
+<Ar>التحويلات المتجانسة</Ar>
+
+<Walkthrough id="rob6-homogeneous" expect="blocks, translate, both, order; shifted=(13, 12, 0); both=(9.098, 12.562, 0); moveThenTurn=(10, 3, 0); turnThenMove=(0, 13, 0)" />
+
+A 3×3 matrix can turn a point but can't add an offset to it. Writing the point with a fourth element of 1 and using a **4×4** matrix does both in one multiplication.
+
+<Ar>تستطيع مصفوفة 3×3 تدوير النقطة، لكنها لا تستطيع إضافة إزاحة إليها. وكتابة النقطة بعنصر رابع يساوي 1 مع مصفوفة **4×4** تنجز الأمرين في عملية ضرب واحدة.</Ar>
+
+$$
+T = \begin{bmatrix} R_{3\times3} & P_{3\times1} \\ 0\ \ 0\ \ 0 & 1 \end{bmatrix}
+$$
+
+| Block <Ar>الكتلة</Ar> | Meaning <Ar>معناها</Ar> |
+|---|---|
+| Upper left, 3×3 <Ar>أعلى اليسار، 3×3</Ar> | Rotation: the axes of the moving frame <Ar>الدوران: محاور الإطار المتحرك</Ar> |
+| Upper right, 3×1 <Ar>أعلى اليمين، 3×1</Ar> | Position: the origin of the moving frame <Ar>الموضع: نقطة أصل الإطار المتحرك</Ar> |
+| Lower left, 1×3 <Ar>أسفل اليسار، 1×3</Ar> | Perspective: always 0 in robotics <Ar>المنظور: دائمًا 0 في الروبوتات</Ar> |
+| Lower right, 1×1 <Ar>أسفل اليمين، 1×1</Ar> | Scale: always 1 in robotics <Ar>المقياس: دائمًا 1 في الروبوتات</Ar> |
+
+A pure translation has the identity in the rotation block. A pure rotation has zeros in the position column.
+
+<Ar>الإزاحة الخالصة فيها مصفوفة الوحدة في كتلة الدوران. والدوران الخالص فيه أصفار في عمود الموضع.</Ar>
+
+<Callout type="example" title="Example 2 (slides 18–20): translation only" titleAr="المثال 2 (الشرائح 18–20): إزاحة فقط">
+
+Frame B is moved 10 along X and 5 along Y of frame A. A point is at (3, 7, 0) in B.
+
+<Ar>الإطار B مُزاح 10 على X و5 على Y للإطار A. والنقطة عند (3, 7, 0) في B.</Ar>
+
+$$
+\begin{bmatrix} 1 & 0 & 0 & 10 \\ 0 & 1 & 0 & 5 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 3 \\ 7 \\ 0 \\ 1 \end{bmatrix} =
+\begin{bmatrix} 13 \\ 12 \\ 0 \\ 1 \end{bmatrix}
+$$
+
+</Callout>
+
+<Callout type="example" title="Example 3 (slides 21–22): rotation and translation" titleAr="المثال 3 (الشريحتان 21–22): دوران وإزاحة">
+
+The same translation, but B is also turned 30° about Z.
+
+<Ar>الإزاحة نفسها، لكن B مُدار أيضًا 30° حول Z.</Ar>
+
+$$
+\begin{bmatrix} 0.866 & -0.5 & 0 & 10 \\ 0.5 & 0.866 & 0 & 5 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 3 \\ 7 \\ 0 \\ 1 \end{bmatrix} =
+\begin{bmatrix} 9.098 \\ 12.562 \\ 0 \\ 1 \end{bmatrix}
+$$
+
+</Callout>
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+On slide 16 the last matrix is labelled as a rotation about x by γ. Its 1 is in the third row and column, so it is the rotation about **z**.
+
+<Ar>في الشريحة 16 كُتب على المصفوفة الأخيرة أنها دوران حول x بزاوية γ. لكن الرقم 1 فيها يقع في الصف الثالث والعمود الثالث، فهي دوران حول **z**.</Ar>
+</Callout>
+
+### Chaining transformations
+
+<Ar>ربط التحويلات في سلسلة</Ar>
+
+If you know frame 1 in frame 0 and frame 2 in frame 1, multiply to get frame 2 in frame 0:
+
+<Ar>إذا عرفت الإطار 1 في الإطار 0، والإطار 2 في الإطار 1، فاضرب لتحصل على الإطار 2 في الإطار 0:</Ar>
+
+$$
+{}^0T_2 = {}^0T_1\; {}^1T_2
+$$
+
+- **The indices cancel.** The lower 1 of the first matrix meets the upper 1 of the second. If they don't match, the order is wrong.
+  <Ar>**الأدلة تُختصر.** الرقم 1 السفلي في المصفوفة الأولى يلتقي بالرقم 1 العلوي في الثانية. إن لم يتطابقا فالترتيب خاطئ.</Ar>
+- **The order matters.** Moving 10 and then turning 90° takes (3, 0, 0) to (10, 3, 0). Turning first and then moving takes it to (0, 13, 0).
+  <Ar>**الترتيب مهم.** الإزاحة 10 ثم الدوران 90° تنقل (3, 0, 0) إلى (10, 3, 0). أما الدوران أولًا ثم الإزاحة فينقلها إلى (0, 13, 0).</Ar>
+
+## The inverse transformation
+
+<Ar>التحويل العكسي</Ar>
+
+<Walkthrough id="rob6-inverse" expect="formula, why, round-trip; column=(−4.964, −0.598, 0); back=(3, 7, 0)" />
+
+$T$ takes a point from B to A. To go from A to B you need $T^{-1}$. Because the rotation block is orthonormal, there is a shortcut:
+
+<Ar>تنقل $T$ النقطة من B إلى A. وللانتقال من A إلى B تحتاج $T^{-1}$. ولأن كتلة الدوران متعامدة معيارية (orthonormal) توجد طريقة مختصرة:</Ar>
+
+$$
+T^{-1} = \begin{bmatrix} R^T & -R^T P \\ 0\ \ 0\ \ 0 & 1 \end{bmatrix}
+$$
+
+The slides call the columns of $R$ **n**, **s** and **a**, so the new position column reads $-n^TP$, $-s^TP$, $-a^TP$: one dot product for each row.
+
+<Ar>تسمّي الشرائح أعمدة $R$ بالأسماء **n** و**s** و**a**، فيُقرأ عمود الموضع الجديد $-n^TP$ ثم $-s^TP$ ثم $-a^TP$: ضرب نقطي واحد لكل صف.</Ar>
+
+<SlideFigure page={24} caption="The inverse in the slides' n-s-a notation. The rows of the new rotation block are the old columns." captionAr="المعكوس بترميز n-s-a المستخدم في الشرائح. صفوف كتلة الدوران الجديدة هي الأعمدة القديمة." />
+
+<Callout type="example" title="Example 4 (slides 25–26)" titleAr="المثال 4 (الشريحتان 25–26)">
+
+B is turned 30° about Z and its origin is at P = (4, 3, 0) in A. Find $T^{-1}$.
+
+<Ar>الإطار B مُدار 30° حول Z ونقطة أصله عند P = (4, 3, 0) في A. أوجد $T^{-1}$.</Ar>
+
+$$
+\begin{aligned}
+-n^TP &= -(0.866 \times 4 + 0.5 \times 3) = -4.964 \\
+-s^TP &= -(-0.5 \times 4 + 0.866 \times 3) = -0.598 \\
+-a^TP &= 0
+\end{aligned}
+$$
+
+$$
+T^{-1} = \begin{bmatrix} 0.866 & 0.5 & 0 & -4.964 \\ -0.5 & 0.866 & 0 & -0.598 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+</Callout>
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+Slide 26 drops a minus sign and prints the second row as [0.5 0.866 0 4.598]. The second column of $R_z(30°)$ is $s = (-0.5,\ 0.866,\ 0)$, so the row is [−0.5 0.866 0 −0.598]. Test it: $T \cdot T^{-1}$ gives the identity only with the corrected row.
+
+<Ar>تُسقط الشريحة 26 إشارة سالب وتكتب الصف الثاني [0.5 0.866 0 4.598]. لكن العمود الثاني في $R_z(30°)$ هو $s = (-0.5,\ 0.866,\ 0)$، فالصف هو [−0.5 0.866 0 −0.598]. اختبرها: لا يعطي $T \cdot T^{-1}$ مصفوفة الوحدة إلا بالصف المصحَّح.</Ar>
+</Callout>
+
+**Example 5** (slides 27–29) runs example 2 backwards: with the same frames, the point (13, 12, 0) in A is (3, 7, 0) in B.
+
+<Ar>**المثال 5** (الشرائح 27–29) يعكس المثال 2: بالإطارين نفسيهما، النقطة (13, 12, 0) في A هي (3, 7, 0) في B.</Ar>
+
+<Callout type="example" title="Example 6 (slide 30)" titleAr="المثال 6 (الشريحة 30)">
+
+The point (4, 3, 2) is known in the fixed frame. Find it in a frame turned 60° about Z. Going from fixed to moving uses $R^{-1} = R^T$:
+
+<Ar>النقطة (4, 3, 2) معروفة في الإطار الثابت. أوجدها في إطار مُدار 60° حول Z. الانتقال من الثابت إلى المتحرك يستخدم $R^{-1} = R^T$:</Ar>
+
+$$
+\begin{bmatrix} 0.5 & 0.866 & 0 \\ -0.866 & 0.5 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 4 \\ 3 \\ 2 \end{bmatrix} =
+\begin{bmatrix} 4.598 \\ -1.964 \\ 2 \end{bmatrix}
+$$
+
+</Callout>
+
+<Callout type="warning" title="Check the source" titleAr="راجِع المصدر">
+
+Slide 30 prints y as +1.964. The second row of $R^T$ starts with −0.866, so $y = -0.866 \times 4 + 0.5 \times 3 = -1.964$.
+
+<Ar>تكتب الشريحة 30 قيمة y على أنها +1.964. لكن الصف الثاني في $R^T$ يبدأ بـ −0.866، فتكون $y = -0.866 \times 4 + 0.5 \times 3 = -1.964$.</Ar>
+</Callout>
+
+<Takeaways>
+
+- **Kinematics** is motion without forces. Forward: joints → hand. Inverse: hand → joints.
+  <Ar>**علم الحركة (kinematics)** هو الحركة دون قوى. الأمامية: من المفاصل إلى اليد. العكسية: من اليد إلى المفاصل.</Ar>
+- Six numbers describe a body: three for position, three for orientation. A frame attached to it carries both.
+  <Ar>ستة أرقام تصف الجسم: ثلاثة للموضع وثلاثة للاتجاه. والإطار المثبّت عليه يحملها كلها.</Ar>
+- The columns of $R$ are the moving axes in the fixed frame, and $R^{-1} = R^T$.
+  <Ar>أعمدة $R$ هي المحاور المتحركة في الإطار الثابت، و $R^{-1} = R^T$.</Ar>
+- $T$ holds rotation and position. Chain by multiplying from left to right, and check that the indices cancel.
+  <Ar>تحمل $T$ الدوران والموضع. اربط التحويلات بالضرب من اليسار إلى اليمين، وتأكد أن الأدلة تُختصر.</Ar>
+- The inverse is $R^T$ with $-R^TP$, never just $-P$.
+  <Ar>المعكوس هو $R^T$ مع $-R^TP$، وليس $-P$ وحدها أبدًا.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="A quarter turn" titleAr="ربع دورة" level="easy">
+
+A point is at (4, 0, 2) in a frame that is turned 90° about the fixed z axis. Where is it in the fixed frame?
+
+<Ar>نقطة عند (4, 0, 2) في إطار مُدار 90° حول المحور الثابت z. أين هي في الإطار الثابت؟</Ar>
+
+<Solution>
+
+With $C = 0$ and $S = 1$: $x = 0 \times 4 - 1 \times 0 = 0$, $y = 1 \times 4 + 0 \times 0 = 4$, and z stays 2. The point is at **(0, 4, 2)**: 4 along x has become 4 along y.
+
+<Ar>مع $C = 0$ و $S = 1$: $x = 0 \times 4 - 1 \times 0 = 0$ و $y = 1 \times 4 + 0 \times 0 = 4$ وتبقى z تساوي 2. النقطة عند **(0, 4, 2)**: أصبحت المسافة 4 على x مسافة 4 على y.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="Turn, then shift" titleAr="دوران ثم إزاحة" level="easy">
+
+A frame is turned 90° about the fixed z axis and then moved 5 along the fixed x axis. Write T, and find the fixed coordinates of (2, 1, 0).
+
+<Ar>إطار أُدير 90° حول المحور الثابت z ثم أُزيح 5 على المحور الثابت x. اكتب T، وأوجد الإحداثيات الثابتة للنقطة (2, 1, 0).</Ar>
+
+<Solution>
+
+$$
+\begin{bmatrix} 0 & -1 & 0 & 5 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 2 \\ 1 \\ 0 \\ 1 \end{bmatrix} =
+\begin{bmatrix} 4 \\ 2 \\ 0 \\ 1 \end{bmatrix}
+$$
+
+Check with geometry: the turn takes (2, 1, 0) to (−1, 2, 0), and adding 5 to x gives **(4, 2, 0)**.
+
+<Ar>تحقق بالهندسة: الدوران ينقل (2, 1, 0) إلى (−1, 2, 0)، وإضافة 5 إلى x تعطي **(4, 2, 0)**.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="Invert it" titleAr="اعكسها" level="medium">
+
+Frame 2 is described in frame 0 by a 90° turn about z and the position (10, 0, 0). Find ${}^2T_0$ and check it.
+
+<Ar>الإطار 2 موصوف في الإطار 0 بدوران 90° حول z وبالموضع (10, 0, 0). أوجد ${}^2T_0$ وتحقق منها.</Ar>
+
+<Solution>
+
+$$
+R^T = \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix} \qquad
+-R^TP = \begin{bmatrix} 0 \\ 10 \\ 0 \end{bmatrix}
+$$
+
+So the position column of ${}^2T_0$ is (0, 10, 0), not (−10, 0, 0). Check: the origin of frame 0 is 10 behind frame 2 along the old x axis, and that direction is +y of frame 2.
+
+<Ar>إذن عمود الموضع في ${}^2T_0$ هو (0, 10, 0) وليس (−10, 0, 0). تحقق: تقع نقطة أصل الإطار 0 خلف الإطار 2 بمسافة 10 على المحور x القديم، وهذا الاتجاه هو +y في الإطار 2.</Ar>
+
+</Solution>
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "Which quantity does kinematics leave out?",
+      qAr: "أي كمية لا يتناولها علم الحركة (kinematics)؟",
+      options: ["Velocity", "Orientation", "Torque", "Acceleration"],
+      optionsAr: ["السرعة", "الاتجاه", "العزم", "التسارع"],
+      answer: 2,
+      explain: "Kinematics treats motion without regard to the forces and torques that cause it. Those belong to dynamics.",
+      explainAr: "يدرس علم الحركة الحركة دون النظر إلى القوى والعزوم المسبِّبة لها، فهذه تخص الديناميكا (dynamics).",
+    },
+    {
+      q: "The hand must reach a given point. How many sets of joint values can do it?",
+      qAr: "يجب أن تصل اليد إلى نقطة معطاة. كم مجموعة من قيم المفاصل تحقق ذلك؟",
+      options: ["Always exactly one", "One, several or none", "Always two", "Always infinitely many"],
+      optionsAr: ["واحدة بالضبط دائمًا", "واحدة أو عدة مجموعات أو لا شيء", "اثنتان دائمًا", "عدد لا نهائي دائمًا"],
+      answer: 1,
+      explain: "This is the inverse problem. Different arm shapes may reach the same point, and a point outside the workspace has no solution.",
+      explainAr: "هذه هي المسألة العكسية. قد تصل أشكال مختلفة للذراع إلى النقطة نفسها، والنقطة خارج مساحة العمل ليس لها حل.",
+    },
+    {
+      q: "What is the second column of a rotation matrix?",
+      qAr: "ما هو العمود الثاني في مصفوفة الدوران؟",
+      options: ["The position of the origin", "The moving y axis, written in the fixed frame", "The fixed y axis, written in the moving frame", "The rotation angle"],
+      optionsAr: ["موضع نقطة الأصل", "المحور y المتحرك مكتوبًا في الإطار الثابت", "المحور y الثابت مكتوبًا في الإطار المتحرك", "زاوية الدوران"],
+      answer: 1,
+      explain: "The three columns are the moving frame's x, y and z axes, each a unit vector in the fixed frame.",
+      explainAr: "الأعمدة الثلاثة هي محاور x و y و z للإطار المتحرك، وكل منها متجه وحدة في الإطار الثابت.",
+    },
+    {
+      q: "A matrix has the row [0 1 0] in the middle and [0 1 0] as its middle column. It is a rotation about:",
+      qAr: "مصفوفة صفها الأوسط [0 1 0] وعمودها الأوسط [0 1 0]. هي دوران حول:",
+      options: ["x", "y", "z", "No axis"],
+      optionsAr: ["x", "y", "z", "لا محور"],
+      answer: 1,
+      explain: "The 1 sits where the second row and column meet, and that is the y axis, which its own rotation does not affect.",
+      explainAr: "الرقم 1 يقع عند تقاطع الصف الثاني والعمود الثاني، وهو المحور y الذي لا يتأثر بالدوران حوله.",
+    },
+    {
+      q: "The bottom row of a robot's homogeneous transformation is always:",
+      qAr: "الصف الأخير في التحويل المتجانس للروبوت هو دائمًا:",
+      options: ["[1 1 1 1]", "[0 0 0 0]", "[0 0 0 1]", "The position"],
+      optionsAr: ["[1 1 1 1]", "[0 0 0 0]", "[0 0 0 1]", "الموضع"],
+      answer: 2,
+      explain: "Perspective is 0 and scale is 1. This row keeps the point's fourth element equal to 1 after the multiplication.",
+      explainAr: "المنظور 0 والمقياس 1. وهذا الصف يُبقي العنصر الرابع للنقطة مساويًا 1 بعد الضرب.",
+    },
+    {
+      q: "Which product gives frame 3 in frame 0?",
+      qAr: "أي حاصل ضرب يعطي الإطار 3 في الإطار 0؟",
+      options: ["⁰T₁ · ¹T₂ · ²T₃", "²T₃ · ¹T₂ · ⁰T₁", "⁰T₁ · ²T₃ · ¹T₂", "³T₂ · ²T₁ · ¹T₀"],
+      optionsAr: ["⁰T₁ · ¹T₂ · ²T₃", "²T₃ · ¹T₂ · ⁰T₁", "⁰T₁ · ²T₃ · ¹T₂", "³T₂ · ²T₁ · ¹T₀"],
+      answer: 0,
+      explain: "Neighbouring indices cancel: 1 with 1, 2 with 2, leaving 0 and 3.",
+      explainAr: "تُختصر الأدلة المتجاورة: 1 مع 1 و2 مع 2، فيبقى 0 و3.",
+    },
+    {
+      q: "The position column of T⁻¹ is:",
+      qAr: "عمود الموضع في T⁻¹ هو:",
+      options: ["−P", "Rᵀ P", "−Rᵀ P", "P"],
+      optionsAr: ["−P", "Rᵀ P", "−Rᵀ P", "P"],
+      answer: 2,
+      explain: "P was measured along the old frame's axes. Multiplying by Rᵀ re-expresses it along the new ones, and the minus sign reverses it.",
+      explainAr: "قيست P على محاور الإطار القديم. والضرب في Rᵀ يعيد التعبير عنها على المحاور الجديدة، وإشارة السالب تعكسها.",
+    },
+  ]}
+/>

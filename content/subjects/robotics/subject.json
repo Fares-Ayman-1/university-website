@@ -16,6 +16,9 @@
     "Identify the subsystems of an industrial manipulator and how they exchange information and energy.",
     "Count degrees of freedom, name joint types and describe the standard robot configurations and their workspaces.",
     "Select contact, proximity, optical and range sensors for a task, with reasons.",
+    "Choose between DC, stepper and servo motors, and calculate gear ratios, steps and PWM duty.",
+    "Move a point between frames with rotation and homogeneous transformation matrices.",
+    "Place D-H frames on an arm, fill its table and find the position of the hand.",
     "Build ROS 2 nodes in Python that communicate through topics and custom interfaces."
   ],
   "objectivesAr": [
@@ -23,6 +26,9 @@
     "تحديد الأنظمة الفرعية للذراع الآلية الصناعية (manipulator) وكيف تتبادل المعلومات والطاقة.",
     "عدّ درجات الحرية (DOF)، وتسمية أنواع المفاصل، ووصف تهيئات الروبوتات القياسية ومساحات عملها.",
     "اختيار مستشعرات التلامس والتقارب والمستشعرات الضوئية ومستشعرات المدى المناسبة لمهمة ما، مع ذكر الأسباب.",
+    "المفاضلة بين محركات DC والمحركات الخطوية (stepper) ومحركات السيرفو (servo)، وحساب نسب التروس والخطوات ودورة تشغيل PWM.",
+    "نقل نقطة بين الأطر باستخدام مصفوفات الدوران ومصفوفات التحويل المتجانس.",
+    "وضع أطر D-H على ذراع، وملء جدولها، وإيجاد موضع اليد.",
     "بناء عقد (nodes) في ROS 2 بلغة Python تتواصل عبر المواضيع (topics) والواجهات المخصصة (custom interfaces)."
   ],
   "topics": [

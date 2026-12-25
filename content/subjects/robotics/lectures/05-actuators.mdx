@@ -1,0 +1,451 @@
+---
+number: 5
+title: "Actuators: DC, Stepper and Servo Motors"
+titleAr: "المشغِّلات: محركات DC والمحركات الخطوية ومحركات السيرفو"
+summary: What makes a robot move. Covers effectors and actuators, the DC motor (torque, power, load), gearing and backlash, the stepper motor, the servo motor and its closed loop, pulse-width modulation, and how to pick a motor for an axis.
+summaryAr: "ما الذي يجعل الروبوت يتحرك: المؤثِّرات (effectors) والمشغِّلات (actuators)، ومحرك DC (العزم والقدرة والحمل)، والتروس والخلوص (backlash)، والمحرك الخطوي (stepper)، ومحرك السيرفو (servo) وحلقته المغلقة، وتعديل عرض النبضة (PWM)، وكيفية اختيار محرك لكل محور."
+topics: [Effector vs actuator, DC motor, Torque constant, Gearing, Backlash, Stepper motor, Servo motor, PWM]
+duration: 55 min study
+sources:
+  - file: lectures/Lecture 5_Actuators.pdf
+    label: Robotics Lecture 5 – Actuators (slides)
+    pages: "1-44"
+bookRefs:
+  - book: robotics-book
+    chapter: Ch 7 · Actuators and Drive Systems
+    pages: "142–164"
+---
+
+<Objectives>
+
+- Tell an **effector** from an **actuator**, and name the three energy sources actuators use.
+  <Ar>التمييز بين **المؤثِّر (effector)** و**المشغِّل (actuator)**، وتسمية مصادر الطاقة الثلاثة التي تستخدمها المشغِّلات.</Ar>
+- Explain how a **DC motor** turns, and compute its torque and power.
+  <Ar>شرح كيف يدور **محرك DC**، وحساب عزمه وقدرته.</Ar>
+- Use **gear ratios** to trade speed for torque, and explain **backlash**.
+  <Ar>استخدام **نسب التروس** لمقايضة السرعة بالعزم، وشرح **الخلوص (backlash)**.</Ar>
+- Explain how **stepper** and **servo** motors reach a position, and which one is **closed loop**.
+  <Ar>شرح كيف يصل المحرك **الخطوي (stepper)** ومحرك **السيرفو (servo)** إلى موضع معيّن، وأيهما يعمل **بحلقة مغلقة**.</Ar>
+- Compute a **PWM** voltage, and choose a motor for a given axis.
+  <Ar>حساب جهد **PWM**، واختيار المحرك المناسب لمحور معيّن.</Ar>
+
+</Objectives>
+
+## What an actuator is
+
+<Ar>ما هو المشغِّل</Ar>
+
+<Walkthrough id="rob5-actuators" expect="effector-actuator, energy-source" />
+
+<Definition term="Actuator" termAr="المشغِّل (Actuator)">
+  The actual <strong>mechanism that brings action</strong>: it turns supplied energy into motion.
+
+  <Ar><strong>الآلية الفعلية التي تُحدث الفعل</strong>: تحوّل الطاقة المزوَّدة إلى حركة.</Ar>
+</Definition>
+
+<Definition term="Effector" termAr="المؤثِّر (Effector)">
+  Any device that <strong>affects the environment</strong>, such as a gripper or a wheel.
+
+  <Ar>أي جهاز <strong>يؤثّر في البيئة</strong>، مثل القابض أو العجلة.</Ar>
+</Definition>
+
+The two are chosen for different reasons. The effector has to suit the task and the workpiece. The actuator has to deliver the force, speed and precision that the effector needs.
+
+<Ar>يُختار كل منهما لأسباب مختلفة. فالمؤثِّر يجب أن يناسب المهمة والقطعة، أما المشغِّل فيجب أن يوفّر القوة والسرعة والدقة التي يحتاجها المؤثِّر.</Ar>
+
+| Actuator <Ar>المشغِّل</Ar> | Works by <Ar>يعمل بـ</Ar> | Used where <Ar>يُستخدم حيث</Ar> |
+|---|---|---|
+| Pneumatic <Ar>هوائي</Ar> | Air pressure <Ar>ضغط الهواء</Ar> | Cheap, fast, two-position motion is enough (most grippers) <Ar>تكفي حركة رخيصة وسريعة بين موضعين (معظم القوابض)</Ar> |
+| Hydraulic <Ar>هيدروليكي</Ar> | Fluid pressure <Ar>ضغط السائل</Ar> | Very large forces are needed in a small space <Ar>نحتاج قوى كبيرة جدًا في حيّز صغير</Ar> |
+| Electrical (motors) <Ar>كهربائي (محركات)</Ar> | Current <Ar>التيار</Ar> | Clean, quiet, precise control is needed: most robots <Ar>نحتاج تحكمًا نظيفًا وهادئًا ودقيقًا: معظم الروبوتات</Ar> |
+
+Most robots today are powered by electric servomotors, so the rest of this lecture is about motors: **DC**, **stepper** and **servo**, and the gearing that adapts them.
+
+<Ar>تعمل معظم الروبوتات اليوم بمحركات سيرفو كهربائية، لذلك تدور بقية هذه المحاضرة حول المحركات: **DC** و**الخطوي (stepper)** و**السيرفو (servo)**، والتروس التي تلائمها مع الحمل.</Ar>
+
+## DC motors
+
+<Ar>محركات التيار المستمر</Ar>
+
+<Walkthrough id="rob5-dc" expect="parts, commutation, torque, load; torque=0.27; omega=314; power=84.8" />
+
+The DC motor is the most used motor in mobile robots, almost always in its **permanent-magnet** form. It has three parts:
+
+<Ar>محرك DC هو الأكثر استخدامًا في الروبوتات المتنقلة، وغالبًا بصورته ذات **المغناطيس الدائم**. وله ثلاثة أجزاء:</Ar>
+
+- **Stator**: permanent magnets that create a magnetic field in the air gap.
+  <Ar>**العضو الثابت (stator)**: مغانط دائمة تولّد مجالًا مغناطيسيًا في الفجوة الهوائية.</Ar>
+- **Rotor**: several windings arranged evenly around the shaft.
+  <Ar>**العضو الدوّار (rotor)**: عدة ملفات موزّعة بانتظام حول العمود.</Ar>
+- **Commutation mechanism**: brushes and a commutator that deliver current to the windings and change its polarity as the rotor turns.
+  <Ar>**آلية التبديل (commutation)**: فُرَش ومبدِّل (commutator) يوصلان التيار إلى الملفات ويغيّران قطبيته مع دوران العضو الدوّار.</Ar>
+
+<SlideFigure page={10} caption="Construction of a permanent-magnet DC motor: stator, rotor windings, brushes, commutator, bearings and shaft." captionAr="تركيب محرك DC ذي المغناطيس الدائم: العضو الثابت، وملفات العضو الدوّار، والفُرَش، والمبدِّل، والمحامل، والعمود." />
+
+### Torque and power
+
+<Ar>العزم والقدرة</Ar>
+
+$$
+\tau_m = K_t\, i \qquad P = \tau\,\omega
+$$
+
+$K_t$ is the **torque constant**. It is fixed by how the motor is built: the strength of the magnetic field, the number of turns, the effective area of the air gap, the radius of the rotor and the materials.
+
+<Ar>$K_t$ هو **ثابت العزم (torque constant)**. وتحدده طريقة بناء المحرك: شدة المجال المغناطيسي، وعدد اللفات، والمساحة الفعّالة للفجوة الهوائية، ونصف قطر العضو الدوّار، والمواد.</Ar>
+
+The equation also works backwards. If you measure the current, you know the torque, so a robot can notice a collision from its motor current alone.
+
+<Ar>وتعمل المعادلة بالعكس أيضًا: إذا قست التيار عرفت العزم، فيستطيع الروبوت ملاحظة الاصطدام من تيار محركه وحده.</Ar>
+
+<Callout type="example" title="Torque, current and power" titleAr="العزم والتيار والقدرة">
+
+A motor has $K_t = 0.045$ N·m/A, runs at 3000 rev/min and draws 6 A.
+
+<Ar>محرك له $K_t = 0.045$ N·m/A يدور بسرعة 3000 rev/min ويسحب 6 A.</Ar>
+
+$$
+\begin{aligned}
+\tau_m &= 0.045 \times 6 = 0.27\ \text{N·m} \\
+\omega &= 3000 \times \tfrac{2\pi}{60} = 314\ \text{rad/s} \\
+P &= 0.27 \times 314 = 84.8\ \text{W}
+\end{aligned}
+$$
+
+If the load doubles, the current doubles to 12 A, and the heating in the windings, which follows the square of the current, becomes **four times** as large.
+
+<Ar>إذا تضاعف الحمل تضاعف التيار إلى 12 A، أما تسخين الملفات، وهو يتبع مربع التيار، فيصبح **أربعة أضعاف**.</Ar>
+</Callout>
+
+### Practical facts
+
+<Ar>حقائق عملية</Ar>
+
+- It connects with **two wires**. Reversing the polarity reverses the **direction**.
+  <Ar>يُوصَّل **بسلكين**، وعكس القطبية يعكس **الاتجاه**.</Ar>
+- It draws a **large current**, so it cannot be wired straight to a controller such as a PIC. A driver stage (a transistor or an H-bridge) goes between them.
+  <Ar>يسحب **تيارًا كبيرًا**، فلا يمكن توصيله مباشرةً بمتحكِّم مثل PIC، بل توضع بينهما مرحلة قيادة (ترانزستور أو H-bridge).</Ar>
+- By itself it offers **no accurate, controlled rotation**: nothing tells it where it is.
+  <Ar>لا يوفّر وحده **دورانًا دقيقًا متحكَّمًا فيه**، فلا شيء يخبره بموضعه.</Ar>
+- **Efficiency** is limited by friction: about 90% in high-end models and 50% in low-end ones.
+  <Ar>تحدّ من **كفاءته** خسائر الاحتكاك: نحو 90% في الطرازات المتقدمة و50% في الرخيصة.</Ar>
+- Its natural speed is high, **3,000 to 9,000 RPM** (50 to 150 turns per second). That suits a fan, not a robot joint.
+  <Ar>سرعته الطبيعية عالية، من **3,000 إلى 9,000 RPM** (أي 50 إلى 150 دورة في الثانية). وهذا يناسب مروحة لا مفصل روبوت.</Ar>
+
+<SlideFigure page={17} caption="Characteristics of a real 12 V, 900 W permanent-magnet DC motor. Power is zero at zero speed, peaks in between, and falls again near the no-load speed." captionAr="خصائص محرك DC حقيقي ذي مغناطيس دائم، 12 V و900 W. القدرة صفر عند السرعة صفر، وتبلغ ذروتها في الوسط، ثم تنخفض قرب سرعة اللاحمل." />
+
+## Gearing
+
+<Ar>التروس</Ar>
+
+<Walkthrough id="rob5-gears" expect="lever, pair, train, backlash; pair=3; train=3; joint=120; jointTorque=9.6; threeStages=125; threeEff=73" />
+
+A motor gives too much speed and too little torque. A car has the same problem: its engine idles at 1000 RPM and works at 3000 to 6000, far faster than its wheels should turn. **Gears** exchange one for the other.
+
+<Ar>يعطي المحرك سرعة أكثر من اللازم وعزمًا أقل من اللازم. وللسيارة المشكلة نفسها: يدور محركها عند 1000 RPM في وضع الخمول ويعمل بين 3000 و6000، أي أسرع كثيرًا مما ينبغي للعجلات. و**التروس** تبادل أحدهما بالآخر.</Ar>
+
+$$
+\frac{\omega_2}{\omega_1} = \frac{N_1}{N_2} \qquad \frac{\tau_2}{\tau_1} = \frac{N_2}{N_1}
+$$
+
+Here $N_1$ is the number of teeth on the driving gear and $N_2$ on the driven gear. A reduction of $n:1$ divides the speed by $n$ and multiplies the torque by about $n$, less the losses. A gearbox creates no energy.
+
+<Ar>حيث $N_1$ عدد أسنان الترس القائد و$N_2$ عدد أسنان الترس المُدار. التخفيض $n:1$ يقسم السرعة على $n$ ويضرب العزم في $n$ تقريبًا، مطروحًا منه الخسائر. فصندوق التروس لا يخلق طاقة.</Ar>
+
+<Callout type="example" title="Sizing the gearbox of a joint" titleAr="اختيار صندوق تروس لمفصل">
+
+A joint must turn at 30 rev/min with 9 N·m. The motor gives 3600 rev/min and 0.1 N·m. Assume the gearbox is 80% efficient.
+
+<Ar>يجب أن يدور مفصل بسرعة 30 rev/min وبعزم 9 N·m. يعطي المحرك 3600 rev/min و0.1 N·m. افترض أن كفاءة صندوق التروس 80%.</Ar>
+
+$$
+\begin{aligned}
+n &= 3600 / 30 = 120 : 1 \\
+\tau_{out} &= 0.1 \times 120 \times 0.8 = 9.6\ \text{N·m}
+\end{aligned}
+$$
+
+9.6 is more than the 9 N·m needed, so the drive works.
+
+<Ar>9.6 أكبر من 9 N·m المطلوبة، فالاختيار مناسب.</Ar>
+</Callout>
+
+One pair of gears can't give 120:1. A **gear box** puts several gears in series. The ratios multiply, and so do the efficiencies: three 5:1 stages give 125:1, and at 90% each the box is $0.9^3 = 73\%$ efficient.
+
+<Ar>لا يستطيع زوج واحد من التروس إعطاء 120:1. لذلك يضع **صندوق التروس (gear box)** عدة تروس على التوالي. تُضرب النسب في بعضها، وكذلك الكفاءات: ثلاث مراحل 5:1 تعطي 125:1، وبكفاءة 90% لكل مرحلة تصبح كفاءة الصندوق $0.9^3 = 73\%$.</Ar>
+
+<SlideFigure page={22} caption="The lecture's gear train, with 8, 24, 40, 8 and 24 teeth. The three gears in the middle are idlers, so the reduction is 24 / 8 = 3:1." captionAr="سلسلة التروس في المحاضرة، وأسنانها 8 و24 و40 و8 و24. التروس الثلاثة في الوسط وسيطة (idlers)، لذا فالتخفيض 24 / 8 = 3:1." />
+
+### Backlash
+
+<Ar>الخلوص</Ar>
+
+<Definition term="Backlash" termAr="الخلوص (Backlash)">
+  The small <strong>back-and-forth free movement</strong> between meshed teeth before the driven gear responds to a change of direction.
+
+  <Ar><strong>الحركة الحرة الصغيرة ذهابًا وإيابًا</strong> بين الأسنان المتعشّقة قبل أن يستجيب الترس المُدار لتغيّر الاتجاه.</Ar>
+</Definition>
+
+**Tight meshing** reduces it. The slide then asks "Problem?", and the book answers: tighter teeth mean more friction, wear and heat, they can bind when the parts expand, and they cost more to make.
+
+<Ar>**التعشيق المحكم** يقلله. ثم تسأل الشريحة "Problem?" (ما المشكلة؟)، ويجيب الكتاب: الأسنان الأكثر إحكامًا تعني احتكاكًا وتآكلًا وحرارة أكبر، وقد تعلق عند تمدد الأجزاء، وتكلفة تصنيعها أعلى.</Ar>
+
+Backlash matters because the position sensor usually sits on the **motor side** of the gearbox. The lost motion happens after the sensor, so the controller can't see it.
+
+<Ar>وللخلوص أهمية لأن مستشعر الموضع يكون عادةً على **جهة المحرك** من صندوق التروس. تحدث الحركة الضائعة بعد المستشعر، فلا يراها المتحكِّم.</Ar>
+
+## Stepper motors
+
+<Ar>المحركات الخطوية</Ar>
+
+<Walkthrough id="rob5-stepper" expect="four-coils, toothed, open-loop; simple=4; toothed=100; toothedAngle=3.6; industrial=200" />
+
+A stepper works in a similar way to a DC motor, but with **many electromagnets**. The controller turns the coils on and off **in sequence**, and each pulse moves the shaft by one **step angle**.
+
+<Ar>يعمل المحرك الخطوي (stepper) بطريقة تشبه محرك DC، لكن **بمغانط كهربائية كثيرة**. يشغّل المتحكِّم الملفات ويطفئها **بالتتابع**، وتحرّك كل نبضة العمود بمقدار **زاوية خطوة (step angle)** واحدة.</Ar>
+
+$$
+\text{steps per revolution} = \frac{360^\circ}{\text{step angle}}
+$$
+
+| Motor <Ar>المحرك</Ar> | Step angle <Ar>زاوية الخطوة</Ar> | Steps per turn <Ar>خطوات الدورة</Ar> |
+|---|---|---|
+| Magnet and four coils (slide 26) <Ar>مغناطيس وأربعة ملفات (الشريحة 26)</Ar> | 90° | 4 |
+| 25-tooth disc, four coils (slides 28–29) <Ar>قرص ذو 25 سنًّا وأربعة ملفات (الشريحتان 28–29)</Ar> | 3.6° | 100 |
+| Common industrial stepper (book, p. 151) <Ar>محرك خطوي صناعي شائع (الكتاب، ص 151)</Ar> | 1.8° | 200 |
+
+<SlideFigure page={28} caption="The toothed disc. When its teeth line up with coil 1 they are slightly out of line with coil 2, so switching to coil 2 pulls the disc round by 3.6°." captionAr="القرص المسنّن. عندما تصطفّ أسنانه مع الملف 1 تكون منحرفة قليلًا عن الملف 2، فالانتقال إلى الملف 2 يسحب القرص بمقدار 3.6°." />
+
+- **Strengths**: accurate steps, good speed regulation and very good **holding torque** (it resists being moved while standing still). It has no brushes to wear out.
+  <Ar>**نقاط القوة**: خطوات دقيقة، وتنظيم جيد للسرعة، و**عزم تثبيت (holding torque)** جيد جدًا (يقاوم التحريك وهو ساكن). ولا فُرَش فيه لتتآكل.</Ar>
+- **Used in**: printers, conveyor belt drives, photo and film processing machines, and scanners.
+  <Ar>**يُستخدم في**: الطابعات، وسيور النقل، وآلات معالجة الصور والأفلام، والماسحات الضوئية.</Ar>
+- **Wiring**: it always needs a controller. **Six wires** go to the board: two for 0 V and 5 V, and four outputs that switch the coils.
+  <Ar>**التوصيل**: يحتاج دائمًا إلى متحكِّم. تصل **ستة أسلاك** إلى اللوحة: اثنان لـ 0 V و 5 V، وأربعة مخارج تبدّل الملفات.</Ar>
+- **Weakness**: it is **open loop**. If the load is too heavy it misses a step, and nothing detects it.
+  <Ar>**نقطة الضعف**: يعمل **بحلقة مفتوحة (open loop)**. إذا كان الحمل ثقيلًا جدًا فاتته خطوة، ولا شيء يكتشف ذلك.</Ar>
+
+## Servo motors
+
+<Ar>محركات السيرفو</Ar>
+
+<Walkthrough id="rob5-servo" expect="inside, correct, pulse" />
+
+<Definition term="Servo motor" termAr="محرك السيرفو (Servo motor)">
+  A motor packaged with a <strong>gearbox</strong>, a <strong>position sensor</strong> and a <strong>control circuit</strong>, so that it turns to a commanded position and stays there.
+
+  <Ar>محرك مجمَّع مع <strong>صندوق تروس</strong> و<strong>مستشعر موضع</strong> و<strong>دائرة تحكم</strong>، فيدور إلى الموضع المطلوب ويبقى عنده.</Ar>
+</Definition>
+
+Of the three motors, the servo offers the **smoothest and greatest control**. It works like this:
+
+<Ar>من بين المحركات الثلاثة يوفّر السيرفو **التحكم الأسلس والأكبر**. وهو يعمل هكذا:</Ar>
+
+1. A signal tells the servo which position to turn to.
+   <Ar>تخبر إشارة السيرفو بالموضع الذي يدور إليه.</Ar>
+2. The motor turns, and through a gear train it also moves the **potentiometer**, whose resistance changes.
+   <Ar>يدور المحرك، ويحرّك معه عبر سلسلة تروس **مقياس الجهد (potentiometer)** فتتغير مقاومته.</Ar>
+3. The control circuit watches that resistance and stops the motor when the position is right.
+   <Ar>تراقب دائرة التحكم هذه المقاومة، وتوقف المحرك عندما يصبح الموضع صحيحًا.</Ar>
+4. If the arm is knocked out of place, the circuit notices and corrects it. This is **closed-loop control**.
+   <Ar>إذا دُفعت الذراع عن مكانها لاحظت الدائرة ذلك وصحّحته. وهذا هو **التحكم بحلقة مغلقة (closed loop)**.</Ar>
+
+<SlideFigure page={34} caption="A small servo opened up: the gears sit on top, with the motor and the control circuit in the case below." captionAr="سيرفو صغير مفتوح: التروس في الأعلى، والمحرك ودائرة التحكم في العلبة أسفلها." />
+
+Most hobby servos turn only **90° to 180°**, because the potentiometer has a limited travel. They **can't drive wheels**, but they suit robot arms. Industrial servomotors use an encoder instead, so they can turn continuously.
+
+<Ar>تدور معظم محركات سيرفو الهواة **من 90° إلى 180°** فقط، لأن مدى مقياس الجهد محدود. لذلك **لا تصلح لقيادة العجلات**، لكنها تناسب أذرع الروبوت. أما محركات السيرفو الصناعية فتستخدم مُرمِّزًا (encoder) بدلًا منه، فتستطيع الدوران باستمرار.</Ar>
+
+A servo has **three wires**: 0 V, 5 V and a signal. The signal comes straight from the controller's pin, not through a transistor, because what it carries is **timing**, not power.
+
+<Ar>للسيرفو **ثلاثة أسلاك**: 0 V و 5 V وإشارة. تأتي الإشارة مباشرةً من مخرج المتحكِّم لا عبر ترانزستور، لأن ما تحمله هو **التوقيت** لا القدرة.</Ar>
+
+## Pulse-width modulation
+
+<Ar>تعديل عرض النبضة</Ar>
+
+<Walkthrough id="rob5-pwm" expect="duty, on-time; v10=0.9; v50=4.5; v90=8.1; duty=62.5; period=50; on=31.25" />
+
+A controller pin can only be on or off, but a motor needs an adjustable voltage. **Pulse-width modulation (PWM)** switches the supply on and off quickly and changes the share of time it is on, the **duty cycle**.
+
+<Ar>لا يكون مخرج المتحكِّم إلا في حالة تشغيل أو إطفاء، بينما يحتاج المحرك جهدًا قابلًا للضبط. يبدّل **تعديل عرض النبضة (PWM)** التغذية بين التشغيل والإطفاء بسرعة، ويغيّر نسبة زمن التشغيل، وهي **دورة التشغيل (duty cycle)**.</Ar>
+
+$$
+V_{\text{effective}} = \text{duty cycle} \times V_{\text{supply}}
+$$
+
+With a 9 V supply, 10% gives **0.9 V** and 50% gives **4.5 V**.
+
+<Ar>مع تغذية 9 V تعطي نسبة 10% جهدًا قدره **0.9 V**، وتعطي نسبة 50% جهدًا قدره **4.5 V**.</Ar>
+
+<Callout type="warning" title="Two uses of the same name" titleAr="استخدامان للاسم نفسه">
+
+For a **DC motor**, the duty cycle sets the average voltage, and so the speed. For a **servo**, the width of the pulse is a coded **position**: about 1 to 2 ms every 20 ms, with 1.5 ms at the centre.
+
+<Ar>مع **محرك DC** تحدد دورة التشغيل متوسط الجهد، ومن ثم السرعة. أما مع **السيرفو** فعرض النبضة **موضع** مشفّر: نحو 1 إلى 2 ms كل 20 ms، و1.5 ms عند المنتصف.</Ar>
+</Callout>
+
+## Choosing a motor
+
+<Ar>اختيار المحرك</Ar>
+
+<Walkthrough id="rob5-choose" expect="loops, axes" />
+
+| | DC <Ar>محرك DC</Ar> | Stepper <Ar>خطوي</Ar> | Servo <Ar>سيرفو</Ar> |
+|---|---|---|---|
+| Control <Ar>التحكم</Ar> | Open loop unless you add a sensor <Ar>حلقة مفتوحة ما لم تُضف مستشعرًا</Ar> | Open loop, many coils <Ar>حلقة مفتوحة، ملفات كثيرة</Ar> | Closed loop <Ar>حلقة مغلقة</Ar> |
+| Knows its position? <Ar>هل يعرف موضعه؟</Ar> | No <Ar>لا</Ar> | Assumed from the pulses <Ar>يُفترض من النبضات</Ar> | Yes, measured <Ar>نعم، بالقياس</Ar> |
+| Rotation <Ar>الدوران</Ar> | Continuous <Ar>مستمر</Ar> | Continuous, in steps <Ar>مستمر، على خطوات</Ar> | 90° to 180° for hobby servos <Ar>من 90° إلى 180° لسيرفو الهواة</Ar> |
+| Wires <Ar>الأسلاك</Ar> | 2 | 6 | 3 |
+| Typical use <Ar>الاستخدام المعتاد</Ar> | Wheels <Ar>العجلات</Ar> | Printers, turntables <Ar>الطابعات والمنصات الدوّارة</Ar> | Robot arm joints <Ar>مفاصل أذرع الروبوت</Ar> |
+
+<Takeaways>
+
+- The **effector** touches the world; the **actuator** makes it move. Actuators run on air, fluid or current.
+  <Ar>**المؤثِّر (effector)** يلمس العالم، و**المشغِّل (actuator)** يحرّكه. وتعمل المشغِّلات بالهواء أو السائل أو التيار.</Ar>
+- In a DC motor $\tau_m = K_t i$ and $P = \tau\omega$. Reversing the polarity reverses the direction.
+  <Ar>في محرك DC يكون $\tau_m = K_t i$ و $P = \tau\omega$. وعكس القطبية يعكس الاتجاه.</Ar>
+- An $n:1$ gear reduction gives $1/n$ of the speed and about $n$ times the torque. Idlers change only the direction.
+  <Ar>التخفيض $n:1$ يعطي $1/n$ من السرعة ونحو $n$ أضعاف العزم. والتروس الوسيطة تغيّر الاتجاه فقط.</Ar>
+- A **stepper** counts pulses with no feedback (open loop). A **servo** measures its position and corrects it (closed loop).
+  <Ar>**الخطوي (stepper)** يعدّ النبضات دون تغذية راجعة (حلقة مفتوحة). و**السيرفو (servo)** يقيس موضعه ويصحّحه (حلقة مغلقة).</Ar>
+- PWM voltage = duty cycle × supply. For a servo, the pulse width is a position.
+  <Ar>جهد PWM = دورة التشغيل × جهد التغذية. أما في السيرفو فعرض النبضة موضع.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Effector or actuator?" titleAr="مؤثِّر أم مشغِّل؟" level="easy">
+
+Sort these into effectors and actuators: a suction cup, a hydraulic cylinder, a drive wheel, a stepper motor, a welding gun.
+
+<Ar>صنّف ما يلي إلى مؤثِّرات ومشغِّلات: كأس شفط، أسطوانة هيدروليكية، عجلة قيادة، محرك خطوي، مسدس لحام.</Ar>
+
+<Solution>
+
+**Effectors** (they affect the environment): the suction cup, the drive wheel and the welding gun. **Actuators** (they bring the action): the hydraulic cylinder and the stepper motor.
+
+<Ar>**المؤثِّرات** (تؤثّر في البيئة): كأس الشفط وعجلة القيادة ومسدس اللحام. **المشغِّلات** (تُحدث الفعل): الأسطوانة الهيدروليكية والمحرك الخطوي.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="A gear train" titleAr="سلسلة تروس" level="easy">
+
+A motor turns at 1200 rev/min with 0.2 N·m. It drives a 12-tooth gear, which meshes with a 30-tooth idler and then a 48-tooth gear. Ignoring losses, find the output speed, torque and direction.
+
+<Ar>يدور محرك بسرعة 1200 rev/min وبعزم 0.2 N·m. يدير ترسًا ذا 12 سنًّا، يتعشّق مع ترس وسيط ذي 30 سنًّا ثم مع ترس ذي 48 سنًّا. بإهمال الخسائر، أوجد سرعة الخرج وعزمه واتجاهه.</Ar>
+
+<Solution>
+
+The idler cancels, so the ratio is $48/12 = 4:1$. The output speed is $1200/4 = 300$ rev/min and the torque is $0.2 \times 4 = 0.8$ N·m. There are two contacts, so the direction flips twice and the output turns the **same way** as the motor.
+
+<Ar>يُختصر الترس الوسيط، فتكون النسبة $48/12 = 4:1$. سرعة الخرج $1200/4 = 300$ rev/min، والعزم $0.2 \times 4 = 0.8$ N·m. هناك تلامسان، فينعكس الاتجاه مرتين ويدور الخرج في **اتجاه المحرك نفسه**.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="Steps to an angle" titleAr="من الخطوات إلى الزاوية" level="easy">
+
+A stepper has a step angle of 1.8°. How many pulses turn it by 45°? What happens if it misses 5 steps on the way?
+
+<Ar>محرك خطوي زاوية خطوته 1.8°. كم نبضة تديره بمقدار 45°؟ وماذا يحدث إذا فاتته 5 خطوات في الطريق؟</Ar>
+
+<Solution>
+
+$45/1.8 = 25$ pulses. If it misses 5 steps it stops $5 \times 1.8 = 9^\circ$ short, at 36°. The controller still believes it is at 45°, because a stepper is open loop.
+
+<Ar>$45/1.8 = 25$ نبضة. إذا فاتته 5 خطوات توقف قبل الهدف بمقدار $5 \times 1.8 = 9^\circ$، أي عند 36°. ويظل المتحكِّم يعتقد أنه عند 45°، لأن المحرك الخطوي يعمل بحلقة مفتوحة.</Ar>
+
+</Solution>
+</Exercise>
+
+<Exercise title="A PWM drive" titleAr="قيادة بـ PWM" level="medium">
+
+A 12 V supply feeds a DC motor that needs 7.5 V. The switch runs at 20 kHz. Find the duty cycle and the on-time in each cycle.
+
+<Ar>تغذية 12 V تشغّل محرك DC يحتاج 7.5 V. ويعمل المفتاح بتردد 20 kHz. أوجد دورة التشغيل وزمن التشغيل في كل دورة.</Ar>
+
+<Solution>
+
+$$
+\begin{aligned}
+\text{duty} &= 7.5/12 = 62.5\% \\
+T &= 1/20000 = 50\ \mu\text{s} \\
+t_{on} &= 0.625 \times 50 = 31.25\ \mu\text{s}
+\end{aligned}
+$$
+
+</Solution>
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "What does the commutator of a DC motor do?",
+      qAr: "ماذا يفعل المبدِّل (commutator) في محرك DC؟",
+      options: ["It creates the magnetic field", "It changes the polarity of the winding current as the rotor turns", "It measures the shaft position", "It reduces the speed"],
+      optionsAr: ["يولّد المجال المغناطيسي", "يغيّر قطبية تيار الملف مع دوران العضو الدوّار", "يقيس موضع العمود", "يخفّض السرعة"],
+      answer: 1,
+      explain: "By flipping the current in each winding at the right moment, it keeps the torque acting in one direction, so the rotor can turn continually.",
+      explainAr: "بعكس التيار في كل ملف في اللحظة المناسبة يبقى العزم في اتجاه واحد، فيستمر العضو الدوّار في الدوران.",
+    },
+    {
+      q: "You swap the two supply wires of a DC motor. What changes?",
+      qAr: "بدّلت سلكي تغذية محرك DC. ما الذي يتغير؟",
+      options: ["Its speed", "Its direction of rotation", "Its torque constant", "Nothing"],
+      optionsAr: ["سرعته", "اتجاه دورانه", "ثابت عزمه", "لا شيء"],
+      answer: 1,
+      explain: "Reversing the polarity reverses the current, so the force on the windings, and the direction, reverse too.",
+      explainAr: "عكس القطبية يعكس التيار، فتنعكس القوة على الملفات وينعكس معها الاتجاه.",
+    },
+    {
+      q: "In a train of gears with 8, 24, 40, 8 and 24 teeth, driven from the first gear, the speed reduction is:",
+      qAr: "في سلسلة تروس أسنانها 8 و24 و40 و8 و24 يقودها الترس الأول، يكون تخفيض السرعة:",
+      options: ["3:1", "5:1", "15:1", "40:1"],
+      optionsAr: ["3:1", "5:1", "15:1", "40:1"],
+      answer: 0,
+      explain: "Only the first and last gears count: 24 / 8 = 3. The idlers in between change the direction, not the ratio.",
+      explainAr: "المهم هو الترس الأول والأخير فقط: 24 / 8 = 3. أما التروس الوسيطة فتغيّر الاتجاه لا النسبة.",
+    },
+    {
+      q: "Why does a servo stay in position when it is pushed, while a stepper may not?",
+      qAr: "لماذا يحافظ السيرفو على موضعه عند دفعه، بينما قد لا يفعل المحرك الخطوي ذلك؟",
+      options: ["A servo has more wires", "A servo measures its position and corrects the error", "A stepper has brushes", "A stepper has no coils"],
+      optionsAr: ["للسيرفو أسلاك أكثر", "السيرفو يقيس موضعه ويصحّح الخطأ", "للمحرك الخطوي فُرَش", "ليس للمحرك الخطوي ملفات"],
+      answer: 1,
+      explain: "The servo's potentiometer closes the loop. A stepper is open loop: once it slips, nothing tells the controller.",
+      explainAr: "مقياس الجهد في السيرفو يغلق الحلقة. أما المحرك الخطوي فحلقته مفتوحة: إذا انزلق فلا شيء يخبر المتحكِّم.",
+    },
+    {
+      q: "Which motor suits the drive wheels of a mobile robot?",
+      qAr: "أي محرك يناسب عجلات القيادة في روبوت متنقل؟",
+      options: ["A hobby servo", "A geared DC motor", "A pneumatic cylinder", "A potentiometer"],
+      optionsAr: ["سيرفو هواة", "محرك DC بتروس", "أسطوانة هوائية", "مقياس جهد"],
+      answer: 1,
+      explain: "Wheels need continuous rotation at a controlled speed. A hobby servo is limited to about 90° to 180°.",
+      explainAr: "تحتاج العجلات دورانًا مستمرًا بسرعة متحكَّم فيها. وسيرفو الهواة محدود بنحو 90° إلى 180°.",
+    },
+    {
+      q: "What does tighter meshing of gears cost?",
+      qAr: "ما ثمن زيادة إحكام تعشيق التروس؟",
+      options: ["More backlash", "More friction, wear and heat", "A higher gear ratio", "Lower holding torque"],
+      optionsAr: ["خلوص أكبر", "احتكاك وتآكل وحرارة أكبر", "نسبة تروس أعلى", "عزم تثبيت أقل"],
+      answer: 1,
+      explain: "Tight meshing reduces backlash, but the teeth rub harder and may bind as they warm up and expand.",
+      explainAr: "التعشيق المحكم يقلل الخلوص، لكن الأسنان تحتك أكثر وقد تعلق عندما تسخن وتتمدد.",
+    },
+    {
+      q: "A 9 V supply is switched with a 50% duty cycle. The motor sees an average of:",
+      qAr: "تُبدَّل تغذية 9 V بدورة تشغيل 50%. متوسط الجهد الذي يراه المحرك هو:",
+      options: ["0.9 V", "4.5 V", "9 V", "18 V"],
+      optionsAr: ["0.9 V", "4.5 V", "9 V", "18 V"],
+      answer: 1,
+      explain: "Effective voltage = duty cycle × supply = 0.5 × 9 = 4.5 V.",
+      explainAr: "الجهد الفعّال = دورة التشغيل × جهد التغذية = 0.5 × 9 = 4.5 V.",
+    },
+  ]}
+/>

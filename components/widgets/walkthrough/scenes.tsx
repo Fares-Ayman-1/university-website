@@ -21,6 +21,9 @@ import { loaders as rob01 } from "./scenes/robotics/lecture-01";
 import { loaders as rob02 } from "./scenes/robotics/lecture-02";
 import { loaders as rob03 } from "./scenes/robotics/lecture-03";
 import { loaders as rob04 } from "./scenes/robotics/lecture-04";
+import { loaders as rob05 } from "./scenes/robotics/lecture-05";
+import { loaders as rob06 } from "./scenes/robotics/lecture-06";
+import { loaders as rob07 } from "./scenes/robotics/lecture-07";
 
 /*
  * One chunk per walkthrough: a page downloads only the drawings it shows. Each lecture's
@@ -47,6 +50,9 @@ const SCENES: Record<WalkthroughId, React.ComponentType<SceneProps>> = {
   ...rob02,
   ...rob03,
   ...rob04,
+  ...rob05,
+  ...rob06,
+  ...rob07,
 };
 
 export function WalkthroughScene({ id, panel, control }: SceneProps & { id: string }) {

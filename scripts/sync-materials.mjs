@@ -17,6 +17,9 @@ const brandRoot = path.resolve(root, "..", "brand");
 const subjectsDir = path.join(root, "content", "subjects");
 const COPY_EXTENSIONS = new Set([".pdf", ".ipynb"]);
 const COURSE_FOLDERS = /^(lectures|sections|chapters)$/i;
+// Course folders kept in another subject's directory. This one holds the Robotics lecture slides,
+// which are published from Robotics/lectures.
+const SKIP_FOLDERS = new Set(["Image Processing/chapters"]);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -54,6 +57,7 @@ if (!fs.existsSync(materialsRoot)) {
     for (const file of walk(sourceDir)) {
       const relative = path.relative(sourceDir, file);
       const [topFolder] = relative.split(path.sep);
+      if (SKIP_FOLDERS.has(`${materialsDir}/${topFolder}`)) continue;
       if (!COURSE_FOLDERS.test(topFolder) || !COPY_EXTENSIONS.has(path.extname(file).toLowerCase())) continue;
       if (copyIfChanged(file, path.join(root, "public", "materials", slug, relative))) copied++;
     }
