@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Processing visual study guide</title>
+<meta name="claude:search" content="A bilingual English and Arabic study guide for a university Image Processing course, chapters 1 to 8. Each technique has its family, purpose, formula, symbol meanings, a before and after figure and the past exam questions that cover it, with answers revealed on click. Navy, cream and gold study sheets with chapter tabs; also called revision notes or an exam drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Quantro AI study sheet: constant navy masthead, cream page, white technique cards, gold only as fills. One reading column + sticky technique index. */
+:root{--bg:#F5F1EA;--surface:#FFFFFF;--surface2:#FBF8F2;--ink:#0C1733;--muted:rgba(12,23,51,.66);--line:#E5DFD0;--gold:#D3AE6C;--goldbg:#F3E7CF;--navy:#0C1733;--band:#112251;--cream:#F5F1EA;--ok:#D5F2E4;--okline:#3FAE7F;--bad:#FBE0DB;--badline:#D9755F;--plate:#FFFFFF;
+--display:'Sora',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--arabic:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A132B;--surface:#16275A;--surface2:#112251;--ink:#F5F1EA;--muted:rgba(245,241,234,.7);--line:#3C507E;--goldbg:#3A3A55;--ok:#1E4E4A;--okline:#62D6A2;--bad:#5A2F3F;--badline:#FFB4A8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A132B;--surface:#16275A;--surface2:#112251;--ink:#F5F1EA;--muted:rgba(245,241,234,.7);--line:#3C507E;--goldbg:#3A3A55;--ok:#1E4E4A;--okline:#62D6A2;--bad:#5A2F3F;--badline:#FFB4A8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--body);-webkit-text-size-adjust:100%}
+[lang="ar"]{font-family:var(--arabic);letter-spacing:0;line-height:1.75}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;text-wrap:balance;margin:0}
+img{max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:radial-gradient(100% 85% at 78% 38%,rgba(42,72,145,.31),transparent 54%),radial-gradient(72% 64% at 22% 92%,rgba(211,174,108,.1),transparent 62%),linear-gradient(135deg,#060D1E 0%,#091631 55%,#0A1B3C 100%);color:var(--cream);padding:26px clamp(16px,5vw,56px) 20px}
+.mast-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:flex-end;justify-content:space-between}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#E3C58A;border:1px solid rgba(211,174,108,.45);border-radius:999px;padding:8px 13px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.mast h1{font-size:clamp(28px,4.2vw,46px);line-height:1.02;margin:14px 0 6px}
+.mast h1 em{font-style:normal;background:linear-gradient(108deg,#C79D55 5%,#F1D599 48%,#D2AE6C 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast p{margin:0;color:rgba(245,241,234,.72);max-width:60ch}
+.mast .ar{font-size:17px;margin-top:4px;text-align:left}
+.brand{font:600 15px var(--display);letter-spacing:-.02em;color:var(--cream);white-space:nowrap}.brand b{color:var(--gold);font-weight:700}
+.tabs{position:sticky;top:0;z-index:5;background:var(--navy);border-top:1px solid rgba(245,241,234,.1);padding:10px clamp(16px,5vw,56px)}
+.tabs-in{max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;border:1px solid rgba(245,241,234,.22);background:transparent;color:rgba(245,241,234,.82);border-radius:999px;padding:8px 15px;font:600 13.5px var(--body);display:flex;gap:8px;align-items:center;transition:background .18s,color .18s}
+.tab .n{font:600 12px var(--mono);color:#E3C58A}
+.tab:hover:not([disabled]){border-color:var(--gold)}
+.tab[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}.tab[aria-current="true"] .n{color:var(--navy)}
+.tab[disabled]{opacity:.42;cursor:default}
+</style>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <span class="eyebrow">Image Processing · Chapters 1–8</span>
+      <h1>Every technique, <em>ready for the exam.</em></h1>
+      <p>Name, family, purpose, formula, symbols, a before and after picture, then the past exam questions that cover it.</p>
+      <p class="ar" lang="ar" dir="rtl">معالجة الصور: كل تقنية باسمها ومعادلتها ورموزها وصورتها قبل وبعد، ثم أسئلة الامتحانات السابقة عليها.</p>
+    </div>
+    <div class="brand">Quantro <b>AI</b> · study notes</div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Chapters"><div class="tabs-in" id="tabs"></div></nav>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:26px clamp(16px,5vw,56px) 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;font-size:14px;padding-right:4px}
+.side h2{font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:flex;gap:9px;align-items:baseline;padding:6px 9px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.3}
+.side a:hover{background:var(--surface)}
+.side .i{font:500 11px var(--mono);color:var(--muted);min-width:4.2ch;flex:none}
+.side .c{margin-left:auto;font:600 11px var(--mono);background:var(--goldbg);border-radius:999px;padding:2px 7px}
+.chead{margin-bottom:22px}
+.chead .k{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.chead h2{font-size:clamp(26px,3.6vw,40px);line-height:1.05;margin:6px 0 2px}
+.chead .ar{font:600 22px/1.3 var(--arabic);margin:0;text-align:left}
+.chead .meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px;align-items:center}
+.pill{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface)}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:7px 14px;font:600 13px var(--body)}
+.btn:hover{background:var(--goldbg)}
+.note{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14.5px;color:var(--muted);margin-top:14px}
+.soon{background:var(--surface);border:1px dashed var(--line);border-radius:22px;padding:40px 24px;text-align:center;color:var(--muted)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:18px}.side{position:static;max-height:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}.side ol{max-height:220px;overflow:auto}}
+</style>
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);margin-bottom:22px;box-shadow:0 1px 2px rgba(12,23,51,.04),0 18px 40px -28px rgba(12,23,51,.22);scroll-margin-top:70px}
+.card>header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.num{font:600 12px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.card h3{font-size:clamp(20px,2.4vw,26px);line-height:1.12;margin-top:4px}
+.card .nar{font:600 19px/1.4 var(--arabic);margin:2px 0 0;text-align:right;flex:1 1 240px}
+.fam{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font-size:13px}
+.fam b{font:600 12.5px var(--body);background:var(--goldbg);border-radius:999px;padding:4px 11px}
+.fam span{font:500 13px var(--arabic);color:var(--muted)}
+.sec{margin-top:20px}
+.lab{display:flex;gap:10px;align-items:center;font:500 11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.lab [lang="ar"]{font:500 13px var(--arabic);letter-spacing:0;margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.two p{margin:0;max-width:62ch}
+.two [lang="ar"]{text-align:right;font-size:16px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.fx{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;overflow-x:auto;margin-bottom:8px;font-size:17px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font:600 12px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.vars td:first-child{white-space:nowrap;width:1%}.vars td:last-child{font-family:var(--arabic);text-align:right;direction:rtl;color:var(--muted);width:34%}
+.plate{background:var(--plate);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;overflow-x:auto}
+.plate img{display:block;margin:0 auto;border-radius:8px}
+.ex{background:var(--ok);border-radius:14px;padding:12px 16px;overflow-x:auto}
+.tip,.trap{border-radius:14px;padding:11px 16px;margin-top:10px;display:flex;gap:12px;align-items:baseline}
+.tip{background:var(--goldbg)}.trap{background:var(--bad)}
+.tip b,.trap b{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;flex:none}
+.qs{margin-top:24px;border-top:1px dashed var(--line);padding-top:16px}
+.qs summary{cursor:pointer;font:600 16px var(--display);letter-spacing:-.01em;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qs summary .cnt{font:600 12px var(--mono);background:var(--navy);color:var(--cream);border-radius:999px;padding:3px 10px}
+.qs summary [lang="ar"]{font:500 14px var(--arabic);color:var(--muted)}
+.q{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--surface2)}
+.q .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.chip{font:500 10.5px var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted);background:var(--surface)}
+.chip.k{background:var(--navy);color:var(--cream);border-color:var(--navy);text-transform:uppercase}
+.chip.w{background:var(--bad);color:var(--ink);border-color:var(--badline)}
+.q .qt{margin:0 0 8px;font-weight:500;white-space:pre-line}
+.q code{font:500 .9em var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.q table{width:auto;margin:6px 0 10px;background:var(--surface)}.q td,.q th{border:1px solid var(--line);text-align:center;padding:5px 10px}
+.q caption{caption-side:top;text-align:left;font:500 11px var(--mono);color:var(--muted);padding-bottom:4px}
+.qfig{margin:6px 0 10px}.qfig img{max-height:420px;width:auto}
+.opts{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.opts button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:10px}
+.opts button:hover{border-color:var(--gold)}
+.opts .l{font:600 12px var(--mono);color:var(--muted)}
+.q.open-ans .opts button.ok{background:var(--ok);border-color:var(--okline);font-weight:600}
+.q.open-ans .opts button.no{background:var(--bad);border-color:var(--badline)}
+.ans{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.q.open-ans .ans{display:block}
+.ans ol{margin:0 0 8px;padding-left:20px}.ans li{margin-bottom:5px}
+.ans .final{background:var(--ok);border-radius:12px;padding:8px 12px;font-weight:600;margin:8px 0}
+.ans .why{color:var(--muted);margin:6px 0 0}
+.foot{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 40px;color:var(--muted);font-size:13.5px}
+</style>
+<div class="wrap">
+  <aside class="side" id="side" aria-label="Techniques in this chapter"></aside>
+  <main id="main"><div class="soon">Loading the chapter…</div></main>
+</div>
+<p class="foot">Explanations, formulas and worked numbers follow the course study book (IP Lectures, Complete Book). Figures are computed for this guide on open sample images. Exam questions, their figures and their answers come from the Final Drill question bank.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const CH = [{"n": 1, "en": "Introduction", "ar": "مقدمة في معالجة الصور", "src": "Book pp. 7–35 · Lecture 1", "ready": true, "count": 20, "q": 58}, {"n": 2, "en": "Point Processing", "ar": "المعالجة النقطية", "src": "Book pp. 36–58 · Lecture 2", "ready": true, "count": 21, "q": 70}, {"n": 3, "en": "Spatial Filtering", "ar": "الترشيح المكاني", "src": "Book pp. 59–79 · Lecture 3", "ready": true, "count": 20, "q": 72}, {"n": 4, "en": "Frequency Domain Filtering", "ar": "الترشيح في المجال الترددي", "src": "Book pp. 80–99 · Lectures 4–6", "ready": true, "count": 18, "q": 34}, {"n": 5, "en": "Image Restoration", "ar": "استعادة الصور", "src": "Book pp. 100–122 · Lectures 7–8", "ready": true, "count": 20, "q": 32}, {"n": 6, "en": "Region Segmentation", "ar": "تقسيم المناطق", "src": "Book pp. 123–137 · Lecture 9", "ready": true, "count": 9, "q": 10}, {"n": 7, "en": "Morphological Operations", "ar": "العمليات المورفولوجية", "src": "Book pp. 138–158 · Lecture 10", "ready": true, "count": 15, "q": 33}, {"n": 8, "en": "Fourier Practice and Extras", "ar": "تمارين فورييه وإضافات", "src": "Lectures 4–10 (slides and lecture videos)", "ready": true, "count": 22, "q": 6}];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const cache = {};
+let current = 0;
+
+function tabs() {
+  $('#tabs').innerHTML = CH.map(c => `<button class="tab" data-n="${c.n}" ${c.ready ? '' : 'disabled title="Coming next"'} aria-current="${c.n === current}"><span class="n">${c.n}</span>${c.ready ? esc(c.en) : 'Coming next'}</button>`).join('');
+}
+function table(rows, cls = '') {
+  const [h, ...b] = rows;
+  return `<div class="tw"><table class="${cls}"><thead><tr>${h.map(c => `<th class="mx">${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.map(r => `<tr>${r.map(c => `<td class="mx">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function qtable(t) {
+  if (!t || !t.rows) return '';
+  return `<div class="tw"><table>${t.caption ? `<caption>${esc(t.caption)}</caption>` : ''}${t.head ? `<thead><tr>${t.head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function question(q) {
+  const kind = q.kind === 'open' ? (q.style === 'problem' ? 'Problem' : 'Written') : (q.options.length === 2 ? 'True / False' : 'MCQ');
+  const chips = `<span class="chip k">${kind}</span>` + q.src.map(s => `<span class="chip">${esc(s)}</span>`).join('') + (q.check ? '<span class="chip w">double-check with your doctor</span>' : '');
+  const given = (q.given || []).map(qtable).join('');
+  const fig = q.img ? `<div class="plate qfig"><img loading="lazy" src="${esc(q.img)}" alt="${esc(q.alt || 'Figure from the exam paper')}"></div>` : '';
+  let body, ans;
+  if (q.kind === 'mcq') {
+    body = `<ol class="opts">${q.options.map((o, i) => `<li><button type="button" data-i="${i}" class="${i === q.answer ? 'ok' : ''}"><span class="l">${String.fromCharCode(65 + i)}</span><span>${rich(o)}</span></button></li>`).join('')}</ol>`;
+    ans = `<p><b>Answer: ${String.fromCharCode(65 + q.answer)}.</b> ${rich(q.options[q.answer])}</p>${q.why ? `<p class="why">${rich(q.why)}</p>` : ''}${q.ref ? `<p class="why">${esc(q.ref)}</p>` : ''}`;
+  } else {
+    body = '';
+    ans = `<ol>${(q.steps || []).map(s => `<li>${rich(s.text)}${qtable(s.table)}</li>`).join('')}</ol>${q.answer ? `<div class="final">${rich(q.answer)}</div>` : ''}${q.why ? `<p class="why">${rich(q.why)}</p>` : ''}`;
+  }
+  return `<article class="q"><div class="top">${chips}</div><p class="qt">${rich(q.text)}</p>${fig}${given}${body}<button type="button" class="btn rev">Show answer</button><div class="ans">${ans}</div></article>`;
+}
+function card(r, i, n) {
+  const lab = (en, ar) => `<div class="lab">${en}<span lang="ar" dir="rtl">${ar}</span></div>`;
+  const two = (en, ar) => `<div class="two"><p class="mx">${esc(en)}</p><p class="mx" lang="ar" dir="rtl">${esc(ar)}</p></div>`;
+  let h = `<section class="card" id="${r.id}"><header><div><span class="num">${n}.${i + 1}</span><h3>${esc(r.en)}</h3></div><p class="nar" lang="ar" dir="rtl">${esc(r.ar)}</p></header>`;
+  h += `<div class="fam"><b>${esc(r.fam)}</b><span lang="ar" dir="rtl">${esc(r.famAr)}</span></div>`;
+  h += `<div class="sec">${lab('What it does', 'ماذا تفعل')}${two(r.w, r.wa)}</div>`;
+  if (r.y) h += `<div class="sec">${lab('Why we use it', 'لماذا نستخدمها')}${two(r.y, r.ya || '')}</div>`;
+  if (r.f.length) h += `<div class="sec">${lab('Formula', 'المعادلة')}${r.f.map(f => `<div class="fx" data-tex="${esc(f)}"></div>`).join('')}</div>`;
+  if (r.v.length) h += `<div class="sec">${lab('Formula variables', 'رموز المعادلة')}<div class="tw"><table class="vars"><tbody>${r.v.map(v => `<tr><td data-sym="${esc(v[0])}"></td><td class="mx">${esc(v[1])}</td><td>${esc(v[2] || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  if (r.tb.length) h += `<div class="sec">${lab(r.f.length ? 'Key facts' : 'Key facts', 'أهم النقاط')}${r.tb.map(t => table(t)).join('<div style="height:12px"></div>')}</div>`;
+  if (r.fig) h += `<div class="sec">${lab('Visualization', 'التوضيح البصري')}<div class="plate"><img loading="lazy" src="${r.fig.src}" width="${r.fig.w}" height="${r.fig.h}" alt="Before and after figure for ${esc(r.en)}"></div></div>`;
+  if (r.x) h += `<div class="sec">${lab('Worked example', 'مثال محلول')}<div class="ex mx">${esc(r.x)}</div></div>`;
+  if (r.t) h += `<div class="tip"><b>Remember</b><span class="mx">${esc(r.t)}</span></div>`;
+  if (r.p) h += `<div class="trap"><b>Trap</b><span class="mx">${esc(r.p)}</span></div>`;
+  if (r.q.length) h += `<details class="qs" open><summary>Exam questions on this technique <span class="cnt">${r.q.length}</span><span lang="ar" dir="rtl">أسئلة الامتحانات السابقة</span></summary>${r.q.map(question).join('')}</details>`;
+  return h + '</section>';
+}
+function math(root) {
+  if (!window.katex) return;
+  root.querySelectorAll('.fx[data-tex]').forEach(el => katex.render(el.dataset.tex, el, {displayMode: true, throwOnError: false}));
+  root.querySelectorAll('td[data-sym]').forEach(el => katex.render(el.dataset.sym, el, {throwOnError: false}));
+  if (window.renderMathInElement) root.querySelectorAll('.mx').forEach(el => { if (el.textContent.includes('$')) renderMathInElement(el, {delimiters: [{left: '$', right: '$', display: false}], throwOnError: false}); });
+}
+async function show(n) {
+  const c = CH.find(x => x.n === n && x.ready) || CH.find(x => x.ready);
+  if (!c) return;
+  current = c.n; tabs();
+  const main = $('#main'), side = $('#side');
+  try {
+    cache[c.n] ??= await (await fetch(`data/ch${c.n}.json`)).json();
+  } catch (e) {
+    main.innerHTML = '<div class="soon">This chapter could not be loaded. Reload the page to try again.</div>'; return;
+  }
+  const recs = cache[c.n];
+  side.innerHTML = `<h2>Chapter ${c.n} · ${recs.length} cards</h2><ol>${recs.map((r, i) => `<li><a href="#${r.id}" data-go="${r.id}"><span class="i">${c.n}.${i + 1}</span><span>${esc(r.en)}</span>${r.q.length ? `<span class="c" title="exam questions">${r.q.length}</span>` : ''}</a></li>`).join('')}</ol>`;
+  main.innerHTML = `<div class="chead"><div class="k">Chapter ${c.n} · ${esc(c.src)}</div><h2>${esc(c.en)}</h2><p class="ar" lang="ar" dir="rtl">${esc(c.ar)}</p>
+    <div class="meta"><span class="pill">${recs.length} techniques and concepts</span><span class="pill">${c.q} exam questions</span><button type="button" class="btn" id="all">Show all answers</button></div>
+    <div class="note">Each card follows the same order: name, family, what it does, why, formula, symbols, picture, worked example, then the past exam questions (written questions first, then MCQ). Tap an option or "Show answer" to check yourself.</div></div>` + recs.map((r, i) => card(r, i, c.n)).join('');
+  math(main);
+  let y = 0;
+  try { y = +sessionStorage.getItem('ipg-y' + c.n) || 0; } catch (e) {}
+  window.scrollTo(0, y);
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (tab && !tab.disabled) { location.hash = 'ch' + tab.dataset.n; return; }
+  const go = e.target.closest('[data-go]');
+  if (go) { e.preventDefault(); document.getElementById(go.dataset.go)?.scrollIntoView(); return; }
+  const opt = e.target.closest('.opts button');
+  if (opt) { const q = opt.closest('.q'); if (!opt.classList.contains('ok')) opt.classList.add('no'); q.classList.add('open-ans'); $('.rev', q).textContent = 'Hide answer'; return; }
+  const rev = e.target.closest('.rev');
+  if (rev) { const q = rev.closest('.q'); const on = q.classList.toggle('open-ans'); rev.textContent = on ? 'Hide answer' : 'Show answer'; if (!on) q.querySelectorAll('.no').forEach(b => b.classList.remove('no')); return; }
+  if (e.target.id === 'all') { const on = e.target.textContent.startsWith('Show'); document.querySelectorAll('.q').forEach(q => { q.classList.toggle('open-ans', on); $('.rev', q).textContent = on ? 'Hide answer' : 'Show answer'; }); e.target.textContent = on ? 'Hide all answers' : 'Show all answers'; }
+});
+let saveT;
+addEventListener('scroll', () => { clearTimeout(saveT); saveT = setTimeout(() => { try { sessionStorage.setItem('ipg-y' + current, String(Math.round(scrollY))); } catch (e) {} }, 250); }, {passive: true});
+function route() { const m = /^#ch(\d)$/.exec(location.hash); show(m ? +m[1] : (current || 1)); }
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
