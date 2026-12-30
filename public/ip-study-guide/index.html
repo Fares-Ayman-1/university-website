@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Image Processing visual study guide</title>
-<meta name="claude:search" content="A bilingual English and Arabic study guide for a university Image Processing course, chapters 1 to 8. Each technique has its family, purpose, formula, symbol meanings, a before and after figure and the past exam questions that cover it, with answers revealed on click. Navy, cream and gold study sheets with chapter tabs; also called revision notes or an exam drill.">
+<meta name="claude:search" content="A bilingual English and Arabic study guide for a university Image Processing course, chapters 1 to 7. Each technique has its family, purpose, formula, symbol meanings, a before and after figure and the past exam questions that cover it, with answers revealed on click. Navy, cream and gold study sheets with chapter tabs; also called revision notes or an exam drill.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,7 +47,7 @@ img{max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
 <header class="mast">
   <div class="mast-in">
     <div>
-      <span class="eyebrow">Image Processing · Chapters 1–8</span>
+      <span class="eyebrow">Image Processing · Chapters 1–7</span>
       <h1>Every technique, <em>ready for the exam.</em></h1>
       <p>Name, family, purpose, formula, symbols, a before and after picture, then the past exam questions that cover it.</p>
       <p class="ar" lang="ar" dir="rtl">معالجة الصور: كل تقنية باسمها ومعادلتها ورموزها وصورتها قبل وبعد، ثم أسئلة الامتحانات السابقة عليها.</p>
@@ -138,12 +138,12 @@ th{font:600 12px var(--mono);letter-spacing:.06em;color:var(--muted);white-space
   <aside class="side" id="side" aria-label="Techniques in this chapter"></aside>
   <main id="main"><div class="soon">Loading the chapter…</div></main>
 </div>
-<p class="foot">Explanations, formulas and worked numbers follow the course study book (IP Lectures, Complete Book). Figures are computed for this guide on open sample images. Exam questions, their figures and their answers come from the Final Drill question bank.</p>
+<p class="foot">Content follows the course book (Digital Image Processing, Assoc. Prof. Wafaa M. Shalash, 2026/2027) and the study notes built on it; material that was only in the lecture slides has been removed. Figures are computed for this guide on open sample images. Exam questions, their figures and their answers come from the Final Drill question bank.</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
-const CH = [{"n": 1, "en": "Introduction", "ar": "مقدمة في معالجة الصور", "src": "Book pp. 7–35 · Lecture 1", "ready": true, "count": 20, "q": 58}, {"n": 2, "en": "Point Processing", "ar": "المعالجة النقطية", "src": "Book pp. 36–58 · Lecture 2", "ready": true, "count": 21, "q": 70}, {"n": 3, "en": "Spatial Filtering", "ar": "الترشيح المكاني", "src": "Book pp. 59–79 · Lecture 3", "ready": true, "count": 20, "q": 72}, {"n": 4, "en": "Frequency Domain Filtering", "ar": "الترشيح في المجال الترددي", "src": "Book pp. 80–99 · Lectures 4–6", "ready": true, "count": 18, "q": 34}, {"n": 5, "en": "Image Restoration", "ar": "استعادة الصور", "src": "Book pp. 100–122 · Lectures 7–8", "ready": true, "count": 20, "q": 32}, {"n": 6, "en": "Region Segmentation", "ar": "تقسيم المناطق", "src": "Book pp. 123–137 · Lecture 9", "ready": true, "count": 9, "q": 10}, {"n": 7, "en": "Morphological Operations", "ar": "العمليات المورفولوجية", "src": "Book pp. 138–158 · Lecture 10", "ready": true, "count": 15, "q": 33}, {"n": 8, "en": "Fourier Practice and Extras", "ar": "تمارين فورييه وإضافات", "src": "Lectures 4–10 (slides and lecture videos)", "ready": true, "count": 22, "q": 6}];
+const CH = [{"n": 1, "en": "Introduction", "ar": "مقدمة في معالجة الصور", "src": "Book pp. 7–35 · Lecture 1", "ready": true, "count": 16, "q": 60}, {"n": 2, "en": "Point Processing", "ar": "المعالجة النقطية", "src": "Book pp. 36–58 · Lecture 2", "ready": true, "count": 19, "q": 70}, {"n": 3, "en": "Spatial Filtering", "ar": "الترشيح المكاني", "src": "Book pp. 59–79 · Lecture 3", "ready": true, "count": 17, "q": 73}, {"n": 4, "en": "Frequency Domain Filtering", "ar": "الترشيح في المجال الترددي", "src": "Book pp. 80–99 · Lectures 4–6", "ready": true, "count": 17, "q": 37}, {"n": 5, "en": "Image Restoration", "ar": "استعادة الصور", "src": "Book pp. 100–122 · Lectures 7–8", "ready": true, "count": 12, "q": 32}, {"n": 6, "en": "Region Segmentation", "ar": "تقسيم المناطق", "src": "Book pp. 123–137 · Lecture 9", "ready": true, "count": 8, "q": 10}, {"n": 7, "en": "Morphological Operations", "ar": "العمليات المورفولوجية", "src": "Book pp. 138–158 · Lecture 10", "ready": true, "count": 13, "q": 33}];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
