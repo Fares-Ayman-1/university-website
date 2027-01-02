@@ -9,11 +9,17 @@ import { sceneSet } from "../../../scene-set";
 function DdlDml({ control }: { control: string }) {
   const ddl = control === "ddl";
   const on = (active: boolean) => (active ? "gold" : "faint");
+  const processorToEngine: Pt[] = [
+    [315, 77],
+    [350, 77],
+    [350, 142],
+    [378, 142],
+  ];
   const compilerToEngine: Pt[] = [
     [315, 199],
     [350, 199],
-    [350, 150],
-    [378, 150],
+    [350, 158],
+    [378, 158],
   ];
   return (
     <Svg>
@@ -23,16 +29,16 @@ function DdlDml({ control }: { control: string }) {
       <Person x={60} y={166} label={bi("Users, programs", "المستخدمون والبرامج")} tone={ddl ? "muted" : "gold"} d={100} />
       <Box x={175} y={56} w={140} h={42} label={bi("DDL processor", "معالج DDL")} tone={ddl ? "navy" : "muted"} d={200} />
       <Box x={175} y={178} w={140} h={42} label={bi("Query compiler", "مترجم الاستعلامات")} tone={ddl ? "muted" : "navy"} d={250} />
-      <Box x={380} y={130} w={150} h={40} label={bi("Execution engine", "محرك التنفيذ")} tone={ddl ? "muted" : "navy"} d={300} />
+      <Box x={380} y={130} w={150} h={40} label={bi("Execution engine", "محرك التنفيذ")} tone="navy" d={300} />
       <Cylinder x={396} y={40} w={124} h={72} tone={ddl ? "gold" : "slate"} label={bi("Metadata", "البيانات الوصفية")} d={350} />
       <Cylinder x={406} y={190} w={104} h={70} tone={ddl ? "muted" : "gold"} label={bi("Data", "البيانات")} d={400} />
       <Arrow pts={[[88, 70], [172, 77]]} tone={on(ddl)} d={600} label="CREATE / ALTER" labelAt={[130, 52]} labelTone={ddl ? "gold" : "muted"} />
-      <Arrow pts={[[315, 77], [394, 77]]} tone={on(ddl)} d={900} label={bi("schema change", "تغيير المخطط")} labelAt={[352, 106]} labelTone={ddl ? "gold" : "muted"} />
+      <Arrow pts={processorToEngine} tone={on(ddl)} d={900} />
       <Arrow pts={[[88, 200], [172, 199]]} tone={on(!ddl)} d={600} label="SELECT / UPDATE" labelAt={[130, 250]} labelTone={ddl ? "muted" : "gold"} />
       <Arrow pts={compilerToEngine} tone={on(!ddl)} d={900} />
       <Arrow pts={[[455, 170], [455, 190]]} tone={on(!ddl)} d={1200} dur={250} />
-      <Arrow pts={[[455, 130], [455, 114]]} tone="slate" dashed d={1200} />
-      {ddl ? <Token pts={[[88, 70], [172, 77], [315, 77], [394, 77]]} d={1300} dur={1200} /> : <Token pts={[[88, 200], [172, 199], ...compilerToEngine, [455, 150], [455, 192]]} d={1400} dur={1600} />}
+      <Arrow pts={[[455, 130], [455, 114]]} tone={ddl ? "gold" : "slate"} dashed={!ddl} d={1200} dur={250} />
+      {ddl ? <Token pts={[[88, 70], [172, 77], ...processorToEngine, [455, 150], [455, 104]]} d={1400} dur={1600} /> : <Token pts={[[88, 200], [172, 199], ...compilerToEngine, [455, 150], [455, 192]]} d={1400} dur={1600} />}
     </Svg>
   );
 }
@@ -92,11 +98,11 @@ const vSlot = (x: number) => x + 17;
 function Info() {
   const c: Pt = [280, 140];
   const items = [
-    { at: [90, 66] as Pt, el: <Cylinder x={40} y={24} w={100} h={84} tone="navy" label={bi("Data", "البيانات")} sub={bi("the records", "السجلات")} d={300} /> },
-    { at: [470, 66] as Pt, el: <Cylinder x={420} y={24} w={100} h={84} tone="gold" label={bi("Metadata", "البيانات الوصفية")} sub={bi("the catalog", "الكتالوج")} d={500} /> },
-    { at: [90, 214] as Pt, el: <Box x={20} y={180} w={140} h={70} label={bi("Statistics", "الإحصاءات")} sub={bi("for the optimizer", "للمُحسِّن")} tone="slate" d={700} /> },
-    { at: [470, 214] as Pt, el: <Box x={400} y={180} w={140} h={70} label={bi("Indexes", "الفهارس")} sub={bi("fast lookup", "بحث سريع")} tone="slate" d={900} /> },
-    { at: [280, 236] as Pt, el: <Box x={210} y={204} w={140} h={70} label={bi("Log", "السجل")} sub={bi("every change", "كل تغيير")} tone="warn" d={1100} /> },
+    { at: [90, 66] as Pt, el: <Cylinder x={40} y={24} w={100} h={84} tone="navy" label={bi("Data", "البيانات")} sub={bi("the contents", "المحتويات")} d={300} /> },
+    { at: [470, 66] as Pt, el: <Cylinder x={420} y={24} w={100} h={84} tone="gold" label={bi("Metadata", "البيانات الوصفية")} sub={bi("the schema", "المخطط")} d={500} /> },
+    { at: [90, 214] as Pt, el: <Box x={20} y={180} w={140} h={70} label={bi("Statistics", "الإحصاءات")} sub={bi("sizes, values", "الأحجام والقيم")} tone="slate" d={700} /> },
+    { at: [470, 214] as Pt, el: <Box x={400} y={180} w={140} h={70} label={bi("Indexes", "الفهارس")} sub={bi("efficient access", "وصول فعّال")} tone="slate" d={900} /> },
+    { at: [280, 236] as Pt, el: <Box x={210} y={204} w={140} h={70} label={bi("Log", "السجل")} sub={bi("recent changes", "التغييرات الأخيرة")} tone="warn" d={1100} /> },
   ];
   return (
     <Svg>

@@ -1,0 +1,487 @@
+---
+number: 1
+title: Introduction
+titleAr: "مقدمة"
+summary: What a database and a DBMS are, why an operating system isn't enough to manage database files, how data is described (data models, the three levels of schema, integrity constraints), who works with a DBMS, what happens inside it when a query or a transaction runs, and how application programs reach it.
+summaryAr: "ما قاعدة البيانات وما نظام إدارة قواعد البيانات (DBMS)، ولماذا لا يكفي نظام التشغيل لإدارة ملفات قواعد البيانات، وكيف توصف البيانات (نماذج البيانات ومستويات المخطط الثلاثة وقيود السلامة)، ومن يعمل مع النظام، وما الذي يحدث داخله عند تنفيذ استعلام (query) أو معاملة (transaction)، وكيف تصل إليه برامج التطبيقات."
+topics: [Database and DBMS, DBMS vs operating system, Data models, Conceptual, physical and external schemas, Data independence, DDL and DML, Integrity constraints, Structure of a DBMS, Transactions, Two-tier and three-tier]
+duration: 60 min study
+sources: []
+bookRefs:
+  - book: db-book
+    chapter: Ch 1 · Introduction
+    pages: "10–37"
+---
+
+<Objectives>
+
+- Define a **database** and a **DBMS**, and explain why an **operating system** isn't used to manage database files.
+  <Ar>تعريف **قاعدة البيانات (database)** و**نظام إدارة قواعد البيانات (DBMS)**، وشرح لماذا لا يُستخدم **نظام التشغيل** لإدارة ملفات قواعد البيانات.</Ar>
+- Describe the **data models** and the three levels of description: **conceptual**, **physical** and **external**.
+  <Ar>وصف **نماذج البيانات (data models)** ومستويات الوصف الثلاثة: **المفاهيمي (conceptual)** و**الفيزيائي (physical)** و**الخارجي (external)**.</Ar>
+- Say what each group of **people** who work with a DBMS does.
+  <Ar>بيان ما تفعله كل فئة من **الأشخاص** الذين يعملون مع نظام إدارة قواعد البيانات.</Ar>
+- Tell **DDL** from **DML**, and name the types of **integrity constraints**.
+  <Ar>التمييز بين **DDL** و**DML**، وذكر أنواع **قيود السلامة (integrity constraints)**.</Ar>
+- Follow a **query** and a **transaction** through the components of a DBMS.
+  <Ar>تتبّع **استعلام (query)** و**معاملة (transaction)** عبر مكوّنات نظام إدارة قواعد البيانات.</Ar>
+- Compare **two-tier** and **three-tier** applications, and the two ways to run DML from a host language.
+  <Ar>المقارنة بين التطبيقات **ثنائية الطبقات (two-tier)** و**ثلاثية الطبقات (three-tier)**، وبين طريقتَي تنفيذ DML من لغة مضيفة.</Ar>
+
+</Objectives>
+
+## Databases and database management systems
+
+<Ar>قواعد البيانات وأنظمة إدارتها</Ar>
+
+<Definition term="Database" termAr="قاعدة البيانات">
+  An <strong>organized collection of data</strong> that describes the activities of an organization, or of a group of interconnected organizations. In short: a collection of <strong>entities</strong> and the <strong>relationships</strong> between them.
+
+  <Ar><strong>مجموعة منظمة من البيانات</strong> تصف أنشطة مؤسسة أو مجموعة من المؤسسات المترابطة. وباختصار: مجموعة من <strong>الكيانات (entities)</strong> و<strong>العلاقات (relationships)</strong> بينها.</Ar>
+</Definition>
+
+**Example (university database).** The entities are students, professors, courses and classrooms. The relationships link students to courses, professors to courses, and courses to classrooms.
+
+<Ar>**مثال (قاعدة بيانات جامعة).** الكيانات هي الطلاب والأساتذة والمقررات وقاعات الدراسة. والعلاقات تربط الطلاب بالمقررات، والأساتذة بالمقررات، والمقررات بالقاعات.</Ar>
+
+<Definition term="Database management system (DBMS)" termAr="نظام إدارة قواعد البيانات">
+  Software (a group of programs that work as a single unit) used to <strong>manage and maintain databases</strong>.
+
+  <Ar>برمجيات (مجموعة من البرامج تعمل كوحدة واحدة) تُستخدم في <strong>إدارة قواعد البيانات وصيانتها</strong>.</Ar>
+</Definition>
+
+<Definition term="Operating system (OS)" termAr="نظام التشغيل">
+  Software that governs a <strong>computer system</strong>, which comprises hardware, users and applications.
+
+  <Ar>برمجيات تتحكم في <strong>نظام الحاسوب (computer system)</strong>، الذي يتكون من العتاد (hardware) والمستخدمين والتطبيقات.</Ar>
+</Definition>
+
+### Why not use the operating system?
+
+<Ar>لماذا لا نستخدم نظام التشغيل؟</Ar>
+
+An organization's database often holds hundreds of gigabytes or even terabytes, and many employees want to query it, add to it and modify it **at the same time**. So a DBMS must be:
+
+<Ar>كثيرًا ما تحتوي قاعدة بيانات المؤسسة على مئات الجيجابايت أو حتى التيرابايت، ويريد عدد كبير من الموظفين الاستعلام منها والإضافة إليها وتعديلها **في الوقت نفسه**. لذلك يجب أن يكون نظام إدارة قواعد البيانات:</Ar>
+
+1. **Fast** in every operation users perform.
+   <Ar>**سريعًا (Fast)** في كل عملية ينفّذها المستخدمون.</Ar>
+2. **Integrable**: the data keeps its integrity and compatibility after any operation.
+   <Ar>**متكاملًا (Integrable)**: تحتفظ البيانات بسلامتها وتوافقها بعد أي عملية.</Ar>
+3. **Secure**: each group of users gets the data its permissions allow. Some may access everything, others only a small portion.
+   <Ar>**آمنًا (Secure)**: تحصل كل مجموعة من المستخدمين على البيانات التي تسمح بها صلاحياتها؛ فبعضهم يصل إلى كل البيانات، وبعضهم إلى جزء صغير منها فقط.</Ar>
+
+An operating system is itself a file management system, but it falls short in three ways:
+
+<Ar>نظام التشغيل نفسه نظام لإدارة الملفات، لكنه يقصّر في ثلاثة جوانب:</Ar>
+
+| | Operating system <Ar>نظام التشغيل</Ar> | DBMS <Ar>نظام إدارة قواعد البيانات</Ar> |
+|---|---|---|
+| **Loading** <Ar>**التحميل**</Ar> | Moves the **entire file** to main memory, even for a small part of it. Database files (TBs) don't fit in RAM (GBs). <Ar>ينقل **الملف كاملًا** إلى الذاكرة الرئيسية حتى لو أردت جزءًا صغيرًا منه، وملفات قواعد البيانات (TBs) أكبر من الذاكرة (GBs).</Ar> | A file is a **collection of pages**, each a collection of records. Only the appropriate pages are moved. <Ar>الملف **مجموعة من الصفحات (pages)**، وكل صفحة مجموعة من السجلات، ولا تُنقل إلا الصفحات المطلوبة.</Ar> |
+| **Security** <Ar>**الأمان**</Ar> | A **password** mechanism, which isn't flexible enough. <Ar>آلية **كلمة المرور**، وهي لا توفر مرونة كافية.</Ar> | Each group of users sees only what it is permitted to. <Ar>لا ترى كل مجموعة من المستخدمين إلا ما يُسمح لها به.</Ar> |
+| **Questions** <Ar>**الأسئلة**</Ar> | A special program (**script**) for every question, complex because the data is so large. <Ar>برنامج خاص (**script**) لكل سؤال، وهو معقد لضخامة البيانات.</Ar> | One language, **SQL**, to ask the database. <Ar>لغة واحدة، **SQL**، لسؤال قاعدة البيانات.</Ar> |
+
+<Walkthrough id="db-files" expect="os, sql" />
+
+Working with pages creates a challenge of its own: **finding the right page**. New ways of organizing the stored pages were developed to make that search faster.
+
+<Ar>العمل بالصفحات يخلق تحديًا آخر: **العثور على الصفحة المناسبة**. ولذلك طُوِّرت طرق جديدة لتنظيم الصفحات المخزَّنة تجعل البحث أسرع.</Ar>
+
+A DBMS gives its users more than an answer to these three problems:
+
+<Ar>ويقدّم نظام إدارة قواعد البيانات لمستخدميه أكثر من حل هذه المشكلات الثلاث:</Ar>
+
+- **Data independence**: application developers are far from the fine details of how the data is represented and stored.
+  <Ar>**استقلالية البيانات (data independence)**: مطورو التطبيقات بعيدون عن التفاصيل الدقيقة لتمثيل البيانات وتخزينها.</Ar>
+- **Libraries of important functions**, used when building any new application over the data.
+  <Ar>**مكتبات من الدوال المهمة** تُستخدم عند بناء أي تطبيق جديد على البيانات.</Ar>
+- **Efficient interfaces** to the data, which make application development time very short.
+  <Ar>**واجهات فعّالة** للتعامل مع البيانات تجعل وقت تطوير التطبيقات قصيرًا جدًا.</Ar>
+
+## Where databases are used
+
+<Ar>أين تُستخدم قواعد البيانات</Ar>
+
+| Field <Ar>المجال</Ar> | What the database keeps <Ar>ما تحتفظ به قاعدة البيانات</Ar> |
+|---|---|
+| **Enterprise information** <Ar>**معلومات المؤسسات**</Ar> | Sales, accounting, human resources, manufacturing; for online retailers also order tracking, recommendation lists and product evaluations <Ar>المبيعات والمحاسبة والموارد البشرية والتصنيع؛ ولمتاجر الإنترنت أيضًا تتبّع الطلبات وقوائم التوصيات وتقييمات المنتجات</Ar> |
+| **Banking and finance** <Ar>**البنوك والمال**</Ar> | Customers, accounts, loans and transactions; credit card purchases and monthly statements; stocks, bonds and real-time market data <Ar>العملاء والحسابات والقروض والمعاملات؛ ومشتريات بطاقات الائتمان والكشوف الشهرية؛ والأسهم والسندات وبيانات السوق اللحظية</Ar> |
+| **Universities** <Ar>**الجامعات**</Ar> | Students, course registrations and grades <Ar>الطلاب والتسجيل في المقررات والدرجات</Ar> |
+| **Airlines** <Ar>**شركات الطيران**</Ar> | Reservations and schedules. Airlines were among the first to use databases in a geographically distributed manner. <Ar>الحجوزات والجداول. وكانت شركات الطيران من أوائل من استخدم قواعد البيانات بطريقة موزَّعة جغرافيًا.</Ar> |
+| **Telecommunication** <Ar>**الاتصالات**</Ar> | Calls made, monthly bills, prepaid card balances, the communication networks <Ar>المكالمات والفواتير الشهرية وأرصدة البطاقات المدفوعة مقدمًا وشبكات الاتصالات</Ar> |
+
+## Data models
+
+<Ar>نماذج البيانات</Ar>
+
+<Definition term="Data model" termAr="نموذج البيانات">
+  A template: a collection of <strong>high-level data description constructs</strong> that hide many low-level storage details. A DBMS lets users define the data to be stored in terms of a data model.
+
+  <Ar>قالب: مجموعة من <strong>تراكيب وصف البيانات عالية المستوى</strong> تُخفي كثيرًا من تفاصيل التخزين منخفضة المستوى. ويتيح نظام إدارة قواعد البيانات للمستخدمين تعريف البيانات المراد تخزينها بدلالة نموذج بيانات.</Ar>
+</Definition>
+
+A **semantic data model** is more abstract. It helps the designer reach a good first description of an enterprise's data, which is then translated into the data model that the DBMS actually supports. The **Entity-Relationship (ER) model** is a widely used one: it draws the entities and the relationships among them (Lecture 5).
+
+<Ar>**نموذج البيانات الدلالي (semantic data model)** أكثر تجريدًا؛ فهو يساعد المصمم على الوصول إلى وصف أولي جيد لبيانات المؤسسة، ثم يُترجَم هذا الوصف إلى نموذج البيانات الذي يدعمه نظام إدارة قواعد البيانات فعلًا. و**نموذج الكيان والعلاقة (ER)** نموذج دلالي واسع الاستخدام يرسم الكيانات والعلاقات بينها (المحاضرة 5).</Ar>
+
+<Walkthrough id="db-evolution" expect="timeline, tree-graph, relational, object, semi" />
+
+Many databases still use the hierarchical and network models, and systems based on the object-oriented and object-relational models are gaining acceptance, but the **dominant model today is the relational model**. Most DBMSs, including IBM's DB2 and Oracle, are based on it.
+
+<Ar>ما زالت قواعد بيانات كثيرة تستخدم النموذجين الهرمي والشبكي، وتكتسب الأنظمة المبنية على النموذجين الكائني والكائني العلائقي قبولًا متزايدًا، لكن **النموذج السائد اليوم هو النموذج العلائقي (relational model)**، وعليه بُنيت معظم أنظمة إدارة قواعد البيانات، ومنها DB2 من IBM و Oracle.</Ar>
+
+## Levels of data description
+
+<Ar>مستويات وصف البيانات</Ar>
+
+<Definition term="Database schema" termAr="مخطط قاعدة البيانات">
+  A description of the data in terms of the <strong>data model</strong>.
+
+  <Ar>وصف للبيانات بدلالة <strong>نموذج البيانات</strong>.</Ar>
+</Definition>
+
+A very important advantage of a DBMS is **data independence**: application programs are isolated from changes in the way the data is structured and stored. A DBMS achieves it by describing the data at **three levels of abstraction**:
+
+<Ar>من أهم مزايا نظام إدارة قواعد البيانات **استقلالية البيانات (data independence)**: برامج التطبيقات معزولة عن التغييرات في بنية البيانات وطريقة تخزينها. ويحقق النظام ذلك بوصف البيانات على **ثلاثة مستويات من التجريد**:</Ar>
+
+| Schema <Ar>المخطط</Ar> | What it describes <Ar>ما يصفه</Ar> | How many <Ar>العدد</Ar> |
+|---|---|---|
+| **External** <Ar>**الخارجي**</Ar> | The data as one user or one group sees it: access is customized and authorized <Ar>البيانات كما يراها مستخدم أو مجموعة: وصول مخصَّص ومصرَّح به</Ar> | Several <Ar>عدة مخططات</Ar> |
+| **Conceptual** (logical) <Ar>**المفاهيمي** (المنطقي)</Ar> | The stored data in terms of the data model <Ar>البيانات المخزَّنة بدلالة نموذج البيانات</Ar> | Exactly one <Ar>واحد بالضبط</Ar> |
+| **Physical** (internal) <Ar>**الفيزيائي** (الداخلي)</Ar> | How that data is actually stored on disks: file organizations and **indexes**, which speed up retrieval <Ar>كيف تُخزَّن هذه البيانات فعلًا على الأقراص: تنظيم الملفات و**الفهارس (indexes)** التي تسرّع الاسترجاع</Ar> | Exactly one <Ar>واحد بالضبط</Ar> |
+
+<Walkthrough id="db-levels" expect="levels, independence, views" />
+
+Arriving at a good conceptual schema is called **conceptual database design**, and arriving at a good physical schema **physical database design**. Physical decisions depend on how the data is typically accessed.
+
+<Ar>يُسمى الوصول إلى مخطط مفاهيمي جيد **التصميم المفاهيمي لقاعدة البيانات (conceptual database design)**، والوصول إلى مخطط فيزيائي جيد **التصميم الفيزيائي (physical database design)**. وتعتمد القرارات الفيزيائية على الطريقة المعتادة للوصول إلى البيانات.</Ar>
+
+## People who work with a DBMS
+
+<Ar>الأشخاص الذين يعملون مع نظام إدارة قواعد البيانات</Ar>
+
+1. **DBMS designers and implementers** build the DBMS software itself.
+   <Ar>**مصممو أنظمة DBMS ومنفّذوها (implementers)**: يبنون برمجيات النظام نفسه.</Ar>
+2. **End users** store and use data in a DBMS, through applications written by application programmers.
+   <Ar>**المستخدمون النهائيون (end users)**: يخزّنون البيانات في النظام ويستخدمونها، عبر تطبيقات كتبها مبرمجو التطبيقات.</Ar>
+3. **Database application programmers** (database developers) develop packages that make data access easier for end users. They use the host or data languages and the tools that DBMS vendors provide.
+   <Ar>**مبرمجو تطبيقات قواعد البيانات (application programmers)**: يطوّرون حزمًا تسهّل على المستخدمين النهائيين الوصول إلى البيانات، باستخدام اللغات المضيفة أو لغات البيانات والأدوات التي يوفرها مورّدو أنظمة DBMS.</Ar>
+4. The **database administrator (DBA)** has four tasks:
+   <Ar>**مدير قاعدة البيانات (DBA)**: له أربع مهام:</Ar>
+
+| DBA task <Ar>المهمة</Ar> | What it means <Ar>معناها</Ar> |
+|---|---|
+| **Design** <Ar>**التصميم**</Ar> | Designs the conceptual and physical schemas <Ar>يصمم المخططين المفاهيمي والفيزيائي</Ar> |
+| **Security and authorization** <Ar>**الأمان والصلاحيات**</Ar> | Makes sure unauthorized access isn't permitted <Ar>يضمن عدم السماح بالوصول غير المصرَّح به</Ar> |
+| **Tuning** <Ar>**الضبط**</Ar> | Modifies both schemas as users' needs evolve <Ar>يعدّل المخططين مع تطور احتياجات المستخدمين</Ar> |
+| **Availability and recovery** <Ar>**الإتاحة والاسترداد**</Ar> | Backs up the data periodically, maintains logs of activity, and restores the data to a consistent state after a failure <Ar>ينسخ البيانات احتياطيًا بصورة دورية، ويحتفظ بسجلات للنشاط، ويعيد البيانات إلى حالة متسقة بعد الفشل</Ar> |
+
+## Database languages: DDL and DML
+
+<Ar>لغات قواعد البيانات: DDL و DML</Ar>
+
+| | DDL: data-definition language <Ar>لغة تعريف البيانات</Ar> | DML: data-manipulation language <Ar>لغة معالجة البيانات</Ar> |
+|---|---|---|
+| **Purpose** <Ar>**الغرض**</Ar> | Creates, deletes and modifies the **conceptual schema** <Ar>إنشاء **المخطط المفاهيمي** وحذفه وتعديله</Ar> | Expresses **queries and updates** <Ar>التعبير عن **الاستعلامات والتحديثات**</Ar> |
+| **Affects** <Ar>**يؤثر في**</Ar> | The schema: its output goes to the **data dictionary** <Ar>المخطط: تُوضع مخرجاتها في **قاموس البيانات (data dictionary)**</Ar> | The content, or nothing if it is a query. Never the schema. <Ar>المحتوى، أو لا شيء إذا كانت استعلامًا، ولا تؤثر أبدًا في المخطط.</Ar> |
+
+The **data dictionary** holds **metadata**, data about data. Only the database system itself can access and update it, and the system consults it before it reads or modifies actual data.
+
+<Ar>يحتوي **قاموس البيانات (data dictionary)** على **البيانات الوصفية (metadata)**، أي بيانات عن البيانات. ولا يستطيع الوصول إليه وتحديثه إلا نظام قاعدة البيانات نفسه، الذي يرجع إليه قبل أن يقرأ البيانات الفعلية أو يعدّلها.</Ar>
+
+DML gives four types of access: **retrieval** (a query), **insertion**, **deletion** and **modification** (an update) of information.
+
+<Ar>توفّر DML أربعة أنواع من الوصول: **استرجاع (retrieval)** المعلومات (استعلام)، و**إدراجها (insertion)**، و**حذفها (deletion)**، و**تعديلها (modification)** (تحديث).</Ar>
+
+<Callout type="note" title="One language, not two" titleAr="لغة واحدة لا لغتان">
+  In practice DDL and DML are parts of a single language: <strong>SQL</strong>, Structured Query Language, the standard language for creating, manipulating and querying data in a DBMS.
+
+  <Ar>عمليًا، DDL و DML جزآن من لغة واحدة هي <strong>SQL</strong> (Structured Query Language)، اللغة القياسية لإنشاء البيانات ومعالجتها والاستعلام عنها في نظام إدارة قواعد البيانات.</Ar>
+</Callout>
+
+## Integrity constraints
+
+<Ar>قيود السلامة</Ar>
+
+<Definition term="Integrity constraint (IC)" termAr="قيد السلامة">
+  A condition, specified on the database schema, that the data stored in the database must satisfy. For example, a department's account balance must never be negative.
+
+  <Ar>شرط يُحدَّد على مخطط قاعدة البيانات ويجب أن تحققه البيانات المخزَّنة فيها. مثلًا: يجب ألا يكون رصيد حساب أي قسم سالبًا أبدًا.</Ar>
+</Definition>
+
+A constraint could be any predicate, but arbitrary predicates may be costly to test. A DBMS implements the ones it can test with **minimal overhead**, and checks them every time the database is updated.
+
+<Ar>يمكن أن يكون القيد أي شرط منطقي (predicate)، لكن اختبار الشروط الاعتباطية قد يكون مكلفًا. لذلك يطبّق نظام إدارة قواعد البيانات القيود التي يمكن اختبارها **بأقل تكلفة**، ويتحقق منها في كل مرة تُحدَّث فيها قاعدة البيانات.</Ar>
+
+| Type <Ar>النوع</Ar> | What it requires <Ar>ما يتطلبه</Ar> | Example <Ar>مثال</Ar> |
+|---|---|---|
+| **Domain** <Ar>**النطاق**</Ar> | Each attribute takes values from a domain of possible values. The most elementary constraint, easy to test on entry. <Ar>تأخذ كل سمة قيمها من نطاق محدد من القيم الممكنة. وهو أبسط القيود ويسهل اختباره عند الإدخال.</Ar> | Integer, character, date/time types <Ar>أنواع الأعداد الصحيحة والحروف والتاريخ والوقت</Ar> |
+| **Referential integrity** <Ar>**السلامة المرجعية**</Ar> | A value in one entity must also appear in another. An action that violates it is normally rejected. <Ar>يجب أن تظهر قيمة موجودة في كيان ما في كيان آخر أيضًا. والمعتاد رفض الإجراء الذي يخالف ذلك.</Ar> | The department listed for a course must actually exist <Ar>القسم المذكور لمقرر ما يجب أن يكون موجودًا فعلًا</Ar> |
+| **Assertion** <Ar>**التأكيد**</Ar> | Any condition the database must always satisfy. The first two types are special forms of it. The system tests it when it is created, and later allows only changes that don't violate it. <Ar>أي شرط يجب أن تحققه قاعدة البيانات دائمًا. والنوعان السابقان صورتان خاصتان منه. يختبره النظام عند إنشائه، ثم لا يسمح إلا بالتغييرات التي لا تخالفه.</Ar> | "Every department must have at least five courses offered every semester" <Ar>«يجب أن يقدّم كل قسم خمسة مقررات على الأقل في كل فصل دراسي»</Ar> |
+| **Authorization** <Ar>**الصلاحيات**</Ar> | The type of access each user has: **read**, **insert**, **update**, **delete**, or any combination <Ar>نوع الوصول المتاح لكل مستخدم: **قراءة** أو **إدراج** أو **تحديث** أو **حذف** أو أي توليفة منها</Ar> | Insert authorization allows new data, but not modifying existing data <Ar>صلاحية الإدراج تسمح ببيانات جديدة ولا تسمح بتعديل الموجودة</Ar> |
+
+<Callout type="warning" title="Specified once, enforced later" titleAr="تُحدَّد مرة وتُطبَّق لاحقًا">
+  ICs are <strong>specified</strong> when the DBA defines the schema. They are <strong>enforced</strong> when a database application runs: the DBMS checks for violations and disallows the changes that cause them.
+
+  <Ar><strong>تُحدَّد</strong> قيود السلامة عندما يعرّف مدير قاعدة البيانات (DBA) المخطط، و<strong>تُطبَّق</strong> عند تشغيل تطبيق لقاعدة البيانات: يتحقق النظام من المخالفات ويمنع التغييرات التي تسببها.</Ar>
+</Callout>
+
+## Structure of a DBMS
+
+<Ar>بنية نظام إدارة قواعد البيانات</Ar>
+
+Commands reach the DBMS from two distinct sources. **DDL commands** come from the DBA and deal with the schema. **Query commands** (DML) come from end users and application programs, and they are the great majority.
+
+<Ar>تصل الأوامر إلى نظام إدارة قواعد البيانات من مصدرين مختلفين: **أوامر DDL** من مدير قاعدة البيانات وتتعلق بالمخطط، و**أوامر الاستعلام** (DML) من المستخدمين النهائيين وبرامج التطبيقات، وهي الغالبية العظمى.</Ar>
+
+**DDL example.** The DBA of a registrar's database decides that the only allowable grades are A, B, C, D and F. That constraint is part of the schema, and only someone with special authority can enter it, because schema-altering commands can have profound effects.
+
+<Ar>**مثال على DDL.** يقرر مدير قاعدة بيانات شؤون الطلاب أن الدرجات المسموح بها هي A و B و C و D و F فقط. هذا القيد جزء من المخطط، ولا يُدخله إلا من يملك صلاحية خاصة، لأن الأوامر التي تغيّر المخطط قد يكون لها أثر عميق.</Ar>
+
+### Query answering
+
+<Ar>الإجابة عن الاستعلام</Ar>
+
+<Walkthrough id="db-query-path" expect="ddl-dml, query, info" />
+
+| Component <Ar>المكوّن</Ar> | What it does <Ar>ما يفعله</Ar> |
+|---|---|
+| **DDL processor** <Ar>**معالج DDL**</Ar> | Parses schema-altering commands and passes them to the execution engine <Ar>يحلّل الأوامر التي تغيّر المخطط ويمررها إلى محرك التنفيذ</Ar> |
+| **Query compiler** <Ar>**مترجم الاستعلامات**</Ar> | Parses and optimizes a query into a **query plan**, a sequence of actions <Ar>يحلّل الاستعلام ويحسّنه ليحوّله إلى **خطة استعلام (query plan)**، أي سلسلة من الإجراءات</Ar> |
+| **Execution engine** <Ar>**محرك التنفيذ**</Ar> | Follows the plan, issuing requests for small pieces of data <Ar>يتبع الخطة ويُصدر طلبات لأجزاء صغيرة من البيانات</Ar> |
+| **Index/file/record manager** <Ar>**مدير الفهارس والملفات والسجلات**</Ar> | Knows the data files: their format, the size of their elements, and the indexes that find elements quickly <Ar>يعرف ملفات البيانات: صيغتها وأحجام عناصرها والفهارس التي تعثر على العناصر بسرعة</Ar> |
+| **Buffer manager** <Ar>**مدير المخازن المؤقتة**</Ar> | Partitions main memory into **buffers**: page-sized regions that disk blocks are moved into <Ar>يقسّم الذاكرة الرئيسية إلى **مخازن مؤقتة (buffers)**: مناطق بحجم الصفحة تُنقل إليها كتل القرص</Ar> |
+| **Storage manager** <Ar>**مدير التخزين**</Ar> | Gets data from disk into the buffers, usually by commanding the disk controller directly <Ar>يجلب البيانات من القرص إلى المخازن المؤقتة، وغالبًا بإصدار الأوامر مباشرة إلى متحكم القرص</Ar> |
+
+### Transaction processing
+
+<Ar>معالجة المعاملات</Ar>
+
+<Definition term="Transaction" termAr="المعاملة">
+  A group of one or more database operations that is a <strong>unit of work</strong>. It must be executed <strong>atomically</strong> and in <strong>apparent isolation</strong> from other transactions.
+
+  <Ar>مجموعة من عملية واحدة أو أكثر على قاعدة البيانات تشكّل <strong>وحدة عمل</strong>، ويجب أن تُنفَّذ <strong>ذريًّا (atomically)</strong> وفي <strong>عزل ظاهري (apparent isolation)</strong> عن المعاملات الأخرى.</Ar>
+</Definition>
+
+**Example.** In a funds transfer, department account A is debited and department account B is credited:
+
+<Ar>**مثال.** في تحويل الأموال يُخصم من حساب القسم A ويُضاف إلى حساب القسم B:</Ar>
+
+- **Atomicity**: both the debit and the credit occur, or neither does. All or none.
+  <Ar>**الذرّية (Atomicity)**: يحدث الخصم والإيداع معًا أو لا يحدث أي منهما. الكل أو لا شيء.</Ar>
+- **Consistency**: the sum of the balances of A and B is preserved.
+  <Ar>**الاتساق (Consistency)**: يبقى مجموع رصيدَي A و B كما هو.</Ar>
+- **Durability**: after the transfer succeeds, the new balances persist despite the possibility of system failure.
+  <Ar>**الديمومة (Durability)**: بعد نجاح التحويل تبقى الأرصدة الجديدة رغم احتمال فشل النظام.</Ar>
+
+<Walkthrough id="db-transactions" expect="transfer, crash, locks, deadlock; transfer=100; drop=100" />
+
+The **transaction manager** is told when each transaction begins and ends. Transaction processing has three tasks:
+
+<Ar>يُبلَّغ **مدير المعاملات (transaction manager)** ببداية كل معاملة ونهايتها. ولمعالجة المعاملات ثلاث مهام:</Ar>
+
+1. **Logging.** Every change is logged separately on disk. Whenever a crash occurs, a **recovery manager** can examine the log and restore the database to some consistent state. The **log manager** first writes the log in buffers, and works with the buffer manager so that they reach the disk at the right times.
+   <Ar>**التسجيل (Logging).** يُسجَّل كل تغيير على حدة على القرص. وعند حدوث أي تعطل يستطيع **مدير الاسترداد (recovery manager)** فحص السجل وإعادة قاعدة البيانات إلى حالة متسقة. ويكتب **مدير السجل (log manager)** السجل أولًا في المخازن المؤقتة، وينسّق مع مدير المخازن المؤقتة لتصل إلى القرص في الأوقات المناسبة.</Ar>
+2. **Concurrency control.** Many transactions execute at once, but the **scheduler** orders their actions so that the net effect is the same as running them one at a time. It usually does so with **locks** on pieces of the database, kept in a main-memory **lock table**.
+   <Ar>**التحكم في التزامن (Concurrency control).** تُنفَّذ معاملات كثيرة في آن واحد، لكن **المجدوِل (scheduler)** يرتّب إجراءاتها بحيث يكون الأثر النهائي كما لو نُفِّذت واحدة تلو الأخرى. وعادةً ما يفعل ذلك باستخدام **أقفال (locks)** على أجزاء من قاعدة البيانات، تُحفظ في **جدول أقفال (lock table)** في الذاكرة الرئيسية.</Ar>
+3. **Deadlock resolution.** Transactions competing for locks can reach a state where none can proceed, because each needs something another one has. The transaction manager then cancels ("rolls back" or "aborts") one or more of them.
+   <Ar>**حل الجمود (Deadlock resolution).** قد تصل المعاملات المتنافسة على الأقفال إلى حالة لا تستطيع فيها أي منها المتابعة، لأن كلًّا منها تحتاج إلى شيء تملكه أخرى. عندها يُلغي مدير المعاملات واحدة منها أو أكثر (roll back أو abort).</Ar>
+
+## Database access from application programs
+
+<Ar>الوصول إلى قاعدة البيانات من برامج التطبيقات</Ar>
+
+Most users today aren't at the site of the DBMS. They work on **client** machines and connect through a network to the **server** machine, on which the database system runs.
+
+<Ar>معظم المستخدمين اليوم ليسوا في موقع نظام إدارة قواعد البيانات، بل يعملون على أجهزة **العميل (client)** ويتصلون عبر شبكة بجهاز **الخادم (server)** الذي يعمل عليه نظام قاعدة البيانات.</Ar>
+
+| | Two-tier <Ar>ثنائية الطبقات</Ar> | Three-tier <Ar>ثلاثية الطبقات</Ar> |
+|---|---|---|
+| **Client** <Ar>**العميل**</Ar> | Holds the application <Ar>يحتوي على التطبيق</Ar> | Only a front end, with no direct database calls <Ar>مجرد واجهة أمامية دون استدعاءات مباشرة لقاعدة البيانات</Ar> |
+| **Reaches the database** <Ar>**الوصول إلى القاعدة**</Ar> | Directly, with query language statements <Ar>مباشرةً بعبارات لغة الاستعلام</Ar> | Through an **application server**, usually via a forms interface <Ar>عبر **خادم تطبيقات (application server)**، وعادةً من خلال واجهة نماذج (forms)</Ar> |
+| **Application logic** <Ar>**منطق التطبيق**</Ar> | Distributed across the clients <Ar>موزَّع على أجهزة العملاء</Ar> | In the application server <Ar>في خادم التطبيقات</Ar> |
+| **Suits** <Ar>**يناسب**</Ar> | | Large applications and the World Wide Web <Ar>التطبيقات الكبيرة وشبكة الويب</Ar> |
+
+<Walkthrough id="db-programs" expect="tiers, declarative, api, embedded" />
+
+SQL is a **declarative** language, and not as powerful as procedural ones. Some computations aren't possible in it, and it has no input from users, output to displays or communication over the network. Those parts are written in a **host language** such as C, C++ or Java, with embedded SQL queries. In a university, such **application programs** register students for courses, generate class rosters, calculate GPAs and generate payroll checks.
+
+<Ar>لغة SQL لغة **تصريحية (declarative)**، وليست بقوة اللغات الإجرائية. فبعض الحسابات غير ممكنة بها، ولا تدعم المدخلات من المستخدمين ولا الإخراج على الشاشات ولا الاتصال عبر الشبكة. تُكتب هذه الأجزاء بـ**لغة مضيفة (host language)** مثل C أو C++ أو Java مع استعلامات SQL مضمَّنة. وفي الجامعة تسجّل **برامج التطبيقات** هذه الطلاب في المقررات، وتُصدر كشوف الأسماء، وتحسب المعدلات، وتُصدر شيكات الرواتب.</Ar>
+
+## Book notes
+
+<Ar>ملاحظات على الكتاب</Ar>
+
+<Callout type="note" title="Questions the chapter doesn't answer" titleAr="أسئلة لا يجيب عنها الفصل">
+  The chapter's exercises also ask about write-ahead logging, checkpointing, virtual memory, materialized views, one-tier architecture and the participants in a file system. Chapter 1 doesn't explain them, so this page leaves them out. Ask your lecturer what is expected.
+
+  <Ar>تسأل تمارين الفصل أيضًا عن الكتابة المسبقة في السجل (write-ahead logging) ونقاط التحقق (checkpointing) والذاكرة الافتراضية (virtual memory) والعروض المخزَّنة (materialized views) والمعمارية أحادية الطبقة (one-tier) والمشاركين في نظام الملفات. لا يشرحها الفصل 1، ولذلك لا تتناولها هذه الصفحة. اسأل أستاذك عمّا هو مطلوب منها.</Ar>
+</Callout>
+
+<Takeaways>
+
+- A **database** is an organized collection of entities and relationships; a **DBMS** is the software that manages it.
+  <Ar>**قاعدة البيانات** مجموعة منظمة من الكيانات والعلاقات، و**نظام إدارة قواعد البيانات (DBMS)** هو البرمجيات التي تديرها.</Ar>
+- An OS loads whole files, secures them with passwords and needs a script per question. A DBMS moves **pages**, authorizes by user and answers **SQL**.
+  <Ar>يحمّل نظام التشغيل الملفات كاملة ويؤمّنها بكلمات مرور ويحتاج إلى برنامج لكل سؤال، أما نظام DBMS فينقل **الصفحات** ويمنح الصلاحيات حسب المستخدم ويجيب عن **SQL**.</Ar>
+- One **conceptual** schema, one **physical** schema, several **external** schemas: together they give **data independence**.
+  <Ar>مخطط **مفاهيمي** واحد، ومخطط **فيزيائي** واحد، وعدة مخططات **خارجية**: معًا تحقق **استقلالية البيانات**.</Ar>
+- **DDL** changes the schema; **DML** queries or changes the content. **ICs** are specified at creation and enforced when applications run.
+  <Ar>تغيّر **DDL** المخطط، وتستعلم **DML** عن المحتوى أو تغيّره. وتُحدَّد **قيود السلامة** عند الإنشاء وتُطبَّق عند تشغيل التطبيقات.</Ar>
+- Query path: query compiler → execution engine → index/file/record manager → buffer manager → storage manager.
+  <Ar>مسار الاستعلام: مترجم الاستعلامات، ثم محرك التنفيذ، ثم مدير الفهارس والملفات والسجلات، ثم مدير المخازن المؤقتة، ثم مدير التخزين.</Ar>
+- Transactions need **logging**, **concurrency control** and **deadlock resolution**.
+  <Ar>تحتاج المعاملات إلى **التسجيل** و**التحكم في التزامن** و**حل الجمود**.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Why not the operating system? (book Q1, Q2)" titleAr="لماذا لا نستخدم نظام التشغيل؟ (سؤالا الكتاب 1 و2)" level="easy">
+
+(a) Why aren't operating systems used to manage database files? (b) How does a DBMS provide data independence?
+
+<Ar>(أ) لماذا لا تُستخدم أنظمة التشغيل لإدارة ملفات قواعد البيانات؟ (ب) كيف يوفّر نظام إدارة قواعد البيانات استقلالية البيانات؟</Ar>
+
+<Solution>
+
+(a) The OS moves the **entire file** to main memory, which is impossible for terabyte files. Its **password** security isn't flexible enough to give each group its own portion of the data. And it needs a complex **script** for every question.
+
+<Ar>(أ) ينقل نظام التشغيل **الملف كاملًا** إلى الذاكرة الرئيسية، وهذا مستحيل مع ملفات بحجم التيرابايت. وأمانه القائم على **كلمة المرور** لا يتيح مرونة كافية لإعطاء كل مجموعة الجزء الخاص بها من البيانات. ويحتاج إلى **برنامج** معقد لكل سؤال.</Ar>
+
+(b) By describing the data at three levels of abstraction: **external**, **conceptual** and **physical**. Programs are isolated from changes in how the data is structured and stored.
+
+<Ar>(ب) بوصف البيانات على ثلاثة مستويات من التجريد: **الخارجي** و**المفاهيمي** و**الفيزيائي**؛ فتكون البرامج معزولة عن التغييرات في بنية البيانات وطريقة تخزينها.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="True or false? (book Q7)" titleAr="صواب أم خطأ؟ (سؤال الكتاب 7)" level="medium">
+
+1. Database implementers develop packages that facilitate data access for end users.
+   <Ar>يطوّر منفّذو أنظمة قواعد البيانات حزمًا تسهّل على المستخدمين النهائيين الوصول إلى البيانات.</Ar>
+2. The deductive model was invented after the network model and before the relational model.
+   <Ar>ظهر النموذج الاستنتاجي بعد النموذج الشبكي وقبل النموذج العلائقي.</Ar>
+3. Buffers are part of main memory.
+   <Ar>المخازن المؤقتة جزء من الذاكرة الرئيسية.</Ar>
+4. The query compiler receives SQL queries and produces query plans.
+   <Ar>يستقبل مترجم الاستعلامات استعلامات SQL وينتج خطط الاستعلام.</Ar>
+5. The database implementer is responsible for data availability and recovery from failure.
+   <Ar>منفّذ النظام مسؤول عن إتاحة البيانات والاسترداد بعد الفشل.</Ar>
+6. Integrity constraints are enforced when creating databases.
+   <Ar>تُطبَّق قيود السلامة عند إنشاء قواعد البيانات.</Ar>
+7. Designing the conceptual and physical schemas is a duty of the DBA.
+   <Ar>تصميم المخططين المفاهيمي والفيزيائي من واجبات مدير قاعدة البيانات.</Ar>
+
+<Solution>
+
+1. **False.** Application programmers do; implementers build the DBMS itself.
+   <Ar>**خطأ.** يفعل ذلك مبرمجو التطبيقات، أما المنفّذون فيبنون النظام نفسه.</Ar>
+2. **False.** Network: late 1960s. Relational: 1970. Deductive: 1980s.
+   <Ar>**خطأ.** الشبكي: أواخر الستينيات، والعلائقي: 1970، والاستنتاجي: الثمانينيات.</Ar>
+3. **True.**
+   <Ar>**صواب.**</Ar>
+4. **True.**
+   <Ar>**صواب.**</Ar>
+5. **False.** That is the DBA's task.
+   <Ar>**خطأ.** هذه مهمة مدير قاعدة البيانات.</Ar>
+6. **False.** They are *specified* when creating the database and *enforced* when an application runs.
+   <Ar>**خطأ.** *تُحدَّد* عند إنشاء قاعدة البيانات و*تُطبَّق* عند تشغيل التطبيق.</Ar>
+7. **True.**
+   <Ar>**صواب.**</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Define and explain (book Q3, Q6)" titleAr="عرّف واشرح (سؤالا الكتاب 3 و6)" level="easy">
+
+Define **database schema**, **transaction** and **index**. What are **locks**, and why are they used?
+
+<Ar>عرّف **مخطط قاعدة البيانات (database schema)** و**المعاملة (transaction)** و**الفهرس (index)**. وما **الأقفال (locks)** ولماذا تُستخدم؟</Ar>
+
+<Solution>
+
+- **Database schema**: a description of the data in terms of the data model.
+  <Ar>**مخطط قاعدة البيانات**: وصف للبيانات بدلالة نموذج البيانات.</Ar>
+- **Transaction**: one or more database operations that form a unit of work, executed atomically and in apparent isolation.
+  <Ar>**المعاملة**: عملية أو أكثر على قاعدة البيانات تشكّل وحدة عمل تُنفَّذ ذريًّا وفي عزل ظاهري.</Ar>
+- **Index**: a data structure that supports efficient access to the data.
+  <Ar>**الفهرس**: بنية بيانات تدعم الوصول الفعّال إلى البيانات.</Ar>
+- **Locks** are maintained by the scheduler on certain pieces of the database. They prevent two transactions from accessing the same piece of data in ways that interact badly.
+  <Ar>**الأقفال** يحتفظ بها المجدوِل على أجزاء معيّنة من قاعدة البيانات، وتمنع معاملتين من الوصول إلى الجزء نفسه من البيانات بطريقة تسبب تداخلًا سيئًا.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "Integrity constraints are enforced when…",
+      qAr: "تُطبَّق قيود السلامة عند…",
+      options: ["creating the database", "running a database application"],
+      optionsAr: ["إنشاء قاعدة البيانات", "تشغيل تطبيق لقاعدة البيانات"],
+      answer: 1,
+      explain: "They are specified at creation, and enforced (checked) when an application runs.",
+      explainAr: "تُحدَّد عند الإنشاء، وتُطبَّق (يُتحقق منها) عند تشغيل التطبيق."
+    },
+    {
+      q: "The relational model was invented after the … model.",
+      qAr: "ظهر النموذج العلائقي بعد النموذج…",
+      options: ["Object-oriented", "Network", "Deductive"],
+      optionsAr: ["الكائني", "الشبكي", "الاستنتاجي"],
+      answer: 1,
+      explain: "Network: late 1960s; relational: 1970. The other two came later.",
+      explainAr: "الشبكي: أواخر الستينيات، والعلائقي: 1970. أما الآخران فظهرا لاحقًا."
+    },
+    {
+      q: "Which schema summarizes how to store data and auxiliary structures such as indexes?",
+      qAr: "أي مخطط يلخّص كيفية تخزين البيانات والبنى المساعدة مثل الفهارس؟",
+      options: ["Conceptual", "Physical", "External"],
+      optionsAr: ["المفاهيمي", "الفيزيائي", "الخارجي"],
+      answer: 1,
+      explain: "The physical (internal) schema specifies file organizations and indexes.",
+      explainAr: "يحدد المخطط الفيزيائي (الداخلي) تنظيم الملفات والفهارس."
+    },
+    {
+      q: "An operating system considers a file as…",
+      qAr: "يعتبر نظام التشغيل الملف…",
+      options: ["a string of characters", "a collection of data pages"],
+      optionsAr: ["سلسلة من الحروف", "مجموعة من صفحات البيانات"],
+      answer: 0,
+      explain: "To a DBMS, a file is a collection of pages, each a collection of records.",
+      explainAr: "أما بالنسبة إلى نظام إدارة قواعد البيانات فالملف مجموعة من الصفحات، وكل صفحة مجموعة من السجلات."
+    },
+    {
+      q: "Who ensures that unauthorized data access is not permitted?",
+      qAr: "من يضمن عدم السماح بالوصول غير المصرَّح به إلى البيانات؟",
+      options: ["The database administrator", "The application developer", "The system implementer"],
+      optionsAr: ["مدير قاعدة البيانات", "مطوّر التطبيقات", "منفّذ النظام"],
+      answer: 0,
+      explain: "Security and authorization are tasks of the DBA.",
+      explainAr: "الأمان والصلاحيات من مهام مدير قاعدة البيانات (DBA)."
+    },
+    {
+      q: "Which DBMS component produces the query plan?",
+      qAr: "أي مكوّن في نظام إدارة قواعد البيانات ينتج خطة الاستعلام؟",
+      options: ["Query compiler", "Transaction manager", "Execution engine"],
+      optionsAr: ["مترجم الاستعلامات", "مدير المعاملات", "محرك التنفيذ"],
+      answer: 0,
+      explain: "The compiler parses and optimizes the query into a plan; the execution engine then carries it out.",
+      explainAr: "يحلّل المترجم الاستعلام ويحسّنه ليصبح خطة، ثم ينفّذها محرك التنفيذ."
+    },
+    {
+      q: "In which architecture does the client contain no direct database calls?",
+      qAr: "في أي معمارية لا يحتوي العميل على أي استدعاءات مباشرة لقاعدة البيانات؟",
+      options: ["Two-tier", "Three-tier"],
+      optionsAr: ["ثنائية الطبقات", "ثلاثية الطبقات"],
+      answer: 1,
+      explain: "The client talks to an application server, which talks to the database system.",
+      explainAr: "يخاطب العميل خادم التطبيقات، وهو الذي يخاطب نظام قاعدة البيانات."
+    }
+  ]}
+/>

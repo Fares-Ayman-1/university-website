@@ -1,0 +1,712 @@
+---
+number: 2
+title: Introduction to Relational Databases
+titleAr: "مقدمة في قواعد البيانات العلائقية"
+summary: Relations, schemas and instances, external schemas and views, the domain, primary key and foreign key constraints, and the SQL that creates, changes and fills tables, including what happens when a statement violates a constraint.
+summaryAr: "العلاقات والمخططات والنسخ، والمخططات الخارجية والعروض (views)، وقيود النطاق والمفتاح الأساسي والمفتاح الأجنبي، وأوامر SQL التي تُنشئ الجداول وتعدّلها وتملؤها، وما يحدث عندما تخالف عبارة أحد القيود."
+topics: [Relation schema and instance, Degree and cardinality, Views, Domain constraint, Keys, Foreign keys, CREATE TABLE, ALTER and DROP, INSERT, DELETE and UPDATE, Referential actions, Deferred constraints]
+duration: 60 min study
+sources: []
+bookRefs:
+  - book: db-book
+    chapter: Ch 2 · Introduction to Relational Databases
+    pages: "38–64"
+---
+
+<Objectives>
+
+- Read a **relation schema** and a **relation instance**, and give the **degree** and the **cardinality**.
+  <Ar>قراءة **مخطط العلاقة (schema)** و**نسخة العلاقة (instance)**، وذكر **الدرجة (degree)** و**التعداد (cardinality)**.</Ar>
+- Explain what a **view** is and why it isn't stored.
+  <Ar>شرح ما **العرض (view)** ولماذا لا يُخزَّن.</Ar>
+- Apply the **domain**, **primary key** and **foreign key** constraints.
+  <Ar>تطبيق قيود **النطاق (domain)** و**المفتاح الأساسي (primary key)** و**المفتاح الأجنبي (foreign key)**.</Ar>
+- Write **DDL** to create, alter and drop tables with their constraints.
+  <Ar>كتابة أوامر **DDL** لإنشاء الجداول وتعديلها وحذفها مع قيودها.</Ar>
+- Write **INSERT**, **DELETE** and **UPDATE** statements, and predict which ones violate a constraint.
+  <Ar>كتابة عبارات **INSERT** و**DELETE** و**UPDATE**، وتوقّع أيها يخالف قيدًا.</Ar>
+- Choose what happens to referencing rows with **CASCADE**, **NO ACTION**, **SET DEFAULT** and **SET NULL**.
+  <Ar>تحديد ما يحدث للصفوف المرجِعة باستخدام **CASCADE** و**NO ACTION** و**SET DEFAULT** و**SET NULL**.</Ar>
+
+</Objectives>
+
+## The relational data model
+
+<Ar>نموذج البيانات العلائقي</Ar>
+
+<Definition term="Relation" termAr="العلاقة">
+  The central construct of the relational model: informally, a <strong>table of records</strong> (also called tuples). It consists of a <strong>relation schema</strong> and a <strong>relation instance</strong>.
+
+  <Ar>التركيب الأساسي في النموذج العلائقي: هي ببساطة <strong>جدول من السجلات</strong> (تُسمى أيضًا الصفوف tuples)، وتتكون من <strong>مخطط العلاقة (relation schema)</strong> و<strong>نسخة العلاقة (relation instance)</strong>.</Ar>
+</Definition>
+
+The **schema** gives the relation's name, and the name and domain of each field (also called column or attribute). A **domain** has a name and a set of associated values.
+
+<Ar>يحدد **المخطط** اسم العلاقة، واسم كل حقل ونطاقه (ويُسمى الحقل أيضًا عمودًا أو سمة attribute). ولكل **نطاق (domain)** اسم ومجموعة من القيم المرتبطة به.</Ar>
+
+```sql title="relation schema"
+Students (sid: string, name: string, login: string,
+          age: integer, gpa: real)
+```
+
+An **instance** of `Students`:
+
+<Ar>**نسخة (instance)** من العلاقة `Students`:</Ar>
+
+{/* data-table */}
+
+| sid <Ar>رقم الطالب</Ar> | name <Ar>الاسم</Ar> | login <Ar>اسم الدخول</Ar> | age <Ar>العمر</Ar> | gpa <Ar>المعدل</Ar> |
+|---|---|---|---|---|
+| 50000 | Dave | dave@cs | 19 | 3.3 |
+| 53666 | Jones | jones@cs | 18 | 3.4 |
+| 53688 | Smith | smith@ee | 18 | 3.2 |
+| 53650 | Smith | smith@math | 19 | 3.8 |
+| 53831 | Madayan | madayan@music | 11 | 1.8 |
+| 53832 | Guldu | guldu@music | 12 | 2.0 |
+
+- **Degree**: the number of fields in the relation. Here it is **5**.
+  <Ar>**الدرجة (Degree)**: عدد حقول العلاقة، وهو هنا **5**.</Ar>
+- **Cardinality**: the number of tuples in the instance. Here it is **6**.
+  <Ar>**التعداد (Cardinality)**: عدد صفوف النسخة، وهو هنا **6**.</Ar>
+- **No two rows are identical**: a relation is a *set* of unique tuples.
+  <Ar>**لا يوجد صفان متطابقان**: العلاقة *مجموعة* من الصفوف الفريدة.</Ar>
+- **The order of the tuples is irrelevant**, sorted or not, again because a relation is a set.
+  <Ar>**ترتيب الصفوف غير مهم**، مرتبة كانت أم لا، لأن العلاقة مجموعة أيضًا.</Ar>
+
+The schema is like a template for describing one student, and each row follows it.
+
+<Ar>المخطط أشبه بقالب لوصف طالب واحد، وكل صف يتبعه.</Ar>
+
+### A whole database
+
+<Ar>قاعدة بيانات كاملة</Ar>
+
+A **relational database schema** is a collection of schemas for the relations in the database. A **relational database** is a collection of relation instances with distinct relation names. Both the entities and the relationships of the university become relations:
+
+<Ar>**مخطط قاعدة البيانات العلائقية** مجموعة مخططات العلاقات الموجودة فيها، و**قاعدة البيانات العلائقية** مجموعة من نسخ العلاقات بأسماء مختلفة. وتتحول كيانات الجامعة وعلاقاتها كلها إلى علاقات (relations):</Ar>
+
+```sql title="university schema"
+-- entities
+Students    (sid: string, name: string, login: string,
+             age: integer, gpa: real)
+Faculties   (fid: string, fname: string, sal: real)
+Departments (dept_name: string, building: string, budget: real)
+Courses     (cid: string, cname: string, credits: integer)
+Rooms       (rno: integer, address: string, capacity: integer)
+
+-- relationships
+Enrolled    (studid: string, cid: string, grade: string)
+Teaches     (fid: string, cid: string)
+Meets_In    (cid: string, rno: integer, fname: string)
+```
+
+In a relational DBMS (RDBMS), this is the **conceptual** level. The **physical schema** says how the relations are stored. A sample one for the university:
+
+<Ar>في نظام إدارة قواعد البيانات العلائقية (RDBMS) هذا هو المستوى **المفاهيمي**. أما **المخطط الفيزيائي** فيحدد كيف تُخزَّن العلاقات. ومثال عليه للجامعة:</Ar>
+
+- Store all relations as **unsorted files of records**. A special character, such as a comma, can separate a record's attributes, and another, such as a new line, can separate records.
+  <Ar>تخزين كل العلاقات في **ملفات سجلات غير مرتبة**. يمكن أن يفصل حرف خاص كالفاصلة بين سمات السجل، وآخر كحرف السطر الجديد بين السجلات.</Ar>
+- Create **indexes** on the first column of `Students`, `Faculties` and `Courses`, on the `sal` column of `Faculties`, and on the `capacity` column of `Rooms`.
+  <Ar>إنشاء **فهارس (indexes)** على العمود الأول من `Students` و`Faculties` و`Courses`، وعلى العمود `sal` من `Faculties`، وعلى العمود `capacity` من `Rooms`.</Ar>
+
+The relational model hides these details from developers and users.
+
+<Ar>يُخفي النموذج العلائقي هذه التفاصيل عن المطورين والمستخدمين.</Ar>
+
+## External schemas and views
+
+<Ar>المخططات الخارجية والعروض</Ar>
+
+<Definition term="View" termAr="العرض">
+  Conceptually a relation, but its records <strong>aren't stored</strong> in the RDBMS. They are computed when needed from a definition, in terms of the stored relations.
+
+  <Ar>هو من حيث المفهوم علاقة، لكن سجلاته <strong>لا تُخزَّن</strong> في النظام، بل تُحسب عند الحاجة من تعريف مكتوب بدلالة العلاقات المخزَّنة.</Ar>
+</Definition>
+
+Each **external schema** is a collection of one or more views and relations from the conceptual schema, and its design is guided by what end users need. To let students see who teaches a course and how many are enrolled, define this view:
+
+<Ar>كل **مخطط خارجي** مجموعة من عرض أو أكثر ومن علاقات من المخطط المفاهيمي، ويوجّه تصميمَه ما يحتاج إليه المستخدمون النهائيون. ولكي يرى الطلاب من يدرّس المقرر وكم طالبًا مسجلًا فيه، نعرّف هذا العرض:</Ar>
+
+```sql title="a view"
+Courseinfo (cid: string, fname: string, enrollment: integer)
+```
+
+<Callout type="note" title="Why not store Courseinfo as a table?" titleAr="لماذا لا نخزّن Courseinfo كجدول؟">
+  It can be computed from the other relations, so storing it would be <strong>redundant</strong>. That wastes space and can cause <strong>inconsistency</strong>: a tuple may be added to <code>Enrolled</code> without incrementing <code>enrollment</code>.
+
+  <Ar>يمكن حسابه من العلاقات الأخرى، فيكون تخزينه <strong>تكرارًا (redundancy)</strong> يهدر المساحة وقد يسبب <strong>عدم اتساق</strong>: قد يُضاف صف إلى <code>Enrolled</code> دون زيادة قيمة <code>enrollment</code>.</Ar>
+</Callout>
+
+## Integrity constraints
+
+<Ar>قيود السلامة</Ar>
+
+A database instance that satisfies every integrity constraint on the schema is a **legal instance**. An RDBMS permits only legal instances to be stored.
+
+<Ar>نسخة قاعدة البيانات التي تحقق كل قيود السلامة المحددة على المخطط هي **نسخة قانونية (legal instance)**، ولا يسمح النظام إلا بتخزين النسخ القانونية.</Ar>
+
+### Domain constraint
+
+<Ar>قيد النطاق</Ar>
+
+The values in a column must be drawn from the **domain** associated with that column. For a relation $R(f_1{:}D_1, \dots, f_n{:}D_n)$, an instance that satisfies it is a set of tuples with $n$ fields:
+
+<Ar>يجب أن تؤخذ قيم العمود من **النطاق** المرتبط به. وللعلاقة $R(f_1{:}D_1, \dots, f_n{:}D_n)$ تكون النسخة التي تحقق القيد مجموعة من الصفوف لكل منها $n$ من الحقول:</Ar>
+
+$$
+\{\, \langle f_1{:}d_1, \dots, f_n{:}d_n \rangle \mid d_1 \in Dom_1, \dots, d_n \in Dom_n \,\}
+$$
+
+### Key constraints
+
+<Ar>قيود المفاتيح</Ar>
+
+<Definition term="Candidate key" termAr="المفتاح المرشَّح">
+  A minimal set of fields that uniquely identifies a tuple. (1) Two distinct tuples in a legal instance can't have identical values in all the fields of the key. (2) No subset of the key's fields is itself a unique identifier.
+
+  <Ar>أصغر مجموعة من الحقول تحدد الصف تحديدًا فريدًا. (1) لا يمكن أن يتطابق صفان مختلفان في نسخة قانونية في قيم كل حقول المفتاح. (2) لا توجد مجموعة جزئية من حقول المفتاح تحدد الصف وحدها.</Ar>
+</Definition>
+
+| Key <Ar>المفتاح</Ar> | Meaning <Ar>المعنى</Ar> | In Students <Ar>في Students</Ar> |
+|---|---|---|
+| **Candidate key** <Ar>**المفتاح المرشَّح**</Ar> | Unique and minimal. A relation may have several. <Ar>فريد وأصغري، وقد يكون للعلاقة أكثر من واحد.</Ar> | `sid` <Ar>لا يتكرر رقم الطالب</Ar> |
+| **Primary key** <Ar>**المفتاح الأساسي**</Ar> | The candidate key the designer picks <Ar>المفتاح المرشَّح الذي يختاره المصمم</Ar> | `sid` <Ar>هو المختار</Ar> |
+| **Superkey** <Ar>**المفتاح الأعلى**</Ar> | Any set of fields that contains a key <Ar>أي مجموعة حقول تحتوي على مفتاح</Ar> | `(sid, name)` <Ar>يحتوي على المفتاح</Ar> |
+
+Properties of a primary key:
+
+<Ar>خصائص المفتاح الأساسي:</Ar>
+
+- Every relation has one.
+  <Ar>لكل علاقة مفتاح أساسي.</Ar>
+- It can't hold **null**, the special value meaning "unknown" or "does not exist".
+  <Ar>لا يمكن أن يحتوي على **null**، وهي القيمة الخاصة التي تعني «غير معروف» أو «غير موجود».</Ar>
+- Its values never, or very rarely, change. An address is a poor choice; a social-security number is guaranteed never to change.
+  <Ar>لا تتغير قيمه أبدًا أو نادرًا جدًا. فالعنوان اختيار سيئ، أما رقم الضمان الاجتماعي فمضمون ألا يتغير.</Ar>
+
+### Foreign key constraint
+
+<Ar>قيد المفتاح الأجنبي</Ar>
+
+Information in one relation is sometimes linked to information in another: if one is modified, the other must be checked. A tuple is referred to from elsewhere by storing its **primary key** values.
+
+<Ar>ترتبط أحيانًا معلومات علاقة بمعلومات علاقة أخرى: إذا عُدِّلت إحداهما وجب فحص الأخرى. ويُشار إلى صف من مكان آخر بتخزين قيم **مفتاحه الأساسي**.</Ar>
+
+<Definition term="Foreign key" termAr="المفتاح الأجنبي">
+  Fields in a <strong>referencing relation</strong> whose values must appear in the primary key of the <strong>referenced relation</strong>. It needs the same number of columns and compatible data types, but the column names can differ.
+
+  <Ar>حقول في <strong>العلاقة المرجِعة (referencing relation)</strong> يجب أن تظهر قيمها في المفتاح الأساسي <strong>للعلاقة المرجَع إليها (referenced relation)</strong>. ويجب أن يتساوى عدد الأعمدة وتتوافق أنواع البيانات، لكن يمكن أن تختلف أسماء الأعمدة.</Ar>
+</Definition>
+
+Only real students may enroll, so every `studid` in `Enrolled` must appear as a `sid` in `Students`:
+
+<Ar>لا يسجّل إلا طلاب حقيقيون، لذلك يجب أن تظهر كل قيمة `studid` في `Enrolled` كقيمة `sid` في `Students`:</Ar>
+
+{/* data-table */}
+
+| cid <Ar>رمز المقرر</Ar> | grade <Ar>الدرجة</Ar> | studid <Ar>رقم الطالب</Ar> | → Students <Ar>الطالب المشار إليه</Ar> |
+|---|---|---|---|
+| Carnatic101 | C | 53831 | Madayan |
+| Reggae203 | B | 53832 | Guldu |
+| Topology112 | A | 53650 | Smith (smith@math) |
+| History105 | B | 53666 | Jones |
+
+The reverse isn't required: student 50000 (Dave) isn't referenced by any enrollment, and that is fine. A foreign key can even refer to **its own relation**.
+
+<Ar>والعكس غير مطلوب: لا يشير أي تسجيل إلى الطالب 50000 (Dave)، ولا مشكلة في ذلك. ويمكن أن يشير المفتاح الأجنبي إلى **العلاقة نفسها**.</Ar>
+
+## Creating and changing tables (DDL)
+
+<Ar>إنشاء الجداول وتعديلها (DDL)</Ar>
+
+SQL uses the word **TABLE** for relation. With the DDL you specify, for each relation:
+
+<Ar>تستخدم SQL كلمة **TABLE** للعلاقة. وتحدد بلغة DDL لكل علاقة:</Ar>
+
+- its schema, and the type of values of each attribute
+  <Ar>مخططها، ونوع قيم كل سمة</Ar>
+- the integrity constraints
+  <Ar>قيود السلامة</Ar>
+- the indexes to maintain
+  <Ar>الفهارس المطلوب الاحتفاظ بها</Ar>
+- security and authorization information
+  <Ar>معلومات الأمان والصلاحيات</Ar>
+- the physical storage structure on disk
+  <Ar>بنية التخزين الفيزيائية على القرص</Ar>
+
+### CREATE TABLE
+
+<Ar>إنشاء جدول</Ar>
+
+```sql title="students.sql"
+CREATE TABLE Students (
+  sid    CHAR(20),
+  name   CHAR(30),
+  login  CHAR(20) NOT NULL DEFAULT 0000,
+  age    INT,
+  gpa    REAL NOT NULL CHECK (gpa >= 0 AND gpa <= 4),
+  UNIQUE (name, age),
+  CONSTRAINT StudentsKey PRIMARY KEY (sid));
+```
+
+| Clause <Ar>الجزء</Ar> | Effect <Ar>الأثر</Ar> |
+|---|---|
+| `NOT NULL` | The attribute can't be null <Ar>لا يمكن أن تكون السمة null</Ar> |
+| `DEFAULT 0000` | Used in a new tuple when no value is given. Without a DEFAULT clause, the default is null, for attributes that aren't NOT NULL. <Ar>تُستخدم في الصف الجديد إذا لم تُعطَ قيمة. ودون DEFAULT تكون القيمة الافتراضية null، للسمات التي ليس عليها قيد NOT NULL.</Ar> |
+| `CHECK (…)` | Restricts the values of the attribute <Ar>يقيّد قيم السمة</Ar> |
+| `UNIQUE (name, age)` | Declares that `name` and `age` together are a key <Ar>يعلن أن `name` و`age` معًا مفتاح</Ar> |
+| `PRIMARY KEY (sid)` | Declares the primary key. At most one per table. <Ar>يعلن المفتاح الأساسي، وهو واحد على الأكثر لكل جدول.</Ar> |
+| `CONSTRAINT StudentsKey` | Names the constraint. The name is returned if the constraint is violated, which helps identify the error. <Ar>يسمّي القيد، ويُعاد الاسم عند مخالفته، مما يساعد على تحديد الخطأ.</Ar> |
+
+### Foreign keys in SQL
+
+<Ar>المفاتيح الأجنبية في SQL</Ar>
+
+```sql title="enrolled.sql"
+CREATE TABLE Enrolled (
+  studid  CHAR(20),
+  cid     CHAR(20),
+  grade   CHAR(10),
+  PRIMARY KEY (studid, cid),
+  FOREIGN KEY (studid) REFERENCES Students);
+```
+
+The primary key `(studid, cid)` means a student has exactly **one grade per course**. To record more than one, the primary key would have to change.
+
+<Ar>يعني المفتاح الأساسي `(studid, cid)` أن للطالب **درجة واحدة بالضبط في كل مقرر**. ولتسجيل أكثر من درجة يجب تغيير المفتاح الأساسي.</Ar>
+
+### ALTER TABLE and DROP TABLE
+
+<Ar>تعديل جدول وحذفه</Ar>
+
+```sql title="changing a schema"
+ALTER TABLE Faculties ADD phone CHAR(16);  -- new attribute
+ALTER TABLE Faculties DROP sal;            -- attribute removed
+DROP TABLE R;                              -- whole table removed
+```
+
+`DROP sal` also deletes the `sal` component of every current tuple. After `DROP TABLE R`, the relation is no longer part of the schema and none of its tuples can be accessed.
+
+<Ar>يحذف `DROP sal` أيضًا قيمة `sal` من كل صف حالي. وبعد `DROP TABLE R` لا تعود العلاقة جزءًا من المخطط ولا يمكن الوصول إلى أي من صفوفها.</Ar>
+
+## Changing the data (DML)
+
+<Ar>تغيير البيانات (DML)</Ar>
+
+```sql title="insert, delete, update"
+INSERT INTO Students (sid, name, login, age, gpa)
+VALUES (53688, 'Smith', 'smith@ee', 18, 3.2);
+
+DELETE FROM Students S
+WHERE  S.name = 'Smith';
+
+UPDATE Students S
+SET    S.age = S.age + 1, S.gpa = S.gpa - 1
+WHERE  S.sid = 53688;
+```
+
+The **WHERE** clause is applied first and picks the rows. **SET** then says how to modify them, and the right side of `=` uses the **old** value.
+
+<Ar>يُطبَّق جزء **WHERE** أولًا فيحدد الصفوف، ثم يحدد **SET** كيفية تعديلها، ويستخدم الطرف الأيمن من `=` القيمة **القديمة**.</Ar>
+
+**Example.** Apply this to the `Students` instance above:
+
+<Ar>**مثال.** طبّق هذه العبارة على نسخة `Students` أعلاه:</Ar>
+
+```sql title="lower the high GPAs"
+UPDATE Students S
+SET    S.gpa = S.gpa - 0.1
+WHERE  S.gpa >= 3.3;
+```
+
+{/* data-table */}
+
+| sid <Ar>رقم الطالب</Ar> | name <Ar>الاسم</Ar> | gpa before <Ar>المعدل قبل</Ar> | gpa after <Ar>المعدل بعد</Ar> |
+|---|---|---|---|
+| 50000 | Dave | 3.3 | **3.2** |
+| 53666 | Jones | 3.4 | **3.3** |
+| 53688 | Smith | 3.2 | 3.2 |
+| 53650 | Smith | 3.8 | **3.7** |
+| 53831 | Madayan | 1.8 | 1.8 |
+| 53832 | Guldu | 2.0 | 2.0 |
+
+## When a statement violates a constraint
+
+<Ar>عندما تخالف عبارة قيدًا</Ar>
+
+ICs are specified when a relation is created and enforced when its instance is modified. For **domain**, **PRIMARY KEY** and **UNIQUE** constraints it is simple: a command that causes a violation is **rejected**. The check is generally made at the end of each SQL statement.
+
+<Ar>تُحدَّد قيود السلامة عند إنشاء العلاقة وتُطبَّق عند تعديل نسختها. ومع قيود **النطاق** و**PRIMARY KEY** و**UNIQUE** الأمر بسيط: يُرفض الأمر الذي يسبب مخالفة. ويجري التحقق عمومًا في نهاية كل عبارة SQL.</Ar>
+
+### Foreign keys: three questions
+
+<Ar>المفاتيح الأجنبية: ثلاثة أسئلة</Ar>
+
+SQL sometimes tries to *correct* a foreign key violation instead of just rejecting the change.
+
+<Ar>تحاول SQL أحيانًا *تصحيح* مخالفة المفتاح الأجنبي بدلًا من مجرد رفض التغيير.</Ar>
+
+**1. An `Enrolled` row is inserted with a `studid` that isn't in `Students`.** The INSERT is simply rejected, and so is an UPDATE that changes `studid` to such a value:
+
+<Ar>**1. إدراج صف في `Enrolled` بقيمة `studid` غير موجودة في `Students`.** يُرفض الإدراج ببساطة، وكذلك أي UPDATE يغيّر `studid` إلى قيمة كهذه:</Ar>
+
+```sql title="rejected: no student 51111"
+INSERT INTO Enrolled (cid, grade, studid)
+VALUES ('Hindi101', 'B', 51111);
+```
+
+**2. A `Students` row that is referenced gets deleted.** There are four options:
+
+<Ar>**2. حذف صف من `Students` يشار إليه.** هناك أربعة خيارات:</Ar>
+
+| Option <Ar>الخيار</Ar> | What happens to the Enrolled rows <Ar>ما يحدث لصفوف Enrolled</Ar> |
+|---|---|
+| `CASCADE` | They are deleted as well <Ar>تُحذف أيضًا</Ar> |
+| `NO ACTION` | Nothing: the deletion itself is rejected. This is the **default**. <Ar>لا شيء: تُرفض عملية الحذف نفسها. وهذا هو الخيار **الافتراضي**.</Ar> |
+| `SET DEFAULT` | `studid` is set to an existing "default" student <Ar>تُضبط `studid` على طالب «افتراضي» موجود</Ar> |
+| `SET NULL` | `studid` is set to null <Ar>تُضبط `studid` على null</Ar> |
+
+**3. The primary key of a `Students` row is updated.** The options are similar.
+
+<Ar>**3. تحديث المفتاح الأساسي لصف في `Students`.** الخيارات مشابهة.</Ar>
+
+```sql title="enrolled.sql, with actions"
+CREATE TABLE Enrolled (
+  studid  CHAR(20),
+  cid     CHAR(20),
+  grade   CHAR(10),
+  PRIMARY KEY (studid, cid),
+  FOREIGN KEY (studid) REFERENCES Students
+    ON DELETE CASCADE
+    ON UPDATE NO ACTION);
+```
+
+Deleting a student deletes that student's enrollments too. Changing a referenced `sid` is rejected; because NO ACTION is the default, the `ON UPDATE` line could be left out. With `ON UPDATE CASCADE`, the new `sid` would be carried into each `Enrolled` row that refers to it.
+
+<Ar>حذف طالب يحذف تسجيلاته أيضًا. أما تغيير `sid` مشار إليه فيُرفض؛ ولأن NO ACTION هو الافتراضي يمكن حذف سطر `ON UPDATE`. ومع `ON UPDATE CASCADE` تنتقل قيمة `sid` الجديدة إلى كل صف في `Enrolled` يشير إليها.</Ar>
+
+<Callout type="warning" title="Not every option fits" titleAr="ليس كل خيار مناسبًا">
+  Here <code>SET NULL</code> is impossible, because <code>studid</code> is part of the primary key of <code>Enrolled</code>. <code>SET DEFAULT</code> works (declare, for example, <code>studid CHAR(20) DEFAULT '53666'</code>), but moving enrollments to a default student isn't appropriate. The right choice is CASCADE, or rejecting the change.
+
+  <Ar>خيار <code>SET NULL</code> مستحيل هنا لأن <code>studid</code> جزء من المفتاح الأساسي للعلاقة <code>Enrolled</code>. وخيار <code>SET DEFAULT</code> ممكن (بكتابة <code>studid CHAR(20) DEFAULT '53666'</code> مثلًا)، لكن نقل التسجيلات إلى طالب افتراضي غير مناسب. والحل الصحيح هو CASCADE أو رفض التغيير.</Ar>
+</Callout>
+
+### Transactions and deferred constraints
+
+<Ar>المعاملات والقيود المؤجَّلة</Ar>
+
+A program that runs against a database is called a **transaction**. It can contain several statements (queries, inserts, updates and so on).
+
+<Ar>يُسمى البرنامج الذي يعمل على قاعدة بيانات **معاملة (transaction)**، وقد يحتوي على عدة عبارات (استعلامات وإدراج وتحديث وغيرها).</Ar>
+
+Suppose every student must have an honors course, and every course must have a grader who is a student:
+
+<Ar>افترض أن لكل طالب مقرر تميّز (honors)، ولكل مقرر مصحّحًا (grader) يكون طالبًا:</Ar>
+
+```sql title="each table refers to the other"
+CREATE TABLE Students (
+  sid     CHAR(20),
+  name    CHAR(30),
+  login   CHAR(20),
+  age     INT,
+  honors  CHAR(10) NOT NULL,
+  gpa     REAL,
+  PRIMARY KEY (sid),
+  FOREIGN KEY (honors) REFERENCES Courses (cid));
+
+CREATE TABLE Courses (
+  cid      CHAR(10),
+  cname    CHAR(10),
+  credits  INT,
+  grader   CHAR(20) NOT NULL,
+  PRIMARY KEY (cid),
+  FOREIGN KEY (grader) REFERENCES Students (sid));
+```
+
+The very first student needs a course, and the very first course needs a student, so neither can be inserted. The only way out is to **defer** the check:
+
+<Ar>يحتاج أول طالب إلى مقرر، ويحتاج أول مقرر إلى طالب، فلا يمكن إدراج أي منهما. والحل الوحيد هو **تأجيل** التحقق:</Ar>
+
+```sql title="check at commit time"
+SET CONSTRAINT ConstraintFoo DEFERRED;
+```
+
+- **IMMEDIATE** mode: the constraint is checked at the end of each statement. This is the default behaviour.
+  <Ar>الوضع **IMMEDIATE**: يجري التحقق من القيد في نهاية كل عبارة، وهذا هو السلوك الافتراضي.</Ar>
+- **DEFERRED** mode: the constraint is checked at **commit** time. Insert the course with a student that doesn't exist yet, insert the student, then commit.
+  <Ar>الوضع **DEFERRED**: يجري التحقق من القيد عند التأكيد (**commit**). أدرج المقرر مع طالب غير موجود بعد، ثم أدرج الطالب، ثم أكّد المعاملة.</Ar>
+
+## Book notes
+
+<Ar>ملاحظات على الكتاب</Ar>
+
+<Callout type="note" title="Small slips in the printed chapter" titleAr="أخطاء صغيرة في الفصل المطبوع">
+  On p. 49 the second <code>CREATE TABLE Students</code> has one closing bracket too many after the CHECK clause; the version above removes it. The same page says "the current Students instance" while describing <code>Faculties</code>. In its index list, p. 42 writes "Faculty" for <code>Faculties</code>. P. 57 prints <code>ConstntintFoo</code> for <code>ConstraintFoo</code>. Since <code>sid</code> is a CHAR field, values such as 53688 should be quoted in SQL; the book leaves the quotes out.
+
+  <Ar>في صفحة 49 يوجد قوس إغلاق زائد بعد جزء CHECK في عبارة <code>CREATE TABLE Students</code> الثانية، وقد حُذف في النسخة أعلاه. وتذكر الصفحة نفسها «نسخة Students الحالية» وهي تصف <code>Faculties</code>. وتكتب قائمة الفهارس في صفحة 42 كلمة «Faculty» بدلًا من <code>Faculties</code>. وطُبع في صفحة 57 <code>ConstntintFoo</code> بدلًا من <code>ConstraintFoo</code>. وبما أن الحقل <code>sid</code> من النوع CHAR فالأصح وضع القيم مثل 53688 بين علامتي اقتباس في SQL، والكتاب يكتبها دونهما.</Ar>
+</Callout>
+
+<Takeaways>
+
+- A **relation** = schema + instance. **Degree** counts fields, **cardinality** counts tuples.
+  <Ar>**العلاقة** = مخطط + نسخة. **الدرجة** عدد الحقول، و**التعداد** عدد الصفوف.</Ar>
+- A **view** is computed, not stored.
+  <Ar>**العرض (view)** يُحسب ولا يُخزَّن.</Ar>
+- A **candidate key** is unique and minimal; one of them becomes the **primary key**, which can't be null; any set containing a key is a **superkey**.
+  <Ar>**المفتاح المرشَّح** فريد وأصغري، ويصبح أحدها **المفتاح الأساسي** الذي لا يقبل null، وأي مجموعة تحتوي على مفتاح هي **مفتاح أعلى**.</Ar>
+- A **foreign key** value must appear in the primary key of the referenced relation.
+  <Ar>يجب أن تظهر قيمة **المفتاح الأجنبي** في المفتاح الأساسي للعلاقة المرجَع إليها.</Ar>
+- DDL: `CREATE`, `ALTER`, `DROP`. DML: `INSERT`, `DELETE`, `UPDATE`.
+  <Ar>أوامر DDL: `CREATE` و`ALTER` و`DROP`. وأوامر DML: `INSERT` و`DELETE` و`UPDATE`.</Ar>
+- Foreign key options: `CASCADE`, `NO ACTION` (default), `SET DEFAULT`, `SET NULL`. Checks can be **DEFERRED** to commit time.
+  <Ar>خيارات المفتاح الأجنبي: `CASCADE` و`NO ACTION` (الافتراضي) و`SET DEFAULT` و`SET NULL`. ويمكن تأجيل التحقق (**DEFERRED**) إلى وقت التأكيد.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Which constraint is violated? (book p. 53)" titleAr="أي قيد خولف؟ (الكتاب ص 53)" level="easy">
+
+Use the `Students` instance at the top of the page.
+
+<Ar>استخدم نسخة `Students` الموجودة في أعلى الصفحة.</Ar>
+
+```sql title="three statements"
+INSERT INTO Students (sid, name, login, age, gpa)
+VALUES (53688, 'Mike', 'mike@ee', 17, 3.4);
+
+INSERT INTO Students (sid, name, login, age, gpa)
+VALUES (null, 'Mike', 'mike@ee', 17, 3.4);
+
+UPDATE Students S SET S.sid = 50000 WHERE S.sid = 53688;
+```
+
+<Solution>
+
+1. The **primary key** constraint: a tuple with sid 53688 already exists.
+   <Ar>قيد **المفتاح الأساسي**: يوجد بالفعل صف قيمة sid فيه 53688.</Ar>
+2. The rule that a primary key **can't contain null**.
+   <Ar>قاعدة أن المفتاح الأساسي **لا يقبل null**.</Ar>
+3. The **primary key** constraint: a tuple with sid 50000 already exists.
+   <Ar>قيد **المفتاح الأساسي**: يوجد بالفعل صف قيمة sid فيه 50000.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Read a banking database (book Q3)" titleAr="اقرأ قاعدة بيانات بنك (سؤال الكتاب 3)" level="easy">
+
+**Accounts**
+
+<Ar>الحسابات</Ar>
+
+{/* data-table */}
+
+| acctNo <Ar>رقم الحساب</Ar> | type <Ar>النوع</Ar> | balance <Ar>الرصيد</Ar> |
+|---|---|---|
+| 12345 | savings | 12000 |
+| 23456 | checking | 1000 |
+| 34567 | savings | 25 |
+
+**Customers**
+
+<Ar>العملاء</Ar>
+
+{/* data-table */}
+
+| firstName <Ar>الاسم الأول</Ar> | lastName <Ar>اسم العائلة</Ar> | idNo <Ar>رقم الهوية</Ar> | account <Ar>الحساب</Ar> |
+|---|---|---|---|
+| Robbie | Banks | 901-222 | 12345 |
+| Lena | Hand | 805-333 | 12345 |
+| Lena | Hand | 805-333 | 23456 |
+
+Give (1) the attributes of each relation, (2) the tuples, (3) the components of one tuple from each, (4) the relation schemas, (5) the database schema, (6) a suitable domain for each attribute.
+
+<Ar>اذكر (1) سمات كل علاقة، (2) الصفوف، (3) مكوّنات صف واحد من كل علاقة، (4) مخططات العلاقات، (5) مخطط قاعدة البيانات، (6) نطاقًا مناسبًا لكل سمة.</Ar>
+
+<Solution>
+
+1. Accounts: acctNo, type, balance. Customers: firstName, lastName, idNo, account.
+   <Ar>سمات Accounts: acctNo و type و balance. وسمات Customers: firstName و lastName و idNo و account.</Ar>
+2. Each row under the header is a tuple: **three** in Accounts and **three** in Customers. For example, (12345, savings, 12000).
+   <Ar>كل صف تحت العناوين هو tuple: **ثلاثة** في Accounts و**ثلاثة** في Customers، مثل (12345, savings, 12000).</Ar>
+3. In (12345, savings, 12000): 12345 is the acctNo component, savings the type, 12000 the balance. In (Robbie, Banks, 901-222, 12345): firstName, lastName, idNo and account, in that order.
+   <Ar>في (12345, savings, 12000): القيمة 12345 هي acctNo، و savings هي type، و 12000 هي balance. وفي (Robbie, Banks, 901-222, 12345) المكوّنات هي firstName و lastName و idNo و account بهذا الترتيب.</Ar>
+4. `Accounts(acctNo, type, balance)` and `Customers(firstName, lastName, idNo, account)`.
+   <Ar>المخططان هما `Accounts(acctNo, type, balance)` و`Customers(firstName, lastName, idNo, account)`.</Ar>
+5. The database schema is the collection of those two schemas.
+   <Ar>مخطط قاعدة البيانات هو مجموعة هذين المخططين.</Ar>
+6. For example, integer for acctNo, balance and account, and string for the rest (idNo contains a dash).
+   <Ar>مثلًا: عدد صحيح لكل من acctNo و balance و account، وسلسلة حروف للباقي (تحتوي idNo على شرطة).</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="DDL for EMPLOYEE and DEPARTMENT (book Q7)" titleAr="أوامر DDL للعلاقتين EMPLOYEE و DEPARTMENT (سؤال الكتاب 7)" level="medium">
+
+Write the DDL for these two relations and determine their keys. `Super_ssn` is the SSN of an employee's supervisor, `Dno` is the employee's department, and `Mgr_ssn` is the department's manager.
+
+<Ar>اكتب أوامر DDL لهاتين العلاقتين وحدد مفاتيحهما. السمة `Super_ssn` رقم مشرف الموظف، و`Dno` قسم الموظف، و`Mgr_ssn` مدير القسم.</Ar>
+
+```sql title="two relations of the COMPANY schema"
+EMPLOYEE   (Fname, Minit, Lname, Ssn, Bdate, Address, Sex,
+            Salary, Super_ssn, Dno)
+DEPARTMENT (Dname, Dnumber, Mgr_ssn, Mgr_start_date)
+```
+
+<Solution>
+
+The book doesn't give the data types or the NOT NULL constraints, so the ones below are one reasonable choice.
+
+<Ar>لا يحدد الكتاب أنواع البيانات ولا قيود NOT NULL، وما يلي اختيار معقول.</Ar>
+
+```sql title="company.sql"
+CREATE TABLE EMPLOYEE (
+  Fname      CHAR(20) NOT NULL,
+  Minit      CHAR(1),
+  Lname      CHAR(20) NOT NULL,
+  Ssn        CHAR(9),
+  Bdate      DATE,
+  Address    CHAR(40),
+  Sex        CHAR(1),
+  Salary     REAL,
+  Super_ssn  CHAR(9),
+  Dno        INT NOT NULL,
+  PRIMARY KEY (Ssn),
+  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),
+  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber));
+
+CREATE TABLE DEPARTMENT (
+  Dname           CHAR(20) NOT NULL,
+  Dnumber         INT,
+  Mgr_ssn         CHAR(9) NOT NULL,
+  Mgr_start_date  DATE,
+  PRIMARY KEY (Dnumber),
+  FOREIGN KEY (Mgr_ssn) REFERENCES EMPLOYEE (Ssn));
+```
+
+- **Primary keys**: `Ssn` and `Dnumber`.
+  <Ar>**المفتاحان الأساسيان**: `Ssn` و`Dnumber`.</Ar>
+- **Foreign keys**: `Super_ssn` refers to its own relation, `Dno` to DEPARTMENT, and `Mgr_ssn` to EMPLOYEE.
+  <Ar>**المفاتيح الأجنبية**: يشير `Super_ssn` إلى العلاقة نفسها، و`Dno` إلى DEPARTMENT، و`Mgr_ssn` إلى EMPLOYEE.</Ar>
+- The two tables refer to each other, as in the honors and grader example, so the first rows need a **deferred** check.
+  <Ar>يشير كل جدول إلى الآخر كما في مثال honors و grader، لذلك تحتاج الصفوف الأولى إلى تحقق **مؤجَّل**.</Ar>
+- On a real DBMS, a table can't refer to one that doesn't exist yet, so one of the two foreign keys is added after both tables are created. The book doesn't cover this step.
+  <Ar>في نظام حقيقي لا يمكن أن يشير جدول إلى جدول غير موجود بعد، لذلك يُضاف أحد المفتاحين الأجنبيين بعد إنشاء الجدولين. ولا يتناول الكتاب هذه الخطوة.</Ar>
+
+The other four relations of the schema:
+
+<Ar>العلاقات الأربع الأخرى في المخطط:</Ar>
+
+| Relation <Ar>العلاقة</Ar> | Primary key <Ar>المفتاح الأساسي</Ar> | Foreign keys <Ar>المفاتيح الأجنبية</Ar> |
+|---|---|---|
+| `DEPT_LOCATIONS` | `(Dnumber, Dlocation)` | `Dnumber` to `DEPARTMENT` <Ar>إلى القسم</Ar> |
+| `PROJECT` | `Pnumber` | `Dnum` to `DEPARTMENT` <Ar>إلى القسم</Ar> |
+| `WORKS_ON` | `(Essn, Pno)` | `Essn` to `EMPLOYEE`, `Pno` to `PROJECT` <Ar>إلى الموظف والمشروع</Ar> |
+| `DEPENDENT` | `(Essn, Dependent_name)` | `Essn` to `EMPLOYEE` <Ar>إلى الموظف</Ar> |
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="True or false? (book Q8)" titleAr="صواب أم خطأ؟ (سؤال الكتاب 8)" level="easy">
+
+1. The relation that contains a foreign key is called the referencing relation.
+   <Ar>العلاقة التي تحتوي على مفتاح أجنبي تُسمى العلاقة المرجِعة.</Ar>
+2. A null value is not possible for foreign key attributes.
+   <Ar>لا يمكن أن تكون قيمة سمات المفتاح الأجنبي null.</Ar>
+3. The degree of a relation is the number of its tuples.
+   <Ar>درجة العلاقة هي عدد صفوفها.</Ar>
+4. K is a key for R if K is a superkey but no proper subset of K is a superkey.
+   <Ar>K مفتاح للعلاقة R إذا كان مفتاحًا أعلى وليس لأي مجموعة جزئية فعلية منه هذه الصفة.</Ar>
+5. A relation can be both referencing and referenced.
+   <Ar>يمكن أن تكون العلاقة مرجِعة ومرجَعًا إليها معًا.</Ar>
+6. The domain constraint restricts the values a field can take.
+   <Ar>يقيّد قيد النطاق القيم التي يمكن أن يأخذها الحقل.</Ar>
+
+<Solution>
+
+1. **True.**
+   <Ar>**صواب.**</Ar>
+2. **False.** SET NULL is available in general. It fails when the field can't be null, for example because it is part of the primary key, as in `Enrolled`.
+   <Ar>**خطأ.** الخيار SET NULL متاح عمومًا، ويفشل عندما لا يمكن أن يكون الحقل null، كأن يكون جزءًا من المفتاح الأساسي كما في `Enrolled`.</Ar>
+3. **False.** That is the cardinality; the degree is the number of fields.
+   <Ar>**خطأ.** هذا هو التعداد؛ أما الدرجة فهي عدد الحقول.</Ar>
+4. **True.**
+   <Ar>**صواب.**</Ar>
+5. **True.** A foreign key may even refer to its own relation.
+   <Ar>**صواب.** بل يمكن أن يشير المفتاح الأجنبي إلى العلاقة نفسها.</Ar>
+6. **True.**
+   <Ar>**صواب.**</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Callout type="note" title="Book Q2 isn't solved here" titleAr="السؤال 2 في الكتاب غير محلول هنا">
+  Question 2 (the student with the largest spread of scores in <code>Exams(student, score)</code>) is usually solved with grouping and aggregate functions, which the book doesn't cover. Practise them in the SQL sections.
+
+  <Ar>السؤال 2 (الطالب صاحب أكبر فرق بين الدرجات في <code>Exams(student, score)</code>) يُحل عادةً بالتجميع ودوال التجميع (aggregate functions)، وهي غير مشروحة في الكتاب. تدرّب عليها في سكاشن SQL.</Ar>
+</Callout>
+
+<Quiz
+  questions={[
+    {
+      q: "In SQL, which command removes a relation R and its definition?",
+      qAr: "أي أمر في SQL يحذف العلاقة R وتعريفها؟",
+      options: ["DROP TABLE R", "DELETE TABLE R"],
+      optionsAr: ["DROP TABLE R", "DELETE TABLE R"],
+      answer: 0,
+      explain: "DROP TABLE removes the relation from the schema. DELETE removes tuples only.",
+      explainAr: "يحذف DROP TABLE العلاقة من المخطط، أما DELETE فيحذف الصفوف فقط."
+    },
+    {
+      q: "A view in an RDBMS is…",
+      qAr: "العرض (view) في نظام RDBMS هو…",
+      options: ["a base relation", "a relation constructed from base relations and stored on disk", "a relation constructed from base relations and not stored on disk"],
+      optionsAr: ["علاقة أساسية", "علاقة مبنية من علاقات أساسية ومخزَّنة على القرص", "علاقة مبنية من علاقات أساسية وغير مخزَّنة على القرص"],
+      answer: 2,
+      explain: "The records of a view are computed from its definition when needed.",
+      explainAr: "تُحسب سجلات العرض من تعريفه عند الحاجة."
+    },
+    {
+      q: "In SQL, the UPDATE command changes the…",
+      qAr: "يغيّر أمر UPDATE في SQL…",
+      options: ["database schema", "attribute values in a table"],
+      optionsAr: ["مخطط قاعدة البيانات", "قيم السمات في جدول"],
+      answer: 1,
+      explain: "UPDATE is DML. To change the schema, use ALTER TABLE.",
+      explainAr: "الأمر UPDATE من DML. ولتغيير المخطط استخدم ALTER TABLE."
+    },
+    {
+      q: "The number of tuples in a relation is its…",
+      qAr: "عدد صفوف العلاقة هو…",
+      options: ["Degree", "Cardinality", "Domain"],
+      optionsAr: ["الدرجة", "التعداد", "النطاق"],
+      answer: 1,
+      explain: "Degree is the number of fields.",
+      explainAr: "أما الدرجة فهي عدد الحقول."
+    },
+    {
+      q: "Which option rejects the deletion of a referenced row, and is the default?",
+      qAr: "أي خيار يرفض حذف الصف المشار إليه، وهو الخيار الافتراضي؟",
+      options: ["CASCADE", "SET NULL", "NO ACTION", "SET DEFAULT"],
+      optionsAr: ["CASCADE", "SET NULL", "NO ACTION", "SET DEFAULT"],
+      answer: 2,
+      explain: "NO ACTION rejects the action. CASCADE deletes the referencing rows too.",
+      explainAr: "يرفض NO ACTION الإجراء، أما CASCADE فيحذف الصفوف المرجِعة أيضًا."
+    },
+    {
+      q: "A constraint in DEFERRED mode is checked…",
+      qAr: "يجري التحقق من القيد في الوضع DEFERRED…",
+      options: ["at the end of each statement", "at commit time", "never"],
+      optionsAr: ["في نهاية كل عبارة", "عند التأكيد (commit)", "لا يجري أبدًا"],
+      answer: 1,
+      explain: "That makes it possible to insert the first student and the first course when each refers to the other.",
+      explainAr: "وهذا يتيح إدراج أول طالب وأول مقرر عندما يشير كل منهما إلى الآخر."
+    }
+  ]}
+/>

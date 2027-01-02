@@ -12,38 +12,32 @@
   {
    "id": "l1",
    "tag": "Lecture 1",
-   "name": "Databases and Users",
-   "scope": "DBMS, users, components, history"
+   "name": "Introduction",
+   "scope": "DBMS, data models, transactions, users"
   },
   {
    "id": "l2",
    "tag": "Lecture 2",
-   "name": "Concepts and Relational Model",
-   "scope": "Schemas, keys, integrity, views"
+   "name": "Relational Databases",
+   "scope": "Schemas, keys, integrity, SQL DDL"
   },
   {
    "id": "l3",
    "tag": "Lecture 3",
-   "name": "ER Model",
-   "scope": "ER diagrams and mapping to relations"
+   "name": "Relational Algebra and SQL",
+   "scope": "σ, π, ×, joins, expression trees, views"
   },
   {
    "id": "l4",
    "tag": "Lecture 4",
-   "name": "Relational Algebra",
-   "scope": "σ, π, ×, joins, expression trees"
+   "name": "Normal Forms",
+   "scope": "FDs, closure, keys, 1NF, 2NF, 3NF"
   },
   {
    "id": "l5",
    "tag": "Lecture 5",
-   "name": "EER Model",
-   "scope": "Subtypes, specialization, constraints"
-  },
-  {
-   "id": "l6",
-   "tag": "Lecture 6",
-   "name": "FDs and Normalization",
-   "scope": "Keys, closure, 1NF, 2NF, 3NF"
+   "name": "Dictionary and ER Models",
+   "scope": "Terms, ER diagrams, subclasses, mapping"
   },
   {
    "id": "sql",
@@ -180,7 +174,7 @@
     {
      "kind": "mcq",
      "id": "m69",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q6 · 3",
      "text": "The ER model is a prominent example of a physical storage data model.",
      "options": [
@@ -208,7 +202,7 @@
     {
      "kind": "mcq",
      "id": "m71",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q6 · 5",
      "text": "____ are caused by bad designs for a relational database that may lead to erroneous results for certain JOIN operations.",
      "options": [
@@ -223,7 +217,7 @@
     {
      "kind": "mcq",
      "id": "m1",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q6 · 6",
      "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
      "options": [
@@ -251,7 +245,7 @@
     {
      "kind": "mcq",
      "id": "m73",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q6 · 8",
      "text": "If R(A, B, C, D, E) is in at least 3NF and (A and B) is the primary key, which FD must be FALSE?",
      "options": [
@@ -274,7 +268,7 @@
     {
      "kind": "mcq",
      "id": "m1",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 1",
      "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
      "options": [
@@ -313,7 +307,7 @@
     {
      "kind": "mcq",
      "id": "m4",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 4",
      "text": "K is a superkey for a relation R if K functionally determines all other attributes of R.",
      "options": [
@@ -496,7 +490,7 @@
     {
      "kind": "mcq",
      "id": "m18",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q1 · 18",
      "text": "The SELECT clause in SQL is the same as the select operator in relational algebra.",
      "options": [
@@ -509,7 +503,7 @@
     {
      "kind": "mcq",
      "id": "m19",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q1 · 19",
      "text": "The SELECT statement in SQL is the same as the select operator in relational algebra.",
      "options": [
@@ -522,7 +516,7 @@
     {
      "kind": "mcq",
      "id": "m20",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q1 · 20",
      "text": "Projection of a relation R in relational algebra is a relation with a subset of R’s columns.",
      "options": [
@@ -535,7 +529,7 @@
     {
      "kind": "open",
      "id": "o1",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: Data redundancy in relational databases is the root cause of problems such as 1) ____ 2) ____ 3) ____",
      "steps": [
@@ -555,7 +549,7 @@
     {
      "kind": "open",
      "id": "o2",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "written",
      "text": "Complete: Two relations are union compatible if ____",
      "steps": [
@@ -572,7 +566,7 @@
     {
      "kind": "open",
      "id": "o3",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: X → Y is a functional dependency if ____",
      "steps": [
@@ -628,7 +622,7 @@
     {
      "kind": "open",
      "id": "o6",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: Two sets of FDs S and T are equivalent if and only if ____",
      "steps": [
@@ -642,7 +636,7 @@
     {
      "kind": "open",
      "id": "o7",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Give a functional dependency-based definition of relation key.\nGiven the set of FDs X = {AB → C, CF → B, BC → AD, D → E} for the relation R(A, B, C, D, E, F), does AB work as a key for this relation?",
      "steps": [
@@ -749,7 +743,7 @@
     {
      "kind": "open",
      "id": "o10",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Put this relation in 3NF.\nEMP_DEPT(Ename, Ssn, Bdate, Address, Dnumber, Dname, Dmgr_ssn). The primary key is Ssn.\nSsn → Ename, Bdate, Address, Dnumber\nDnumber → Dname, Dmgr_ssn",
      "steps": [
@@ -791,7 +785,7 @@
     {
      "kind": "open",
      "id": "o11",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Put this relation in 2NF.\nEMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation). The primary key is {Ssn, Pnumber}.\nFD1: Ssn, Pnumber → Hours\nFD2: Ssn → Ename\nFD3: Pnumber → Pname, Plocation",
      "steps": [
@@ -836,7 +830,7 @@
     {
      "kind": "open",
      "id": "o12",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "problem",
      "text": "Given the relations U and V, find:\n1. σ (D ≥ A) (U × V)\n2. U ⋈ (D ≥ A) V\n3. π (B, C) (U ⋈ V)",
      "steps": [
@@ -1026,7 +1020,7 @@
     {
      "kind": "mcq",
      "id": "m23",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q7 · 3",
      "text": "The result of a relational algebra expression is:",
      "options": [
@@ -1053,7 +1047,7 @@
     {
      "kind": "mcq",
      "id": "m25",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q7 · 5",
      "text": "Decomposition of the functional dependency BC → FD yields:",
      "options": [
@@ -1067,7 +1061,7 @@
     {
      "kind": "mcq",
      "id": "m26",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q7 · 6",
      "text": "Each SQL-DML command is translated by the RDBMS compiler into:",
      "options": [
@@ -1171,7 +1165,7 @@
     {
      "kind": "mcq",
      "id": "m33",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q7 · 13",
      "text": "Selection on a relation R returns a new relation with:",
      "options": [
@@ -1216,7 +1210,7 @@
     {
      "kind": "mcq",
      "id": "m36",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "Q7 · 16",
      "text": "Given two relations R and S with 5 and 4 attributes, respectively. If R and S have 3 common attributes, then R ⋈ S has ____ attributes.",
      "options": [
@@ -1231,7 +1225,7 @@
     {
      "kind": "mcq",
      "id": "m37",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q7 · 17",
      "text": "2NF means that:",
      "options": [
@@ -1246,7 +1240,7 @@
     {
      "kind": "mcq",
      "id": "m38",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q7 · 18",
      "text": "3NF means that:",
      "options": [
@@ -1284,7 +1278,7 @@
     {
      "kind": "mcq",
      "id": "m39",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 2",
      "text": "Two relations are union compatible if they have:",
      "options": [
@@ -1314,7 +1308,7 @@
     {
      "kind": "mcq",
      "id": "m37",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 4",
      "text": "2NF means that:",
      "options": [
@@ -1344,7 +1338,7 @@
     {
      "kind": "mcq",
      "id": "m42",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 6",
      "text": "The functional dependency X → Y is full if:",
      "options": [
@@ -1387,7 +1381,7 @@
     {
      "kind": "mcq",
      "id": "m23",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 9",
      "text": "The result of a relational algebra expression is:",
      "options": [
@@ -1413,7 +1407,7 @@
     {
      "kind": "mcq",
      "id": "m25",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 11",
      "text": "Decomposition of the functional dependency BC → FD yields:",
      "options": [
@@ -1458,7 +1452,7 @@
     {
      "kind": "mcq",
      "id": "m49",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 14",
      "text": "1NF means that:",
      "options": [
@@ -1486,7 +1480,7 @@
     {
      "kind": "mcq",
      "id": "m26",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 16",
      "text": "Each SQL-DML command is translated into:",
      "options": [
@@ -1542,7 +1536,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 20",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -1555,7 +1549,7 @@
     {
      "kind": "mcq",
      "id": "m54",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 21",
      "text": "Natural-join can be expressed by cross product followed by selection.",
      "options": [
@@ -1599,7 +1593,7 @@
     {
      "kind": "mcq",
      "id": "m56",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 24",
      "text": "The Cartesian product of relations with cardinality n and m results in a relation with cardinality:",
      "options": [
@@ -1630,7 +1624,7 @@
     {
      "kind": "mcq",
      "id": "m1",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 26",
      "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
      "options": [
@@ -1658,7 +1652,7 @@
     {
      "kind": "mcq",
      "id": "m59",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 28",
      "text": "π (C and D) (R):",
      "options": [
@@ -1671,7 +1665,7 @@
     {
      "kind": "mcq",
      "id": "m60",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 29",
      "text": "The theta join of relations with degrees n and m gives a relation with degree:",
      "options": [
@@ -1731,7 +1725,7 @@
     {
      "kind": "mcq",
      "id": "m62",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 33",
      "text": "Expression trees corresponding to SQL queries are evaluated:",
      "options": [
@@ -1902,7 +1896,7 @@
     {
      "kind": "mcq",
      "id": "m80",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 7",
      "text": "Normalization in databases is the process of increasing redundancy to improve performance.",
      "options": [
@@ -1951,7 +1945,7 @@
     {
      "kind": "open",
      "id": "o17",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "The Library Management System (LMS) database keeps track of readers with some considerations. The system keeps track of the staff with a single point authentication system comprising login Id and password. Staff maintains the book catalog with its ISBN, book title, price, category (novel, general, story), edition, and author number.\nA publisher has a publisher Id, the year when the book was published, and the name of the publisher. Readers are registered with their user_id, email, name (first name, last name), phone number (multiple entries allowed), and communication address. The staff keeps track of readers. Readers can return or reserve books, stamped with an issue date and return date. If a book is not returned within the prescribed time period, it may have a due date too.\nConstruct an ER diagram for the Library System.",
      "steps": [
@@ -1977,7 +1971,7 @@
     {
      "kind": "open",
      "id": "o18",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "Consider the following ERDs. Draw a relational schema diagram specifying the foreign keys.",
      "steps": [
@@ -2198,7 +2192,7 @@
     {
      "kind": "open",
      "id": "o25",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Is the following relation in 1NF? Justify your answer and decompose if necessary.",
      "steps": [
@@ -2326,7 +2320,7 @@
     {
      "kind": "mcq",
      "id": "m98",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 1",
      "text": "The FD in which removal of some attributes does not affect the dependency is called full functional dependency.",
      "options": [
@@ -2352,7 +2346,7 @@
     {
      "kind": "mcq",
      "id": "m100",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 3",
      "text": "Duplicate columns are caused by bad designs for a relational database that may lead to erroneous results for certain JOIN operations.",
      "options": [
@@ -2365,7 +2359,7 @@
     {
      "kind": "mcq",
      "id": "m101",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 4",
      "text": "If R(A, B, C, D, E) is in at least 3NF and (A and B) is the primary key, then C, D → E is a true FD.",
      "options": [
@@ -2433,7 +2427,7 @@
     {
      "kind": "open",
      "id": "o38",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "A company database needs to store information about employees (identified by ssn, with salary and phone as attributes), departments (identified by dno, with dname and budget as attributes), and children of employees (with name and age as attributes). Employees work in departments. Each department is managed by an employee. A child must be identified uniquely by name when the parent (who is an employee; assume that only one parent works for the company) is known. We are not interested in information about a child once the parent leaves the company.\nDesign the database schema in normalized tables.",
      "steps": [
@@ -2559,7 +2553,7 @@
     {
      "kind": "open",
      "id": "o41",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "The table lists employees of the agency Instant Cover and their contracts to work at hotels. The primary key is (NIN, contractNo).\nThe table is susceptible to update anomalies. Provide examples of insertion, deletion, and modification anomalies.",
      "steps": [
@@ -2624,7 +2618,7 @@
     {
      "kind": "open",
      "id": "o42",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "The table lists employees of the agency Instant Cover and their contracts to work at hotels. The primary key is (NIN, contractNo).\nDescribe and illustrate the process of normalizing the table to 2NF.",
      "steps": [
@@ -3026,7 +3020,7 @@
     {
      "kind": "open",
      "id": "o26",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Define partial dependency. What are the types of joins in SQL?",
      "steps": [
@@ -3077,7 +3071,7 @@
     {
      "kind": "open",
      "id": "o27",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "A small racing league wants a database to keep track of teams, drivers, races and scores in the league. The league is run for teams, which are identified by their names. Each team has one or more drivers signed up, and each driver is registered with the league and has a unique league licence number. First and last names of the drivers should also be included. A driver may only participate for a single team throughout the season. Races are identified simply by the dates when they are run. For each race, the league also wants to store the venue where it took place. Drivers participate in races, and for each participating driver the database should store the total race time for that driver, and the league score they got from that race.\nConstruct an ER diagram for the racing league database.",
      "steps": [
@@ -3102,7 +3096,7 @@
     {
      "kind": "open",
      "id": "o28",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "Consider the following ERD that keeps track of a hospital. Draw a relational schema diagram specifying the foreign keys.",
      "steps": [
@@ -3266,7 +3260,7 @@
     {
      "kind": "open",
      "id": "o33",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Consider a small banking enterprise. The bank is divided into local branches, identified by unique branch codes. Accounts belong to a specific branch and are identified by account numbers, which are unique within that branch. An account can be shared by several clients.\nClients(ssNr, firstName, lastName, address, phoneNumber), key ssNr\nAccounts(branchCode, branchName, accountNr, balance, client_ssNr), key {branchCode, accountNr, client_ssNr}\n1. ssNr → firstName, lastName, address, phoneNumber\n2. branchCode → branchName\n3. branchCode, accountNr → balance\nIs this relation in 2NF? Justify your answer and decompose if necessary.",
      "steps": [
@@ -3319,7 +3313,7 @@
     {
      "kind": "mcq",
      "id": "m86",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q1 · 1",
      "text": "If every non-key attribute is functionally dependent on the primary key, then the relation will be in:",
      "options": [
@@ -3351,7 +3345,7 @@
     {
      "kind": "mcq",
      "id": "m87",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 3",
      "text": "Which of the following is known as a set of entities of the same type that share the same properties, or attributes?",
      "options": [
@@ -3381,7 +3375,7 @@
     {
      "kind": "mcq",
      "id": "m89",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 5",
      "text": "Which set should be associated with the weak entity set for the weak entity to be meaningful?",
      "options": [
@@ -3498,7 +3492,7 @@
     {
      "kind": "mcq",
      "id": "m94",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 11",
      "text": "Consider the entities Customer and Account, where each customer has one account and each account belongs to one customer. The minimum number of tables required is:",
      "options": [
@@ -3513,7 +3507,7 @@
     {
      "kind": "mcq",
      "id": "m95",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 12",
      "text": "____ indicates the maximum number of entities that can be involved in a relationship.",
      "options": [
@@ -3573,7 +3567,7 @@
     {
      "kind": "open",
      "id": "o34",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "The NHL has many teams. Each team has a name, a city, a coach, a captain, and a set of players. Each player belongs to only one team. Each player has a name, a position, a skill level, and a set of injury records, which have descriptions. A team captain is also a player. A game is played between two teams (referred to as host_team and guest_team) and has a date and a score.\nConstruct an ER diagram for the NHL database. It should contain unary (recursive) relationships, a weak entity, and the cardinality of each relationship.",
      "steps": [
@@ -3599,7 +3593,7 @@
     {
      "kind": "open",
      "id": "o35",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "Consider the following ERD. Draw a relational schema diagram specifying the foreign keys.",
      "steps": [
@@ -3629,7 +3623,7 @@
     {
      "kind": "open",
      "id": "o36",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "EMPLOYEE_ID and JOB_CODE form the key of this table. Is the relation in 2NF? Justify your answer and decompose if necessary.",
      "steps": [
@@ -3870,7 +3864,7 @@
     {
      "kind": "open",
      "id": "o2",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "written",
      "text": "Complete: Two relations are union compatible if ____",
      "steps": [
@@ -3901,7 +3895,7 @@
     {
      "kind": "open",
      "id": "o52",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: The FD X → ____ holds for R exactly when each of X → A1, …, X → An holds for R.",
      "steps": [
@@ -3915,7 +3909,7 @@
     {
      "kind": "open",
      "id": "o53",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: The FD X → Y is nontrivial if ____",
      "steps": [
@@ -4438,7 +4432,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q5 · 13",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -4451,7 +4445,7 @@
     {
      "kind": "mcq",
      "id": "m4",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "Q5 · 14",
      "text": "K is a superkey for a relation R if K functionally determines all other attributes of R.",
      "options": [
@@ -4503,7 +4497,7 @@
     {
      "kind": "open",
      "id": "o59",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "problem",
      "text": "Given R1 and R2, find R3 = R1 × R2.",
      "steps": [
@@ -4626,7 +4620,7 @@
     {
      "kind": "open",
      "id": "o61",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Given the relation instance below, infer the functional dependencies, return the keys and one of the superkeys. Is the relation in 2NF, and why?",
      "steps": [
@@ -4684,7 +4678,7 @@
     {
      "kind": "open",
      "id": "o62",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "problem",
      "text": "Given the relations Sells and Bars, find:\n1. σ (bar = “Joe’s”) (Sells)\n2. π (beer, price) (Sells)\n3. Sells ⋈ (Sells.bar = Bars.name) Bars",
      "steps": [
@@ -4875,7 +4869,7 @@
     {
      "kind": "open",
      "id": "o64",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "For the relation (A, B, C, D, E, F, G, H) with FDs {A → BD, B → C, E → FG, AE → …}, show the prime attributes, then convert to 2NF. (The last FD is cut in the source. H is the only attribute left, so it is taken as AE → H.)",
      "steps": [
@@ -5018,7 +5012,7 @@
     {
      "kind": "open",
      "id": "o2",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "written",
      "text": "Complete: Two relations are union compatible if ____",
      "steps": [
@@ -5049,7 +5043,7 @@
     {
      "kind": "open",
      "id": "o52",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: The FD X → ____ holds for R exactly when each of X → A1, …, X → An holds for R.",
      "steps": [
@@ -5063,7 +5057,7 @@
     {
      "kind": "open",
      "id": "o53",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "written",
      "text": "Complete: The FD X → Y is nontrivial if ____",
      "steps": [
@@ -5077,7 +5071,7 @@
     {
      "kind": "open",
      "id": "o11",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Put this relation in 2NF.\nEMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation). The primary key is {Ssn, Pnumber}.\nFD1: Ssn, Pnumber → Hours\nFD2: Ssn → Ename\nFD3: Pnumber → Pname, Plocation",
      "steps": [
@@ -5122,7 +5116,7 @@
     {
      "kind": "open",
      "id": "o10",
-     "lecture": "l6",
+     "lecture": "l4",
      "style": "problem",
      "text": "Put this relation in 3NF.\nEMP_DEPT(Ename, Ssn, Bdate, Address, Dnumber, Dname, Dmgr_ssn). The primary key is Ssn.\nSsn → Ename, Bdate, Address, Dnumber\nDnumber → Dname, Dmgr_ssn",
      "steps": [
@@ -5438,7 +5432,7 @@
     {
      "kind": "open",
      "id": "o67",
-     "lecture": "l4",
+     "lecture": "l3",
      "style": "problem",
      "text": "For R1 and R2, find R1 × R2, then R1 ⋈ (R1.B = R2.B) R2, then the natural join R1 ⋈ R2.",
      "steps": [
@@ -5606,7 +5600,7 @@
     {
      "kind": "mcq",
      "id": "m116",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 2",
      "text": "The attribute may be composed of several components (attributes).",
      "options": [
@@ -5619,7 +5613,7 @@
     {
      "kind": "mcq",
      "id": "m117",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 3",
      "text": "An entity has only one value for the attributes and cannot have multiple values.",
      "options": [
@@ -5632,7 +5626,7 @@
     {
      "kind": "mcq",
      "id": "m118",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q1 · 4",
      "text": "The entity may have no key attribute.",
      "options": [
@@ -5935,7 +5929,7 @@
     {
      "kind": "mcq",
      "id": "m140",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q2 · 16",
      "text": "The attribute that takes its value from the user:",
      "options": [
@@ -5949,7 +5943,7 @@
     {
      "kind": "mcq",
      "id": "m141",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q2 · 17",
      "text": "Specifies the maximum participation:",
      "options": [
@@ -5963,7 +5957,7 @@
     {
      "kind": "mcq",
      "id": "m142",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "Q2 · 18",
      "text": "Specifies the minimum participation:",
      "options": [
@@ -6005,7 +5999,7 @@
     {
      "kind": "open",
      "id": "o68",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "Draw an ER diagram for the HOSPITAL database.\nThe hospital is organized into DEPARTMENTs. Each department has a unique name, a unique number, and an EMPLOYEE (DOCTOR) who manages it. We keep track of the start date of the manager. A department may have several locations, and a number of rooms in each location.\nThe EMPLOYEE_TYPE relation determines the employee type (doctor, nurse, accountant, security, …).\nWe store each EMPLOYEE’s SSN, address, salary, sex, job, and birthdate. Each job has a unique name and a unique number. Each employee may work for many departments. We keep track of the direct supervisor of each employee.\nEach employee may have several DEPENDENTs. For each one we keep the name, sex, birthdate, and relationship to the employee.\nFor each PATIENT we store the SSN, address, sex, contact number, date admitted, and date discharged. Each patient has treatments (MEDICINE), with price, quantity and medicine code.",
      "steps": [
@@ -6376,7 +6370,7 @@
     {
      "kind": "open",
      "id": "o74",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "A medical clinic has several doctors. Each doctor can treat many patients, and each patient is assigned to only one doctor. A doctor has an Id, name, and specialization. A patient has an Id, name, and phone. A patient can book many appointments, and each appointment belongs to one patient. An appointment has an Id, date, and time. An appointment can include many medical tests, and a medical test can be included in many appointments. A medical test has an Id, name, and cost.\nDesign a database schema. State the primary key and foreign keys for each relation.",
      "steps": [
@@ -6639,7 +6633,7 @@
     {
      "kind": "open",
      "id": "o79",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "A salesperson may manage many other salespeople. A salesperson is managed by only one salesperson. A salesperson has an Id, name, and phone, and can be an agent for many customers. A customer has an Id, name, and address, and is managed by one salesperson. A customer can place many orders. An order can be placed by one customer. An order has an Id and date, and lists many inventory items. An inventory item has an Id, price, and description, and may be listed on many orders.\nDesign a database schema. State the primary key and foreign keys for each relation.",
      "steps": [
@@ -6905,7 +6899,7 @@
     {
      "kind": "open",
      "id": "o84",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "Design a database schema (PK and FK) to manage Books (title, publisher, year), Authors (name), and Members (name, address). Each borrow record must track the issue date, return date, and fine if overdue. Each book has one or more authors. A member can borrow multiple books.",
      "steps": [
@@ -6970,7 +6964,7 @@
     {
      "kind": "mcq",
      "id": "m177",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 1",
      "text": "The natural join of two relations with degrees n and m gives a relation with degree:",
      "options": [
@@ -6984,7 +6978,7 @@
     {
      "kind": "mcq",
      "id": "m178",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 2",
      "text": "Projection is a ____ operator.",
      "options": [
@@ -6997,7 +6991,7 @@
     {
      "kind": "mcq",
      "id": "m33",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 3",
      "text": "Selection on a relation R produces a new relation with a:",
      "options": [
@@ -7010,7 +7004,7 @@
     {
      "kind": "mcq",
      "id": "m23",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 4",
      "text": "The result of a relational algebra expression is:",
      "options": [
@@ -7344,7 +7338,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 28",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -7370,7 +7364,7 @@
     {
      "kind": "mcq",
      "id": "m198",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 30",
      "text": "The SELECT statement is not the same as the SELECT operation of relational algebra.",
      "options": [
@@ -7391,7 +7385,7 @@
     {
      "kind": "open",
      "id": "o87",
-     "lecture": "l3",
+     "lecture": "l5",
      "style": "problem",
      "text": "The IT department builds all their computers from components. Every computer consists of a computer box, a graphic card, one or more hard drives, etc. The finished computer is placed in a room, and gets a person responsible for this computer. Help the department by creating an ER or EER model for modelling computers and components.",
      "steps": [
@@ -7462,7 +7456,7 @@
     {
      "kind": "mcq",
      "id": "m202",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 4",
      "text": "An entity set that does not have sufficient attributes to form an identifier is a:",
      "options": [
@@ -7507,7 +7501,7 @@
     {
      "kind": "mcq",
      "id": "m205",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 7",
      "text": "A conceptual database design:",
      "options": [
@@ -7522,7 +7516,7 @@
     {
      "kind": "mcq",
      "id": "m206",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 8",
      "text": "The E-R model uses this symbol to represent a weak entity set:",
      "options": [
@@ -7640,7 +7634,7 @@
     {
      "kind": "mcq",
      "id": "m214",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 16",
      "text": "The attribute AGE is calculated from DATE_OF_BIRTH. The attribute AGE is:",
      "options": [
@@ -7655,7 +7649,7 @@
     {
      "kind": "mcq",
      "id": "m95",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 17",
      "text": "____ indicates the maximum number of entities that can be involved in a relationship.",
      "options": [
@@ -7760,7 +7754,7 @@
     {
      "kind": "mcq",
      "id": "m220",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 24",
      "text": "In an E-R diagram using Chen notation, attributes are represented by:",
      "options": [
@@ -7775,7 +7769,7 @@
     {
      "kind": "mcq",
      "id": "m87",
-     "lecture": "l3",
+     "lecture": "l5",
      "group": "No. 25",
      "text": "Which of the following is known as a set of entities of the same type that share the same properties, or attributes?",
      "options": [
@@ -8508,7 +8502,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 3",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -9147,7 +9141,7 @@
     {
      "kind": "mcq",
      "id": "m247",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 1",
      "text": "Projection does not remove duplicate tuples.",
      "options": [
@@ -9160,7 +9154,7 @@
     {
      "kind": "mcq",
      "id": "m248",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 2",
      "text": "ER diagrams directly represent functional dependencies.",
      "options": [
@@ -9186,7 +9180,7 @@
     {
      "kind": "mcq",
      "id": "m249",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 4",
      "text": "A relation is in First Normal Form (1NF) if:",
      "options": [
@@ -9201,7 +9195,7 @@
     {
      "kind": "mcq",
      "id": "m250",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 5",
      "text": "Which situation violates Second Normal Form (2NF)?",
      "options": [
@@ -9216,7 +9210,7 @@
     {
      "kind": "mcq",
      "id": "m251",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 6",
      "text": "A table has a composite primary key, but a non-key attribute depends on only part of the key. Which normal form is violated?",
      "options": [
@@ -9231,7 +9225,7 @@
     {
      "kind": "mcq",
      "id": "m252",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 7",
      "text": "A relation is in 2NF but not in 3NF. What is the most likely reason?",
      "options": [
@@ -9246,7 +9240,7 @@
     {
      "kind": "mcq",
      "id": "m253",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 8",
      "text": "Which situation MOST clearly indicates the need for normalization?",
      "options": [
@@ -9261,7 +9255,7 @@
     {
      "kind": "mcq",
      "id": "m254",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 9",
      "text": "Normalization mainly improves:",
      "options": [
@@ -9276,7 +9270,7 @@
     {
      "kind": "mcq",
      "id": "m255",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 10",
      "text": "Which problem is mainly caused by data redundancy?",
      "options": [
@@ -9291,7 +9285,7 @@
     {
      "kind": "mcq",
      "id": "m256",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 11",
      "text": "Which of the following best describes a functional dependency X → Y?",
      "options": [
@@ -9306,7 +9300,7 @@
     {
      "kind": "mcq",
      "id": "m257",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 12",
      "text": "Which rule allows adding attributes to both sides of a dependency?",
      "options": [
@@ -9321,7 +9315,7 @@
     {
      "kind": "mcq",
      "id": "m258",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 13",
      "text": "Which of the following is NOT an inference rule?",
      "options": [
@@ -9336,7 +9330,7 @@
     {
      "kind": "mcq",
      "id": "m259",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 14",
      "text": "Which of the following is a prime attribute?",
      "options": [
@@ -9351,7 +9345,7 @@
     {
      "kind": "mcq",
      "id": "m260",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 15",
      "text": "Which of the following is a non-prime attribute?",
      "options": [
@@ -9366,7 +9360,7 @@
     {
      "kind": "mcq",
      "id": "m261",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 16",
      "text": "A non-prime attribute is an attribute that:",
      "options": [
@@ -9381,7 +9375,7 @@
     {
      "kind": "mcq",
      "id": "m262",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 17",
      "text": "A candidate key must be:",
      "options": [
@@ -9426,7 +9420,7 @@
     {
      "kind": "mcq",
      "id": "m265",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 20",
      "text": "If relation R has 10 tuples and S has 20 tuples, R × S has:",
      "options": [
@@ -9441,7 +9435,7 @@
     {
      "kind": "mcq",
      "id": "m266",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 21",
      "text": "Cartesian product results in:",
      "options": [
@@ -9456,7 +9450,7 @@
     {
      "kind": "mcq",
      "id": "m267",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 22",
      "text": "Which operation changes cardinality but not degree?",
      "options": [
@@ -9471,7 +9465,7 @@
     {
      "kind": "mcq",
      "id": "m268",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 23",
      "text": "Which relational operation removes attributes?",
      "options": [
@@ -9486,7 +9480,7 @@
     {
      "kind": "mcq",
      "id": "m269",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 24",
      "text": "Which operation is NOT commutative?",
      "options": [
@@ -9501,7 +9495,7 @@
     {
      "kind": "mcq",
      "id": "m270",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 25",
      "text": "The difference operation (R − S) returns tuples:",
      "options": [
@@ -9689,7 +9683,7 @@
     {
      "kind": "mcq",
      "id": "m281",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 1",
      "text": "Two relations are union compatible if they must have a different number of attributes.",
      "options": [
@@ -9702,7 +9696,7 @@
     {
      "kind": "mcq",
      "id": "m282",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 2",
      "text": "The projection operation removes any duplicate tuples in the resulting relation.",
      "options": [
@@ -9715,7 +9709,7 @@
     {
      "kind": "mcq",
      "id": "m283",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 3",
      "text": "Projection is a commutative relational operation.",
      "options": [
@@ -9728,7 +9722,7 @@
     {
      "kind": "mcq",
      "id": "m284",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 4",
      "text": "Selection is a commutative relational operation.",
      "options": [
@@ -9741,7 +9735,7 @@
     {
      "kind": "mcq",
      "id": "m285",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 5",
      "text": "Theta-join can be expressed by cross product followed by selection.",
      "options": [
@@ -9754,7 +9748,7 @@
     {
      "kind": "mcq",
      "id": "m4",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 6",
      "text": "K is a superkey for a relation R if K functionally determines all other attributes of R.",
      "options": [
@@ -9767,7 +9761,7 @@
     {
      "kind": "mcq",
      "id": "m1",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 7",
      "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
      "options": [
@@ -9780,7 +9774,7 @@
     {
      "kind": "mcq",
      "id": "m286",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 8",
      "text": "Null values cannot help eliminate redundant storage or update anomalies.",
      "options": [
@@ -9793,7 +9787,7 @@
     {
      "kind": "mcq",
      "id": "m38",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 9",
      "text": "3NF means that:",
      "options": [
@@ -9807,7 +9801,7 @@
     {
      "kind": "mcq",
      "id": "m25",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 10",
      "text": "Decomposition of the functional dependency BC → FD yields:",
      "options": [
@@ -9821,7 +9815,7 @@
     {
      "kind": "mcq",
      "id": "m289",
-     "lecture": "l6",
+     "lecture": "l4",
      "group": "No. 11",
      "text": "The functional dependency X → Y is trivial if Y is:",
      "options": [
@@ -9835,7 +9829,7 @@
     {
      "kind": "mcq",
      "id": "m36",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 12",
      "text": "Given two relations R and S with 5 and 4 attributes, respectively. If R and S have 3 common attributes, then R ⋈ S has ____ attributes.",
      "options": [
@@ -9849,7 +9843,7 @@
     {
      "kind": "mcq",
      "id": "m291",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 13",
      "text": "____ are binary relational operators.",
      "options": [
@@ -9863,7 +9857,7 @@
     {
      "kind": "mcq",
      "id": "m292",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 14",
      "text": "SQL commands are compiled into:",
      "options": [
@@ -9877,7 +9871,7 @@
     {
      "kind": "mcq",
      "id": "m26",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 15",
      "text": "Each SQL-DML command is translated by the RDBMS into:",
      "options": [
@@ -9891,7 +9885,7 @@
     {
      "kind": "mcq",
      "id": "m294",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 16",
      "text": "____ represent leaf nodes of the expression tree.",
      "options": [
@@ -9905,7 +9899,7 @@
     {
      "kind": "mcq",
      "id": "m295",
-     "lecture": "l4",
+     "lecture": "l3",
      "group": "No. 17",
      "text": "____ represent internal nodes of the expression tree.",
      "options": [

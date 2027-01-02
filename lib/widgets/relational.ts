@@ -1,5 +1,5 @@
 /**
- * Relational algebra on one relation, as in databases lecture 4: SELECT (σ) with one or two
+ * Relational algebra on one relation, as in databases lecture 3: SELECT (σ) with one or two
  * comparisons joined by AND / OR, then PROJECT (π) with duplicate elimination. Comparisons
  * with NULL are unknown (three-valued logic) and σ keeps only tuples whose condition is true.
  * Pure and client-safe; the server wrapper also runs it at build time to check `expect`.
@@ -85,11 +85,14 @@ export const conditionText = (condition: Condition) =>
 export const projectsAll = (relation: Relation, projection: string[]) =>
   relation.attributes.every((a) => projection.includes(a.name));
 
+/** A constant in SQL: a quote inside the text is doubled ('Wayne''s World'). */
+const sqlLiteral = (value: Scalar) => (typeof value === "string" ? `'${value.replaceAll("'", "''")}'` : String(value));
+
 /** The equivalent SQL. π needs DISTINCT because SQL tables are multisets; keeping every attribute is SELECT *. */
 export function toSql(relation: Relation, condition: Condition | null, projection: string[]): string {
   const columns = projectsAll(relation, projection) ? "*" : `DISTINCT ${projection.join(", ")}`;
   const where = condition
-    ? ` WHERE ${condition.terms.map((c) => `${c.attr} ${SQL_OP[c.op]} ${literal(c.value)}`).join(` ${condition.connective} `)}`
+    ? ` WHERE ${condition.terms.map((c) => `${c.attr} ${SQL_OP[c.op]} ${sqlLiteral(c.value)}`).join(` ${condition.connective} `)}`
     : "";
   return `SELECT ${columns} FROM ${relation.name}${where};`;
 }

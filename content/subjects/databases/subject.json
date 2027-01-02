@@ -6,10 +6,10 @@
   "order": 3,
   "materialsDir": "DataBase",
   "level": "Fundamentals of Database Systems",
-  "tagline": "How data is modeled, stored, protected and queried, from ER diagrams to SQL and normalization.",
-  "taglineAr": "كيف تُنمذَج البيانات وتُخزَّن وتُحمى ويُستعلَم عنها، من مخططات الكيان والعلاقة (ER) إلى SQL والتطبيع.",
-  "description": "This course covers the fundamentals of database systems. It explains why databases replaced traditional file processing, how a DBMS is organized (data models, schemas and the three-schema architecture), and how the relational model represents data and enforces integrity. You will design databases with ER and EER diagrams, reason about queries with relational algebra, and refine designs with functional dependencies and normalization. The sections are hands-on: they teach SQL on Oracle's HR sample schema, from basic SELECT statements to functions, grouping and joins.",
-  "descriptionAr": "يغطي هذا المقرر أساسيات أنظمة قواعد البيانات. فهو يشرح لماذا حلّت قواعد البيانات محل المعالجة التقليدية للملفات، وكيف يُنظَّم نظام إدارة قواعد البيانات (DBMS) (نماذج البيانات، والمخططات، ومعمارية المستويات الثلاثة)، وكيف يمثّل النموذج العلائقي البيانات ويفرض سلامتها. ستصمم قواعد بيانات باستخدام مخططات ER و EER، وتستدل على الاستعلامات باستخدام الجبر العلائقي، وتحسّن التصاميم باستخدام الاعتمادات الوظيفية والتطبيع. أما السكاشن فعملية: تُدرِّس لغة SQL على مخطط HR النموذجي من Oracle، بدءًا من عبارات SELECT الأساسية وصولًا إلى الدوال والتجميع والربط (joins).",
+  "tagline": "How data is modeled, stored, protected and queried, from the relational model and SQL to normalization and ER diagrams.",
+  "taglineAr": "كيف تُنمذَج البيانات وتُخزَّن وتُحمى ويُستعلَم عنها، من النموذج العلائقي و SQL إلى التطبيع ومخططات الكيان والعلاقة (ER).",
+  "description": "This course covers the fundamentals of database systems. Its five lectures follow the course book chapter by chapter: what a DBMS does and why it replaced plain files, how the relational model represents data and enforces integrity, how queries are written in relational algebra and SQL, how designs are refined with functional dependencies and normal forms, and finally the dictionary of terms with entity-relationship (ER) models. The sections are hands-on: they teach SQL on Oracle's HR sample schema, from basic SELECT statements to functions, grouping and joins.",
+  "descriptionAr": "يغطي هذا المقرر أساسيات أنظمة قواعد البيانات. وتتبع محاضراته الخمس كتاب المقرر فصلًا بعد فصل: ما الذي يفعله نظام إدارة قواعد البيانات (DBMS) ولماذا حلّ محل الملفات العادية، وكيف يمثّل النموذج العلائقي البيانات ويفرض سلامتها، وكيف تُكتب الاستعلامات بالجبر العلائقي و SQL، وكيف تُحسَّن التصاميم بالاعتمادات الوظيفية والصيغ العادية، وأخيرًا قاموس المصطلحات مع نماذج الكيان والعلاقة (ER). أما السكاشن فعملية: تُدرِّس لغة SQL على مخطط HR النموذجي من Oracle، بدءًا من عبارات SELECT الأساسية وصولًا إلى الدوال والتجميع والربط (joins).",
   "objectives": [
     "Understand the basic concepts of database systems, their purpose, and the architecture of a DBMS.",
     "Learn the main data models, focusing on the relational model, its advantages and its limitations.",
@@ -25,14 +25,12 @@
     "تطبيق تقنيات التطبيع لتصميم مخططات علائقية فعّالة خالية من التكرار."
   ],
   "topics": [
-    "Databases and database users",
-    "Concepts and three-schema architecture",
+    "Database systems and the DBMS",
     "The relational data model",
     "SQL CREATE TABLE and constraints",
-    "Entity–Relationship modeling",
-    "Relational algebra",
-    "Enhanced ER modeling",
-    "Functional dependencies and normalization",
+    "Relational algebra and SQL queries",
+    "Functional dependencies and normal forms",
+    "Dictionary and ER models",
     "SQL SELECT, WHERE and ORDER BY",
     "Single-row and group functions",
     "Joins"
@@ -51,11 +49,6 @@
         { "title": "Ch 5 · Dictionary", "pages": "118–124" },
         { "title": "Appendix · Entity–Relationship Models", "pages": "125–155" }
       ]
-    },
-    {
-      "id": "elmasri",
-      "title": "Fundamentals of Database Systems",
-      "author": "Ramez Elmasri & Shamkant B. Navathe, Pearson"
     },
     {
       "id": "oracle-sql",

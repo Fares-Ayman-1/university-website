@@ -5,15 +5,15 @@
 
 export type Accounts = { A: number; B: number };
 
-/** The page's example: funds_transfer.sql moves 500 from A to B. Both walkthrough text and scenes use these. */
+/** The page's funds transfer: 100 from account A to account B. Walkthrough text and scenes both use these. */
 export const START: Accounts = { A: 2000, B: 1000 };
-export const AMOUNT = 500;
+export const AMOUNT = 100;
 
-/** The transfer in funds_transfer.sql: A pays B `amount`, optionally crashing between the two UPDATEs. */
+/** The transfer: A pays B `amount`, optionally crashing between the debit and the credit. */
 export function transfer(start: Accounts, amount: number, crashAfterDebit = false) {
   const afterDebit = { ...start, A: start.A - amount };
   if (crashAfterDebit) {
-    // Before COMMIT nothing is durable: recovery undoes the debit from the log.
+    // Not committed, so recovery rolls the debit back from the log.
     return { afterDebit, beforeRecovery: afterDebit, final: { ...start }, committed: false };
   }
   const final = { ...afterDebit, B: afterDebit.B + amount };

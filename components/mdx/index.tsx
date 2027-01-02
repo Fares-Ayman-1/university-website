@@ -8,6 +8,7 @@ import { Quiz } from "./Quiz";
 import { SlideFigure } from "./SlideFigure";
 import { Tree } from "./Tree";
 import { WeightedGraph } from "./WeightedGraph";
+import { ErDiagram } from "./ErDiagram";
 import { AgentLoop } from "./AgentLoop";
 import { Ar, ArInline } from "./Arabic";
 import { ConvolutionStepper } from "@/components/widgets/ConvolutionStepper";
@@ -42,6 +43,7 @@ export function createMdxComponents(context: Context): MDXComponents {
     Quiz,
     Tree,
     WeightedGraph,
+    ErDiagram,
     AgentLoop,
     Ar,
     ArInline,

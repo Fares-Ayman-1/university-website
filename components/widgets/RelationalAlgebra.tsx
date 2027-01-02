@@ -1,4 +1,4 @@
-import { EMPLOYEE } from "@/lib/widgets/datasets/company";
+import { MOVIES, STUDENTS } from "@/lib/widgets/datasets/course-book";
 import { checkExpect, parseAttributeList, parseCondition, type Relation } from "@/lib/widgets/relational";
 import { WidgetShell } from "./WidgetShell";
 import { bi } from "./types";
@@ -6,21 +6,22 @@ import { RelationalAlgebraPlayer } from "./players";
 
 
 const DATASETS: Record<string, Relation> = {
-  "company-employee": EMPLOYEE,
+  movies: MOVIES,
+  students: STUDENTS,
 };
 
 /**
- * <RelationalAlgebra dataset="company-employee" select="DNO = 5" project="FNAME, LNAME, SALARY"
- *   expect="σ DNO = 4 => FNAME: Alicia, Jennifer, Ahmad; π SEX, SALARY => 7" />
+ * <RelationalAlgebra dataset="movies" select="length >= 100" project="title, year"
+ *   expect="σ length >= 100 => title: Star Wars, Galaxy Quest; π title, year, length => 3" />
  *
  * Builds π_project(σ_select(R)) and plays it in two stages. `select` is one comparison or two
- * joined by AND / OR ("DNO = 4 AND SALARY >= 25000"; omit it for no condition). `project`
+ * joined by AND / OR ("length >= 100 AND studioName = 'Fox'"; omit it for no condition). `project`
  * lists attributes in the relation's schema order (omit it to keep them all).
  *
  * `expect`, copied from the page, makes the build fail if the engine disagrees with it:
  * clauses separated by ";", each `[σ <condition>] [π <attributes>] => <outcome>`, where the
- * outcome is a tuple count ("=> 7") or the result's values of one attribute, in any order
- * ("=> FNAME: Alicia, Jennifer, Ahmad"). Full grammar: checkExpect in lib/widgets/relational.ts.
+ * outcome is a tuple count ("=> 3") or the result's values of one attribute, in any order
+ * ("=> title: Star Wars, Galaxy Quest"). Full grammar: checkExpect in lib/widgets/relational.ts.
  */
 export function RelationalAlgebra({
   dataset,

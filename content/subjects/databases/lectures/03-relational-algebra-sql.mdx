@@ -1,0 +1,828 @@
+---
+number: 3
+title: "Querying Relational Data Using SQL-DML: An Algebraic Query Language"
+titleAr: "الاستعلام من البيانات العلائقية باستخدام SQL-DML: لغة استعلام جبرية"
+summary: Relational algebra, one operation at a time (projection, selection, Cartesian product, joins and set operations), how operations combine into expression trees, and how the same queries are written in SQL with SELECT-FROM-WHERE, nested queries and views.
+summaryAr: "الجبر العلائقي (relational algebra) عملية بعد أخرى (الإسقاط والاختيار والضرب الديكارتي وعمليات الربط وعمليات المجموعات)، وكيف تجتمع العمليات في أشجار تعبيرات، وكيف تُكتب الاستعلامات نفسها في SQL باستخدام SELECT-FROM-WHERE والاستعلامات المتداخلة والعروض (views)."
+topics: [Relational algebra, Projection, Selection, Cartesian product, Natural join, Theta-join, Outer joins, Set operations, Expression trees, SELECT-FROM-WHERE, Nested queries, Views]
+duration: 70 min study
+sources: []
+bookRefs:
+  - book: db-book
+    chapter: "Ch 3 · Querying Relational Data Using SQL-DML: An Algebraic Query Language"
+    pages: "65–90"
+---
+
+<Objectives>
+
+- Explain what an **algebra** is and what the operands of **relational algebra** are.
+  <Ar>شرح ما هو **الجبر (algebra)** وما هي معاملات **الجبر العلائقي (relational algebra)**.</Ar>
+- Apply **projection** (π) and **selection** (σ) to a relation instance.
+  <Ar>تطبيق **الإسقاط (projection)** (π) و**الاختيار (selection)** (σ) على نسخة علاقة.</Ar>
+- Compute a **Cartesian product**, a **natural join**, a **theta-join** and the **outer joins**.
+  <Ar>حساب **الضرب الديكارتي (Cartesian product)** و**الربط الطبيعي (natural join)** و**ربط ثيتا (theta-join)** و**عمليات الربط الخارجي (outer joins)**.</Ar>
+- Apply **union**, **intersection** and **difference**, and say when they are allowed.
+  <Ar>تطبيق **الاتحاد (union)** و**التقاطع (intersection)** و**الفرق (difference)**، وبيان متى يُسمح بها.</Ar>
+- Draw the **expression tree** of a query, and rewrite a query in an equivalent form.
+  <Ar>رسم **شجرة التعبير (expression tree)** لاستعلام، وإعادة كتابته بصيغة مكافئة.</Ar>
+- Write **SELECT-FROM-WHERE** queries and **views**, and give the algebra behind them.
+  <Ar>كتابة استعلامات **SELECT-FROM-WHERE** و**العروض (views)**، وذكر الجبر المقابل لها.</Ar>
+
+</Objectives>
+
+## Relational algebra
+
+<Ar>الجبر العلائقي</Ar>
+
+A data model isn't just structure: it also needs a way to query and modify the data. **Relational algebra** consists of simple but powerful ways to construct new relations from given ones.
+
+<Ar>نموذج البيانات ليس بنية فقط، بل يحتاج أيضًا إلى طريقة للاستعلام عن البيانات وتعديلها. ويتكون **الجبر العلائقي** من طرق بسيطة لكنها قوية لبناء علاقات جديدة من علاقات معطاة.</Ar>
+
+SQL-DML has relational algebra at its center. When a DBMS processes a SQL query, the first thing it does is **translate it into relational algebra**.
+
+<Ar>الجبر العلائقي في قلب SQL-DML، وأول ما يفعله نظام إدارة قواعد البيانات عند معالجة استعلام SQL هو **ترجمته إلى الجبر العلائقي**.</Ar>
+
+<Definition term="Algebra" termAr="الجبر">
+  Operators and atomic operands. Expressions are built by applying operators to atomic operands or to other expressions. In relational algebra the atomic operands are <strong>variables that stand for relations</strong> and <strong>constants, which are finite relations</strong>.
+
+  <Ar>مؤثرات (operators) ومعاملات ذرية (atomic operands)، وتُبنى التعبيرات بتطبيق المؤثرات على المعاملات الذرية أو على تعبيرات أخرى. والمعاملات الذرية في الجبر العلائقي هي <strong>متغيرات تمثل علاقات</strong> و<strong>ثوابت هي علاقات منتهية</strong>.</Ar>
+</Definition>
+
+The result of a relational expression is **also a relation**, so it can be the input of another operation. We generally call such an expression a **query**.
+
+<Ar>نتيجة التعبير العلائقي **علاقة أيضًا**، ولذلك يمكن أن تكون مدخلًا لعملية أخرى. ونسمّي هذا التعبير عمومًا **استعلامًا (query)**.</Ar>
+
+| | Operations <Ar>العمليات</Ar> | Operands <Ar>المعاملات</Ar> |
+|---|---|---|
+| **From set theory** <Ar>**من نظرية المجموعات**</Ar> | Union, intersection, difference, Cartesian product <Ar>الاتحاد والتقاطع والفرق والضرب الديكارتي</Ar> | Binary: two relations <Ar>ثنائية: علاقتان</Ar> |
+| **For relational databases** <Ar>**لقواعد البيانات العلائقية**</Ar> | Select, project <Ar>الاختيار والإسقاط</Ar> | Unary: one relation <Ar>أحادية: علاقة واحدة</Ar> |
+| **For relational databases** <Ar>**لقواعد البيانات العلائقية**</Ar> | Join <Ar>الربط</Ar> | Binary: two relations <Ar>ثنائية: علاقتان</Ar> |
+
+## Unary operations
+
+<Ar>العمليات الأحادية</Ar>
+
+The examples use this instance of `Movies`:
+
+<Ar>تستخدم الأمثلة هذه النسخة من `Movies`:</Ar>
+
+{/* data-table */}
+
+| title <Ar>العنوان</Ar> | year <Ar>السنة</Ar> | length <Ar>المدة</Ar> | genre <Ar>النوع</Ar> | studioName <Ar>الاستوديو</Ar> | producerC# <Ar>رقم المنتج</Ar> |
+|---|---|---|---|---|---|
+| Star Wars | 1977 | 124 | sciFi | Fox | 12345 |
+| Galaxy Quest | 1999 | 104 | comedy | DreamWorks | 67890 |
+| Wayne's World | 1992 | 95 | comedy | Paramount | 99999 |
+
+### Projection (π)
+
+<Ar>الإسقاط (π)</Ar>
+
+<Definition term="Projection" termAr="الإسقاط">
+  <strong>Chooses columns.</strong> It produces from R a new relation that has only the listed attributes, in the order listed: a vertical partitioning of R. It <strong>removes any duplicate tuples</strong> from the result.
+
+  <Ar><strong>يختار الأعمدة.</strong> ينتج من R علاقة جديدة تحتوي على السمات المذكورة فقط وبالترتيب المذكور، أي تقسيمًا رأسيًا للعلاقة R، و<strong>يحذف الصفوف المكررة</strong> من النتيجة.</Ar>
+</Definition>
+
+$$
+\pi_{title,\,year,\,length}(Movies)
+$$
+
+{/* data-table */}
+
+| title <Ar>العنوان</Ar> | year <Ar>السنة</Ar> | length <Ar>المدة</Ar> |
+|---|---|---|
+| Star Wars | 1977 | 124 |
+| Galaxy Quest | 1999 | 104 |
+| Wayne's World | 1992 | 95 |
+
+Projection is **not commutative**. Two projections collapse into the outer one only if the inner list contains the outer list's attributes:
+
+<Ar>الإسقاط **غير تبديلي (not commutative)**. ولا يُختصر إسقاطان إلى الإسقاط الخارجي إلا إذا احتوت القائمة الداخلية على سمات القائمة الخارجية:</Ar>
+
+$$
+\pi_{L_1}(\pi_{L_2}(R)) = \pi_{L_1}(R) \quad \text{if } L_1 \subseteq L_2
+$$
+
+### Selection (σ)
+
+<Ar>الاختيار (σ)</Ar>
+
+<Definition term="Selection" termAr="الاختيار">
+  <strong>Chooses rows.</strong> It produces a new relation with the subset of R's tuples that satisfy a boolean condition C on the attributes of R. The schema stays the same as R's.
+
+  <Ar><strong>يختار الصفوف.</strong> ينتج علاقة جديدة تحتوي على المجموعة الجزئية من صفوف R التي تحقق شرطًا منطقيًا C على سمات R، ويبقى المخطط كمخطط R.</Ar>
+</Definition>
+
+| Expression <Ar>التعبير</Ar> | Result <Ar>النتيجة</Ar> |
+|---|---|
+| $\sigma_{length \ge 100}(Movies)$ | Star Wars, Galaxy Quest <Ar>صفّان</Ar> |
+| $\sigma_{length \ge 100 \text{ AND } studioName = \text{'Fox'}}(Movies)$ | Star Wars <Ar>صف واحد</Ar> |
+
+Selection **is commutative**, and a cascade of selections equals a single one with all the conditions joined by AND:
+
+<Ar>الاختيار **تبديلي (commutative)**، وسلسلة من عمليات الاختيار تساوي اختيارًا واحدًا تُجمع فيه كل الشروط باستخدام AND:</Ar>
+
+$$
+\sigma_{c_1}(\sigma_{c_2}(R)) = \sigma_{c_2}(\sigma_{c_1}(R)) = \sigma_{c_1 \text{ AND } c_2}(R)
+$$
+
+Build your own σ and π on `Movies`. (The column `producerC#` is written `producerC` here.)
+
+<Ar>كوّن σ و π بنفسك على `Movies`. (كُتب العمود `producerC#` هنا `producerC`.)</Ar>
+
+<RelationalAlgebra
+  dataset="movies"
+  select="length >= 100"
+  project="title, year"
+  expect="σ length >= 100 => title: Star Wars, Galaxy Quest; σ length >= 100 AND studioName = 'Fox' => title: Star Wars; π title, year, length => 3"
+  caption="Select the movies of at least 100 minutes, then project title and year."
+  captionAr="اختر الأفلام التي لا تقل مدتها عن 100 دقيقة، ثم أسقط العنوان والسنة."
+/>
+
+## Binary operations
+
+<Ar>العمليات الثنائية</Ar>
+
+### Cartesian product (×)
+
+<Ar>الضرب الديكارتي (×)</Ar>
+
+$R \times S$ has one tuple for **each combination** of a tuple from R and a tuple from S. If R has $n$ attributes and $n_R$ tuples, and S has $m$ attributes and $n_S$ tuples, the product has degree $n + m$ and $n_R \times n_S$ tuples. An attribute that appears in both is written `R.B` and `S.B`.
+
+<Ar>في $R \times S$ صف واحد **لكل توليفة** من صف من R وصف من S. إذا كان لـ R عدد $n$ من السمات و $n_R$ من الصفوف، ولـ S عدد $m$ من السمات و $n_S$ من الصفوف، فدرجة الناتج $n + m$ وعدد صفوفه $n_R \times n_S$. وتُكتب السمة الموجودة في كلتيهما `R.B` و`S.B`.</Ar>
+
+<Grid cols={2}>
+<div>
+
+**R**
+
+{/* data-table */}
+
+| A | B |
+|---|---|
+| 1 | 2 |
+| 3 | 4 |
+
+</div>
+<div>
+
+**S**
+
+{/* data-table */}
+
+| B | C | D |
+|---|---|---|
+| 2 | 5 | 6 |
+| 4 | 7 | 8 |
+| 9 | 10 | 11 |
+
+</div>
+</Grid>
+
+$R \times S$ has degree 2 + 3 = 5 and 2 × 3 = 6 tuples:
+
+<Ar>درجة $R \times S$ هي 2 + 3 = 5، وعدد صفوفه 2 × 3 = 6:</Ar>
+
+{/* data-table */}
+
+| A | R.B | S.B | C | D |
+|---|---|---|---|---|
+| 1 | 2 | 2 | 5 | 6 |
+| 1 | 2 | 4 | 7 | 8 |
+| 1 | 2 | 9 | 10 | 11 |
+| 3 | 4 | 2 | 5 | 6 |
+| 3 | 4 | 4 | 7 | 8 |
+| 3 | 4 | 9 | 10 | 11 |
+
+The two relations don't have to be type compatible. The product becomes meaningful when other operations follow it.
+
+<Ar>لا يُشترط أن تكون العلاقتان متوافقتين في النوع (type compatible). ويصبح الضرب ذا معنى عندما تتبعه عمليات أخرى.</Ar>
+
+### Natural join (⋈)
+
+<Ar>الربط الطبيعي (⋈)</Ar>
+
+<Definition term="Natural join" termAr="الربط الطبيعي">
+  Pairs only the tuples of R and S that <strong>agree on every attribute common to both schemas</strong>. The common attributes appear once in the result.
+
+  <Ar>يقرن فقط صفوف R و S التي <strong>تتفق في كل السمات المشتركة بين المخططين</strong>، وتظهر السمات المشتركة مرة واحدة في النتيجة.</Ar>
+</Definition>
+
+For R and S above, the only common attribute is B, so $R \bowtie S$ is:
+
+<Ar>السمة المشتركة الوحيدة بين R و S أعلاه هي B، فيكون $R \bowtie S$:</Ar>
+
+{/* data-table */}
+
+| A | B | C | D |
+|---|---|---|---|
+| 1 | 2 | 5 | 6 |
+| 3 | 4 | 7 | 8 |
+
+**Two common attributes.** U and V share B *and* C, so tuples must agree on both:
+
+<Ar>**سمتان مشتركتان.** تشترك U و V في B *و* C، فيجب أن تتفق الصفوف فيهما معًا:</Ar>
+
+<Grid cols={2}>
+<div>
+
+**U**
+
+{/* data-table */}
+
+| A | B | C |
+|---|---|---|
+| 1 | 2 | 3 |
+| 6 | 7 | 8 |
+| 9 | 7 | 8 |
+
+</div>
+<div>
+
+**V**
+
+{/* data-table */}
+
+| B | C | D |
+|---|---|---|
+| 2 | 3 | 4 |
+| 2 | 3 | 5 |
+| 7 | 8 | 10 |
+
+</div>
+</Grid>
+
+$U \bowtie V$: the first tuple of U joins with the first two of V, and the second and third tuples of U join with the third of V.
+
+<Ar>في $U \bowtie V$ يرتبط الصف الأول من U بأول صفين من V، ويرتبط الصفان الثاني والثالث من U بالصف الثالث من V.</Ar>
+
+{/* data-table */}
+
+| A | B | C | D |
+|---|---|---|---|
+| 1 | 2 | 3 | 4 |
+| 1 | 2 | 3 | 5 |
+| 6 | 7 | 8 | 10 |
+| 9 | 7 | 8 | 10 |
+
+### Theta-join
+
+<Ar>ربط ثيتا</Ar>
+
+A **theta-join** $R \bowtie_C S$ pairs tuples on any condition C, not just equality of shared attributes. To compute it: (1) take the product of R and S, (2) select the tuples that satisfy C.
+
+<Ar>يقرن **ربط ثيتا (theta-join)** $R \bowtie_C S$ الصفوف وفق أي شرط C، لا مجرد تساوي السمات المشتركة. ولحسابه: (1) احسب ناتج ضرب R و S، (2) اختر الصفوف التي تحقق C.</Ar>
+
+**Example.** $U \bowtie_{A<D} V$. Of the nine pairs, A = 1 is less than every D, while A = 6 and A = 9 are less than only D = 10:
+
+<Ar>**مثال.** $U \bowtie_{A<D} V$. من بين الأزواج التسعة: القيمة A = 1 أصغر من كل قيم D، أما A = 6 و A = 9 فأصغر من D = 10 فقط:</Ar>
+
+{/* data-table */}
+
+| A | U.B | U.C | V.B | V.C | D |
+|---|---|---|---|---|---|
+| 1 | 2 | 3 | 2 | 3 | 4 |
+| 1 | 2 | 3 | 2 | 3 | 5 |
+| 1 | 2 | 3 | 7 | 8 | 10 |
+| 6 | 7 | 8 | 7 | 8 | 10 |
+| 9 | 7 | 8 | 7 | 8 | 10 |
+
+Unlike a natural join, a theta-join keeps **both copies** of B and C. With the condition $A < D \text{ AND } U.B \ne V.B$, only the third tuple, (1, 2, 3, 7, 8, 10), remains.
+
+<Ar>على عكس الربط الطبيعي، يحتفظ ربط ثيتا **بنسختين** من B و C. ومع الشرط $A < D \text{ AND } U.B \ne V.B$ لا يبقى إلا الصف الثالث (1, 2, 3, 7, 8, 10).</Ar>
+
+### Inner and outer joins
+
+<Ar>الربط الداخلي والخارجي</Ar>
+
+The joins so far are **inner joins**: tuples without a match are eliminated, and so are tuples with NULL in the join attributes. An **outer join** keeps them and pads the missing attributes with NULL.
+
+<Ar>كل عمليات الربط السابقة **ربط داخلي (inner join)**: تُحذف الصفوف التي لا مقابل لها، وكذلك الصفوف التي تحتوي على NULL في سمات الربط. أما **الربط الخارجي (outer join)** فيحتفظ بها ويملأ السمات الناقصة بالقيمة NULL.</Ar>
+
+| Join <Ar>الربط</Ar> | Keeps every tuple of <Ar>يحتفظ بكل صفوف</Ar> | Our example, R and S above <Ar>مثالنا: R و S أعلاه</Ar> |
+|---|---|---|
+| **Left outer** <Ar>**الخارجي الأيسر**</Ar> | The left relation, R <Ar>العلاقة اليسرى R</Ar> | Same as the natural join: both R tuples have a match <Ar>مثل الربط الطبيعي: لكل من صفّي R مقابل</Ar> |
+| **Right outer** <Ar>**الخارجي الأيمن**</Ar> | The right relation, S <Ar>العلاقة اليمنى S</Ar> | Adds (NULL, 9, 10, 11) <Ar>يضيف (NULL, 9, 10, 11)</Ar> |
+| **Full outer** <Ar>**الخارجي الكامل**</Ar> | Both <Ar>كلتا العلاقتين</Ar> | Adds (NULL, 9, 10, 11) <Ar>يضيف (NULL, 9, 10, 11)</Ar> |
+
+<Callout type="note" title="Three groups of operations" titleAr="ثلاث مجموعات من العمليات">
+  Some operations <strong>remove parts</strong> of a relation (selection removes rows, projection removes columns). Others <strong>combine tuples</strong> of two relations (the product pairs all of them, joins pair them selectively). <strong>Renaming</strong> changes only the schema: the names of the attributes or of the relation.
+
+  <Ar>بعض العمليات <strong>تحذف أجزاءً</strong> من العلاقة (الاختيار يحذف صفوفًا والإسقاط يحذف أعمدة)، وبعضها <strong>يجمع صفوف</strong> علاقتين (الضرب يقرنها كلها، والربط يقرنها انتقائيًا). أما <strong>إعادة التسمية (renaming)</strong> فلا تغيّر إلا المخطط: أسماء السمات أو اسم العلاقة.</Ar>
+</Callout>
+
+## Set operations
+
+<Ar>عمليات المجموعات</Ar>
+
+Union, intersection and difference need two conditions:
+
+<Ar>يحتاج الاتحاد والتقاطع والفرق إلى شرطين:</Ar>
+
+1. R and S have **identical sets of attributes**, with the same type (domain) for each.
+   <Ar>أن يكون لـ R و S **مجموعتا سمات متطابقتان**، وبالنوع (النطاق) نفسه لكل سمة.</Ar>
+2. Their columns are put in the **same order** before the operation.
+   <Ar>أن تُرتَّب أعمدتهما **بالترتيب نفسه** قبل العملية.</Ar>
+
+Two instances of `MovieStar`:
+
+<Ar>نسختان من `MovieStar`:</Ar>
+
+**I₁**
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | address <Ar>العنوان</Ar> | gender <Ar>الجنس</Ar> | birthdate <Ar>تاريخ الميلاد</Ar> |
+|---|---|---|---|
+| Carrie Fisher | 123 Maple St., Hollywood | F | 9/9/99 |
+| Mark Hamill | 456 Oak Rd., Brentwood | M | 8/8/88 |
+
+**I₂**
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | address <Ar>العنوان</Ar> | gender <Ar>الجنس</Ar> | birthdate <Ar>تاريخ الميلاد</Ar> |
+|---|---|---|---|
+| Carrie Fisher | 123 Maple St., Hollywood | F | 9/9/99 |
+| Harrison Ford | 789 Palm Dr., Beverly Hills | M | 7/7/77 |
+
+| Operation <Ar>العملية</Ar> | Tuples in the result <Ar>صفوف النتيجة</Ar> |
+|---|---|
+| $I_1 \cup I_2$ | Fisher, Hamill, Ford. Fisher appears only once. <Ar>ثلاثة صفوف، ويظهر صف Fisher مرة واحدة فقط.</Ar> |
+| $I_1 \cap I_2$ | Fisher: the only tuple in both instances <Ar>الصف الوحيد الموجود في النسختين</Ar> |
+| $I_1 - I_2$ | Hamill: in I₁ but not in I₂ <Ar>موجود في I₁ وغير موجود في I₂</Ar> |
+
+## Combining operations into queries
+
+<Ar>جمع العمليات في استعلامات</Ar>
+
+**"What are the titles and years of movies made by Fox that are at least 100 minutes long?"**
+
+<Ar>**«ما عناوين وسنوات الأفلام التي أنتجتها Fox ولا تقل مدتها عن 100 دقيقة؟»**</Ar>
+
+$$
+\pi_{title,\,year}(\sigma_{length \ge 100}(Movies) \cap \sigma_{studioName = \text{'Fox'}}(Movies))
+$$
+
+An **expression tree** shows the steps. The input relations are the **leaves** and the operations are the **internal nodes**. It is evaluated **bottom-up**, so an operation's arguments are ready when it needs them.
+
+<Ar>تُظهر **شجرة التعبير (expression tree)** الخطوات: العلاقات المدخلة هي **الأوراق (leaves)**، والعمليات هي **العقد الداخلية (internal nodes)**. وتُقيَّم **من الأسفل إلى الأعلى (bottom-up)** لتكون معطيات كل عملية جاهزة عند الحاجة إليها.</Ar>
+
+<ErDiagram
+  height={300}
+  nodes="p:attr:280,30:π title, year; i:attr:280,105:∩; s1:attr:150,185:σ length ≥ 100; s2:attr:410,185:σ studioName = 'Fox'; m1:entity:150,265:Movies; m2:entity:410,265:Movies"
+  links="p-i; i-s1; i-s2; s1-m1; s2-m2"
+  caption="Expression tree: boxes are input relations, ellipses are operations."
+  captionAr="شجرة التعبير: المستطيلات علاقات مدخلة، والأشكال البيضاوية عمليات."
+/>
+
+More than one expression often represents the same computation. Here the intersection can become a single selection with AND:
+
+<Ar>كثيرًا ما يمثل أكثر من تعبير العملية الحسابية نفسها. هنا يمكن أن يتحول التقاطع إلى اختيار واحد باستخدام AND:</Ar>
+
+$$
+\pi_{title,\,year}(\sigma_{length \ge 100 \text{ AND } studioName = \text{'Fox'}}(Movies))
+$$
+
+### Joins in terms of other operations
+
+<Ar>التعبير عن الربط بعمليات أخرى</Ar>
+
+- **Theta-join** = product, then selection: $R \bowtie_C S = \sigma_C(R \times S)$
+  <Ar>**ربط ثيتا** = ضرب ثم اختيار.</Ar>
+- **Natural join** = product, then selection of equal common attributes, then projection L that keeps one copy of each: $R \bowtie S = \pi_L(\sigma_C(R \times S))$
+  <Ar>**الربط الطبيعي** = ضرب، ثم اختيار تساوي السمات المشتركة، ثم إسقاط L يُبقي نسخة واحدة من كل منها.</Ar>
+
+For U and V above, the natural join is:
+
+<Ar>وللعلاقتين U و V أعلاه يكون الربط الطبيعي:</Ar>
+
+$$
+\pi_{A,\,U.B,\,U.C,\,D}(\sigma_{U.B = V.B \text{ AND } U.C = V.C}(U \times V))
+$$
+
+## Retrieval queries in SQL
+
+<Ar>استعلامات الاسترجاع في SQL</Ar>
+
+```sql title="basic form"
+SELECT <attribute list>   -- attributes to retrieve
+FROM   <table list>       -- relations needed
+WHERE  <condition>;       -- which tuples qualify
+```
+
+<Callout type="warning" title="SELECT isn't σ" titleAr="العبارة SELECT ليست σ">
+  The SQL <strong>SELECT clause</strong> does the <strong>projection</strong> (π). The <strong>WHERE clause</strong> holds the <strong>selection condition</strong> (σ).
+
+  <Ar>ينفّذ <strong>جزء SELECT</strong> في SQL <strong>الإسقاط (projection)</strong> (π)، ويحمل <strong>جزء WHERE</strong> <strong>شرط الاختيار (selection condition)</strong> (σ).</Ar>
+</Callout>
+
+### One relation
+
+<Ar>علاقة واحدة</Ar>
+
+Students younger than 18, from the `Students` instance of Lecture 2:
+
+<Ar>الطلاب الذين تقل أعمارهم عن 18 عامًا، من نسخة `Students` في المحاضرة 2:</Ar>
+
+```sql title="all fields, then two fields"
+SELECT * FROM Students S WHERE S.age < 18;
+
+SELECT S.name, S.login
+FROM   Students S
+WHERE  S.age < 18;
+```
+
+`*` keeps all the fields. In algebra the second query is $\pi_{name,\,login}(\sigma_{age < 18}(Students))$:
+
+<Ar>الرمز `*` يُبقي كل الحقول. والاستعلام الثاني في الجبر هو $\pi_{name,\,login}(\sigma_{age < 18}(Students))$:</Ar>
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | login <Ar>اسم الدخول</Ar> |
+|---|---|
+| Madayan | madayan@music |
+| Guldu | guldu@music |
+
+The **order matters**: if the unwanted fields were removed first, `age` would be gone and the condition couldn't be checked.
+
+<Ar>**الترتيب مهم**: لو حُذفت الحقول غير المطلوبة أولًا لاختفى `age` ولما أمكن التحقق من الشرط.</Ar>
+
+<RelationalAlgebra
+  dataset="students"
+  select="age < 18"
+  project="name, login"
+  expect="σ age < 18 => name: Madayan, Guldu; σ age < 18 π name, login => login: madayan@music, guldu@music"
+  title="The same query, step by step"
+  titleAr="الاستعلام نفسه خطوة بخطوة"
+  caption="Students from Lecture 2: σ keeps the rows with age < 18, then π keeps name and login."
+  captionAr="علاقة Students من المحاضرة 2: تُبقي σ الصفوف التي فيها age < 18، ثم تُبقي π السمتين name و login."
+/>
+
+### Several relations
+
+<Ar>عدة علاقات</Ar>
+
+The names of students who got an A, and the course in which they got it:
+
+<Ar>أسماء الطلاب الذين حصلوا على الدرجة A، والمقرر الذي حصلوا عليها فيه:</Ar>
+
+```sql title="a join in SQL"
+SELECT S.name, E.cid
+FROM   Students S, Enrolled E
+WHERE  S.sid = E.studid   -- join condition
+  AND  E.grade = 'A';     -- selection condition
+```
+
+On the instances of Lecture 2, this returns a single tuple: **(Smith, Topology112)**.
+
+<Ar>على نسخ المحاضرة 2 يعيد هذا الاستعلام صفًا واحدًا: **(Smith, Topology112)**.</Ar>
+
+In general, the three clauses mean product, then selection, then projection:
+
+<Ar>وبصورة عامة تعني الأجزاء الثلاثة ضربًا ثم اختيارًا ثم إسقاطًا:</Ar>
+
+$$
+\pi_{attributes}(\sigma_{conditions}(R_1 \times R_2 \times \dots \times R_n))
+$$
+
+<Callout type="warning" title="No WHERE clause" titleAr="غياب جزء WHERE">
+  Without WHERE there is no condition, so every tuple qualifies. With more than one relation in FROM, the result is their <strong>cross product</strong>: all possible combinations.
+
+  <Ar>دون WHERE لا يوجد شرط، فتتأهل كل الصفوف. وإذا كان في FROM أكثر من علاقة كانت النتيجة <strong>الضرب الديكارتي (cross product)</strong>: كل التوليفات الممكنة.</Ar>
+</Callout>
+
+### Nested queries
+
+<Ar>الاستعلامات المتداخلة</Ar>
+
+Some queries must first fetch values from the database and then use them in a comparison. A **nested query** is a complete select-from-where block inside another query, called the **outer query**. It can appear in the WHERE, FROM or SELECT clause, or in other clauses as needed.
+
+<Ar>تحتاج بعض الاستعلامات إلى جلب قيم من قاعدة البيانات أولًا ثم استخدامها في مقارنة. و**الاستعلام المتداخل (nested query)** كتلة select-from-where كاملة داخل استعلام آخر يُسمى **الاستعلام الخارجي (outer query)**. ويمكن أن يظهر في جزء WHERE أو FROM أو SELECT أو غيرها عند الحاجة.</Ar>
+
+```sql title="our example, on the book's tables"
+SELECT S.name
+FROM   Students S
+WHERE  S.sid = (SELECT E.studid
+                FROM   Enrolled E
+                WHERE  E.cid = 'Topology112');
+```
+
+The inner query returns 53650, so the outer one returns **Smith**. Comparing with `=` works here because only one student takes Topology112.
+
+<Ar>يعيد الاستعلام الداخلي 53650، فيعيد الخارجي **Smith**. والمقارنة بالرمز `=` صحيحة هنا لأن طالبًا واحدًا فقط يدرس Topology112.</Ar>
+
+## Views in SQL
+
+<Ar>العروض في SQL</Ar>
+
+A **view** is a single table derived from other tables, which can be base tables or previously defined views. Views matter in two situations:
+
+<Ar>**العرض (view)** جدول واحد مشتق من جداول أخرى، قد تكون جداول أساسية (base tables) أو عروضًا سبق تعريفها. وللعروض أهمية في حالتين:</Ar>
+
+1. **Frequent queries** that join more than one table.
+   <Ar>**الاستعلامات المتكررة** التي تربط أكثر من جدول.</Ar>
+2. **Security**: a view gives a group of users just what they may see. For example, students can see each other's name and age but not gpa, by accessing the view and not the `Students` table.
+   <Ar>**الأمان**: يعطي العرض مجموعةً من المستخدمين ما يُسمح لهم برؤيته فقط. مثلًا يرى الطلاب أسماء زملائهم وأعمارهم دون المعدل، بالوصول إلى العرض لا إلى جدول `Students`.</Ar>
+
+```sql title="good_students.sql"
+CREATE VIEW GoodStudents (sid, gpa)
+AS SELECT S.sid, S.gpa
+   FROM   Students S
+   WHERE  S.gpa > 3.0;
+```
+
+<Callout type="note" title="Keep the key in the view" titleAr="احتفظ بالمفتاح في العرض">
+  If the view used <code>S.name</code> instead of <code>S.sid</code>, several rows of the table could correspond to a single row of the view. A command that affects that row would then affect all of them.
+
+  <Ar>لو استخدم العرض <code>S.name</code> بدلًا من <code>S.sid</code> لأمكن أن تقابل عدة صفوف من الجدول صفًا واحدًا من العرض، وعندها يؤثر أي أمر على ذلك الصف فيها كلها.</Ar>
+</Callout>
+
+**A view over two tables.** `Clubs(cname, jyear, sname)` says which student has been a member of which club, and since when:
+
+<Ar>**عرض على جدولين.** تبيّن العلاقة `Clubs(cname, jyear, sname)` أي طالب عضو في أي نادٍ، ومنذ متى:</Ar>
+
+{/* data-table */}
+
+| cname <Ar>اسم النادي</Ar> | jyear <Ar>سنة الانضمام</Ar> | sname <Ar>اسم الطالب</Ar> |
+|---|---|---|
+| Sailing | 1996 | Dave |
+| Hiking | 1997 | Smith |
+| Rowing | 1998 | Smith |
+
+```sql title="active_students.sql"
+CREATE VIEW ActiveStudents (name, login, club, since)
+AS SELECT S.name, S.login, C.cname, C.jyear
+   FROM   Students S, Clubs C
+   WHERE  S.name = C.sname AND S.gpa > 3;
+```
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | login <Ar>اسم الدخول</Ar> | club <Ar>النادي</Ar> | since <Ar>منذ</Ar> |
+|---|---|---|---|
+| Dave | dave@cs | Sailing | 1996 |
+| Smith | smith@ee | Hiking | 1997 |
+| Smith | smith@ee | Rowing | 1998 |
+| Smith | smith@math | Hiking | 1997 |
+| Smith | smith@math | Rowing | 1998 |
+
+Both students called Smith appear with both clubs, because `Clubs` stores a **name**, and a name isn't a key of `Students`.
+
+<Ar>يظهر الطالبان اللذان اسمهما Smith مع الناديين كليهما، لأن `Clubs` تخزّن **الاسم**، والاسم ليس مفتاحًا للعلاقة `Students`.</Ar>
+
+## Overview
+
+<Ar>نظرة عامة</Ar>
+
+- Relational algebra is a **set-based** mathematical query language: each operator takes one or more relations and gives a relation.
+  <Ar>الجبر العلائقي لغة استعلام رياضية **قائمة على المجموعات**: يأخذ كل مؤثر علاقة أو أكثر ويعطي علاقة.</Ar>
+- It has a **minimal set of operators** that combine into complex queries.
+  <Ar>له **مجموعة أصغرية (minimal) من المؤثرات** تجتمع لتكوين استعلامات معقدة.</Ar>
+- The **meaning of SQL** is defined in terms of it. SQL queries are translated to it, and databases implement its operators to execute them.
+  <Ar>يُعرَّف **معنى SQL** بدلالته؛ فاستعلامات SQL تُترجم إليه، وتطبّق قواعد البيانات مؤثراته لتنفيذها.</Ar>
+- The mathematical definition of database design (**normalization**, Lecture 4) uses it.
+  <Ar>يستخدمه التعريف الرياضي لتصميم قواعد البيانات (**التطبيع normalization**، المحاضرة 4).</Ar>
+
+## Book notes
+
+<Ar>ملاحظات على الكتاب</Ar>
+
+<Callout type="note" title="Small slips in the printed chapter" titleAr="أخطاء صغيرة في الفصل المطبوع">
+  On p. 80 the theta-join of U and V is written with the condition <code>A &lt; B</code>; Examples 3.6 and 3.7 use <code>A &lt; D</code>. Example 3.11, on nested queries, is empty on p. 85, so the nested query above is ours. Two figures are numbered 3.6.
+
+  <Ar>في صفحة 80 كُتب ربط ثيتا للعلاقتين U و V بالشرط <code>A &lt; B</code>، بينما يستخدم المثالان 3.6 و 3.7 الشرط <code>A &lt; D</code>. والمثال 3.11 عن الاستعلامات المتداخلة فارغ في صفحة 85، ولذلك فالاستعلام المتداخل أعلاه من وضعنا. ويحمل شكلان الرقم 3.6.</Ar>
+</Callout>
+
+<Takeaways>
+
+- **π** chooses columns and removes duplicates; **σ** chooses rows. σ is commutative, π isn't.
+  <Ar>تختار **π** الأعمدة وتحذف المكررات، وتختار **σ** الصفوف. والاختيار σ تبديلي أما π فلا.</Ar>
+- **×** pairs everything; **⋈** pairs tuples that agree on the common attributes; a **theta-join** pairs on any condition.
+  <Ar>يقرن **×** كل شيء، ويقرن **⋈** الصفوف المتفقة في السمات المشتركة، ويقرن **ربط ثيتا** وفق أي شرط.</Ar>
+- **Outer joins** keep unmatched tuples, padded with NULL.
+  <Ar>تحتفظ **عمليات الربط الخارجي** بالصفوف التي لا مقابل لها وتملؤها بالقيمة NULL.</Ar>
+- **∪, ∩, −** need identical attributes with the same types.
+  <Ar>تحتاج العمليات **∪ و ∩ و −** إلى سمات متطابقة بالأنواع نفسها.</Ar>
+- `SELECT` is π, `FROM` is ×, `WHERE` is σ.
+  <Ar>العبارة `SELECT` تقابل π، و`FROM` تقابل ×، و`WHERE` تقابل σ.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Product and natural join (book Q1, Q2)" titleAr="الضرب والربط الطبيعي (سؤالا الكتاب 1 و2)" level="easy">
+
+<Grid cols={2}>
+<div>
+
+**R1**
+
+{/* data-table */}
+
+| A | B |
+|---|---|
+| 1 | 2 |
+| 3 | 4 |
+
+</div>
+<div>
+
+**R2**
+
+{/* data-table */}
+
+| B | C |
+|---|---|
+| 5 | 6 |
+| 4 | 8 |
+| 2 | 10 |
+
+</div>
+</Grid>
+
+Compute R1 × R2 and R1 ⋈ R2.
+
+<Ar>احسب R1 × R2 و R1 ⋈ R2.</Ar>
+
+<Solution>
+
+**R1 × R2** has 2 × 3 = 6 tuples:
+
+<Ar>في **R1 × R2** عدد الصفوف 2 × 3 = 6:</Ar>
+
+{/* data-table */}
+
+| A | R1.B | R2.B | C |
+|---|---|---|---|
+| 1 | 2 | 5 | 6 |
+| 1 | 2 | 4 | 8 |
+| 1 | 2 | 2 | 10 |
+| 3 | 4 | 5 | 6 |
+| 3 | 4 | 4 | 8 |
+| 3 | 4 | 2 | 10 |
+
+**R1 ⋈ R2** keeps the pairs that agree on B:
+
+<Ar>يُبقي **R1 ⋈ R2** الأزواج المتفقة في B:</Ar>
+
+{/* data-table */}
+
+| A | B | C |
+|---|---|---|
+| 1 | 2 | 10 |
+| 3 | 4 | 8 |
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Three queries (book Q3)" titleAr="ثلاثة استعلامات (سؤال الكتاب 3)" level="medium">
+
+**Sells**
+
+<Ar>ما يبيعه كل مكان</Ar>
+
+{/* data-table */}
+
+| bar <Ar>المقهى</Ar> | beer <Ar>المشروب</Ar> | price <Ar>السعر</Ar> |
+|---|---|---|
+| Joe's | Bud | 2.50 |
+| Joe's | Miller | 2.75 |
+| Sue's | Bud | 2.50 |
+| Sue's | Miller | 3.00 |
+
+**Bars**
+
+<Ar>الأماكن وعناوينها</Ar>
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | addr <Ar>العنوان</Ar> |
+|---|---|
+| Joe's | Maple St. |
+| Sue's | River Rd. |
+
+Find: (1) $\sigma_{bar = \text{"Joe's"}}(Sells)$, (2) $\pi_{beer,\,price}(Sells)$, (3) $Sells \bowtie_{Sells.bar = Bars.name} Bars$.
+
+<Ar>أوجد: (1) $\sigma_{bar = \text{"Joe's"}}(Sells)$، (2) $\pi_{beer,\,price}(Sells)$، (3) $Sells \bowtie_{Sells.bar = Bars.name} Bars$.</Ar>
+
+<Solution>
+
+1. Two tuples: (Joe's, Bud, 2.50) and (Joe's, Miller, 2.75).
+   <Ar>صفّان: (Joe's, Bud, 2.50) و (Joe's, Miller, 2.75).</Ar>
+2. Three tuples, because (Bud, 2.50) appears twice and projection removes the duplicate: (Bud, 2.50), (Miller, 2.75), (Miller, 3.00).
+   <Ar>ثلاثة صفوف، لأن (Bud, 2.50) يتكرر مرتين ويحذف الإسقاط المكرر: (Bud, 2.50) و (Miller, 2.75) و (Miller, 3.00).</Ar>
+3. Four tuples. A theta-join keeps both `bar` and `name`:
+   <Ar>أربعة صفوف. ويُبقي ربط ثيتا كلًّا من `bar` و`name`:</Ar>
+
+{/* data-table */}
+
+| bar <Ar>المقهى</Ar> | beer <Ar>المشروب</Ar> | price <Ar>السعر</Ar> | name <Ar>الاسم</Ar> | addr <Ar>العنوان</Ar> |
+|---|---|---|---|---|
+| Joe's | Bud | 2.50 | Joe's | Maple St. |
+| Joe's | Miller | 2.75 | Joe's | Maple St. |
+| Sue's | Bud | 2.50 | Sue's | River Rd. |
+| Sue's | Miller | 3.00 | Sue's | River Rd. |
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Find the conditions (book Q4)" titleAr="حدد الشروط (سؤال الكتاب 4)" level="medium">
+
+Determine the selection condition, the join conditions and the projection attributes:
+
+<Ar>حدد شرط الاختيار وشروط الربط وسمات الإسقاط:</Ar>
+
+```sql title="query"
+SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS
+FROM   PROJECT, DEPARTMENT, EMPLOYEE
+WHERE  DNUM = DNUMBER
+  AND  MGRSSN = SSN
+  AND  PLOCATION = 'Stafford';
+```
+
+<Solution>
+
+- **Selection condition**: `PLOCATION = 'Stafford'`, which compares an attribute with a constant.
+  <Ar>**شرط الاختيار**: `PLOCATION = 'Stafford'`، وهو يقارن سمة بثابت.</Ar>
+- **Join conditions**: `DNUM = DNUMBER` links PROJECT to DEPARTMENT, and `MGRSSN = SSN` links DEPARTMENT to EMPLOYEE.
+  <Ar>**شرطا الربط**: يربط `DNUM = DNUMBER` بين PROJECT و DEPARTMENT، ويربط `MGRSSN = SSN` بين DEPARTMENT و EMPLOYEE.</Ar>
+- **Projection attributes**: PNUMBER, DNUM, LNAME, BDATE and ADDRESS.
+  <Ar>**سمات الإسقاط**: PNUMBER و DNUM و LNAME و BDATE و ADDRESS.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "The result of a relational algebra expression is…",
+      qAr: "نتيجة تعبير الجبر العلائقي هي…",
+      options: ["a relation", "an SQL command"],
+      optionsAr: ["علاقة", "أمر SQL"],
+      answer: 0,
+      explain: "That is why operations can be applied to the results of other operations.",
+      explainAr: "ولهذا يمكن تطبيق العمليات على نتائج عمليات أخرى."
+    },
+    {
+      q: "Selection in relational algebra is a … operator.",
+      qAr: "الاختيار في الجبر العلائقي مؤثر…",
+      options: ["binary", "unary"],
+      optionsAr: ["ثنائي", "أحادي"],
+      answer: 1,
+      explain: "Selection and projection operate on a single relation.",
+      explainAr: "يعمل الاختيار والإسقاط على علاقة واحدة."
+    },
+    {
+      q: "Selection on a relation R produces a new relation with…",
+      qAr: "ينتج الاختيار على العلاقة R علاقة جديدة تحتوي على…",
+      options: ["a subset of R's columns", "a subset of R's tuples"],
+      optionsAr: ["مجموعة جزئية من أعمدة R", "مجموعة جزئية من صفوف R"],
+      answer: 1,
+      explain: "Projection is the one that gives a subset of the columns.",
+      explainAr: "أما الإسقاط فهو الذي يعطي مجموعة جزئية من الأعمدة."
+    },
+    {
+      q: "Two relations of degrees n and m share at least one attribute. The degree of their natural join is…",
+      qAr: "علاقتان درجتاهما n و m تشتركان في سمة واحدة على الأقل. درجة الربط الطبيعي بينهما…",
+      options: ["equal to n + m", "less than n + m", "greater than n + m"],
+      optionsAr: ["تساوي n + m", "أقل من n + m", "أكبر من n + m"],
+      answer: 1,
+      explain: "Each common attribute appears only once in the result.",
+      explainAr: "تظهر كل سمة مشتركة مرة واحدة فقط في النتيجة."
+    },
+    {
+      q: "A theta-join can be expressed by a cross product followed by a selection.",
+      qAr: "يمكن التعبير عن ربط ثيتا بضرب ديكارتي يتبعه اختيار.",
+      options: ["True", "False"],
+      optionsAr: ["صواب", "خطأ"],
+      answer: 0,
+      explain: "A natural join needs one more step: a projection that drops the second copy of each common attribute.",
+      explainAr: "أما الربط الطبيعي فيحتاج إلى خطوة إضافية: إسقاط يحذف النسخة الثانية من كل سمة مشتركة."
+    },
+    {
+      q: "Expression trees are evaluated…",
+      qAr: "تُقيَّم أشجار التعبيرات…",
+      options: ["bottom-up", "top-down"],
+      optionsAr: ["من الأسفل إلى الأعلى", "من الأعلى إلى الأسفل"],
+      answer: 0,
+      explain: "The leaves are the input relations, and the internal nodes are the operations.",
+      explainAr: "الأوراق هي العلاقات المدخلة، والعقد الداخلية هي العمليات."
+    },
+    {
+      q: "The SELECT clause of SQL is equivalent to which operation?",
+      qAr: "أي عملية يكافئها جزء SELECT في SQL؟",
+      options: ["Selection", "Projection", "Union"],
+      optionsAr: ["الاختيار", "الإسقاط", "الاتحاد"],
+      answer: 1,
+      explain: "The selection condition is in the WHERE clause.",
+      explainAr: "أما شرط الاختيار فموجود في جزء WHERE."
+    }
+  ]}
+/>

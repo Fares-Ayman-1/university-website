@@ -1,0 +1,697 @@
+---
+number: 5
+title: "Dictionary and Entity-Relationship (ER) Models"
+titleAr: "القاموس ونماذج الكيان والعلاقة (ER)"
+summary: "The terms of the book's dictionary, then the ER appendix: entities, relationships and their participation constraints, weak entities, subclasses, design rules, and mapping an ER model to relations."
+summaryAr: "مصطلحات قاموس الكتاب، ثم ملحق ER: الكيانات (entities) والعلاقات (relationships) وقيود المشاركة فيها، والكيانات الضعيفة (weak entities)، والفئات الفرعية (subclasses)، وقواعد التصميم، وتحويل نموذج ER إلى علاقات."
+topics: [Dictionary of terms, Entities and keys, Relationships, Participation constraints, Recursive and ternary relationships, Weak entities, Multivalued attributes, Subclasses, Design rules, Mapping ER to relations]
+duration: 80 min study
+sources: []
+bookRefs:
+  - book: db-book
+    chapter: Ch 5 · Dictionary
+    pages: "118–124"
+  - book: db-book
+    chapter: Appendix 6 · Entity-Relationship (ER) Models
+    pages: "125–155"
+---
+
+<Objectives>
+
+- Define the terms of the book's **dictionary**: storage, data models, transactions and SQL.
+  <Ar>تعريف مصطلحات **قاموس** الكتاب: التخزين ونماذج البيانات والمعاملات و SQL.</Ar>
+- Draw **entities**, **attributes** and **keys** in the book's ER notation.
+  <Ar>رسم **الكيانات (entities)** و**السمات (attributes)** و**المفاتيح (keys)** بترميز ER المستخدم في الكتاب.</Ar>
+- Read and draw **one-to-many**, **one-to-one** and **many-to-many** relationships with arrows or numbers.
+  <Ar>قراءة ورسم علاقات **واحد إلى متعدد** و**واحد إلى واحد** و**متعدد إلى متعدد** بالأسهم أو بالأرقام.</Ar>
+- Use **weak entities** for dependents and for multivalued attributes.
+  <Ar>استخدام **الكيانات الضعيفة (weak entities)** للمُعالين وللسمات متعددة القيم.</Ar>
+- **Map** an ER model to relations and give the key of each one.
+  <Ar>**تحويل** نموذج ER إلى علاقات وذكر مفتاح كل منها.</Ar>
+
+</Objectives>
+
+## Dictionary
+
+<Ar>القاموس</Ar>
+
+### Hardware, storage and failures
+
+<Ar>العتاد والتخزين والأعطال</Ar>
+
+| Term <Ar>المصطلح</Ar> | Meaning <Ar>المعنى</Ar> |
+|---|---|
+| **Hardware** <Ar>**العتاد**</Ar> | The physical, tangible parts of a computer system, such as the CPU, hard drives and graphics cards <Ar>الأجزاء المادية الملموسة في الحاسوب، مثل المعالج والأقراص الصلبة وبطاقات الرسوميات</Ar> |
+| **Main memory (RAM)** <Ar>**الذاكرة الرئيسية**</Ar> | Fast, temporary storage that holds the data and instructions the CPU is working on <Ar>تخزين سريع ومؤقت يحمل البيانات والتعليمات التي يعمل عليها المعالج</Ar> |
+| **Terabyte (TB)** <Ar>**تيرابايت**</Ar> | About one trillion bytes, or 1,000 GB <Ar>نحو تريليون بايت، أي 1,000 غيغابايت</Ar> |
+| **Data page** (block) <Ar>**صفحة البيانات**</Ar> | The fixed-size unit of storage and I/O: the smallest chunk read from or written to disk at once. It groups many rows, so one read brings them all. <Ar>وحدة التخزين والإدخال والإخراج ذات الحجم الثابت: أصغر قطعة تُقرأ من القرص أو تُكتب عليه دفعة واحدة. وهي تجمع صفوفًا عديدة، فتجلبها كلها قراءة واحدة.</Ar> |
+| **File organization** <Ar>**تنظيم الملفات**</Ar> | How records are structured and stored on secondary storage for efficient access, insertion, deletion and updating <Ar>طريقة ترتيب السجلات وتخزينها على وحدات التخزين الثانوية لتسهيل الوصول والإدراج والحذف والتحديث</Ar> |
+| **System failure** <Ar>**عطل النظام**</Ar> | The system stops performing its functions, because of hardware (CPU, motherboard, RAM) or software (bugs). It shows as freezes, reboots or abrupt shutdowns. <Ar>يتوقف النظام عن أداء وظائفه بسبب العتاد (المعالج أو اللوحة الأم أو الذاكرة) أو البرمجيات (الأخطاء البرمجية)، ويظهر على شكل تجمّد أو إعادة تشغيل أو إيقاف مفاجئ.</Ar> |
+
+### Languages and queries
+
+<Ar>اللغات والاستعلامات</Ar>
+
+| Term <Ar>المصطلح</Ar> | Meaning <Ar>المعنى</Ar> |
+|---|---|
+| **Boolean expression** <Ar>**التعبير المنطقي**</Ar> | A logical statement that evaluates to True or False <Ar>عبارة منطقية ناتجها إما صواب أو خطأ</Ar> |
+| **Predicate** <Ar>**المُسنَد**</Ar> | The part of a sentence with the verb, which describes the subject: in "The cat chased the mouse" it is "chased the mouse" <Ar>جزء الجملة الذي يحتوي على الفعل ويصف الفاعل: في جملة «القط طارد الفأر» هو «طارد الفأر»</Ar> |
+| **Script** <Ar>**السكربت**</Ar> | Instructions in a scripting language such as JavaScript, Python or VBScript <Ar>تعليمات مكتوبة بلغة نصية مثل JavaScript أو Python أو VBScript</Ar> |
+| **SQL pre-compiler** <Ar>**المترجم الأولي لـ SQL**</Ar> | Processes embedded SQL before the host-language compiler, and turns it into calls to a database API or library functions <Ar>يعالج SQL المضمَّنة قبل مترجم اللغة المضيفة، ويحوّلها إلى استدعاءات لواجهة قاعدة البيانات أو لدوال مكتبية</Ar> |
+| **Query plan** <Ar>**خطة الاستعلام**</Ar> | A tree structure built from the textual form of the query <Ar>بنية شجرية تُبنى من الصيغة النصية للاستعلام</Ar> |
+
+### Data models
+
+<Ar>نماذج البيانات</Ar>
+
+| Model <Ar>النموذج</Ar> | Organizes data as <Ar>طريقة تنظيم البيانات</Ar> |
+|---|---|
+| **Hierarchical** <Ar>**الهرمي**</Ar> | A tree with one root node, branching into parent and child nodes <Ar>شجرة لها جذر واحد تتفرع إلى عقد آباء وأبناء</Ar> |
+| **Network** <Ar>**الشبكي**</Ar> | A graph: records (nodes) connected by relationships (edges), which allows many-to-many relationships <Ar>رسم بياني: سجلات (عقد) تصلها علاقات (حواف)، مما يسمح بعلاقات متعدد إلى متعدد</Ar> |
+| **Object-oriented** <Ar>**الكائني**</Ar> | Objects that combine data (attributes) and behavior (methods) <Ar>كائنات تجمع بين البيانات (السمات) والسلوك (الدوال)</Ar> |
+| **Object-relational** <Ar>**الكائني العلائقي**</Ar> | Features of the relational and the object-oriented models together <Ar>خصائص النموذجين العلائقي والكائني معًا</Ar> |
+| **Deductive** <Ar>**الاستنتاجي**</Ar> | Facts (extensional database) plus rules (intensional database) that infer new information <Ar>حقائق (extensional database) مع قواعد (intensional database) تستنتج معلومات جديدة</Ar> |
+| **XML** <Ar>**نموذج XML**</Ar> | A document as a hierarchical, tree-like structure <Ar>مستند على شكل بنية هرمية شجرية</Ar> |
+| **RDF** <Ar>**نموذج RDF**</Ar> | Subject-predicate-object triples that form a directed graph, using IRIs and literals <Ar>ثلاثيات من فاعل ومُسنَد ومفعول تكوّن رسمًا بيانيًا موجَّهًا، باستخدام IRIs وقيم حرفية</Ar> |
+
+The **Semantic Web** is a vision of extending the World Wide Web into a "web of data" that machines can understand, not just humans. RDF, XML and ontologies are its key technologies.
+
+<Ar>**الويب الدلالي (Semantic Web)** رؤية لتوسيع شبكة الويب إلى «ويب من البيانات» تفهمه الآلات لا البشر فقط. وتقنياته الأساسية هي RDF و XML والأنطولوجيات (ontologies).</Ar>
+
+### Transactions
+
+<Ar>المعاملات</Ar>
+
+A **transaction** is a series of database operations executed as one logical unit. Withdrawing 100 dollars from account X:
+
+<Ar>**المعاملة (transaction)** سلسلة من عمليات قاعدة البيانات تُنفَّذ كوحدة منطقية واحدة. مثال سحب 100 دولار من الحساب X:</Ar>
+
+```text title="withdraw 100 from X"
+read X into memory
+if X > 100
+    X = X - 100
+    write X back to disk
+    commit
+else
+    abort
+```
+
+- **Atomicity**: all or nothing. The system keeps track of the changes, and makes them permanent (**commit**) or undoes them (**rollback**).
+  <Ar>**الذرّية (atomicity)**: الكل أو لا شيء. يتتبع النظام التغييرات فيجعلها دائمة (**commit**) أو يتراجع عنها (**rollback**).</Ar>
+- **Concurrency**: transactions that run at the same time shouldn't have bad effects on each other.
+  <Ar>**التزامن (concurrency)**: يجب ألا تؤثر المعاملات التي تعمل في الوقت نفسه بعضها في بعض تأثيرًا سيئًا.</Ar>
+- **Durability**: once a transaction completes, its results are recorded and not lost.
+  <Ar>**الديمومة (durability)**: متى اكتملت المعاملة تُسجَّل نتائجها ولا تضيع.</Ar>
+
+### Attribute types and SQL
+
+<Ar>أنواع السمات و SQL</Ar>
+
+| Type <Ar>النوع</Ar> | Holds <Ar>ما يحمله</Ar> |
+|---|---|
+| `CHAR(n)`, `VARCHAR(n)`, `BIT(n)` | Strings of characters or bits <Ar>سلاسل من الأحرف أو البتات</Ar> |
+| `BOOLEAN` | True or false <Ar>صواب أو خطأ</Ar> |
+| `INT` | Integers <Ar>أعداد صحيحة</Ar> |
+| `FLOAT`, `DOUBLE` | Numbers with **floating**-point precision <Ar>أعداد بدقة الفاصلة **العائمة**</Ar> |
+| `NUMERIC(n,p)` | Numbers with **fixed**-point precision <Ar>أعداد بدقة الفاصلة **الثابتة**</Ar> |
+| `DATE` | Dates <Ar>تواريخ</Ar> |
+
+- SQL is **declarative**: you express what you want, not how to get it.
+  <Ar>لغة SQL **تصريحية (declarative)**: تعبّر عما تريده لا عن كيفية الحصول عليه.</Ar>
+- Each SQL expression can be translated into **several equivalent** relational algebra expressions.
+  <Ar>يمكن ترجمة كل تعبير SQL إلى **عدة تعبيرات مكافئة** في الجبر العلائقي.</Ar>
+- SQL has **bag semantics**: duplicates stay unless you remove them.
+  <Ar>تتبع SQL **دلالة الحقيبة (bag semantics)**: تبقى المكررات ما لم تحذفها.</Ar>
+- SQL is **case-insensitive**, but strings are case-sensitive. Statements end with a semicolon, and strings are single-quoted.
+  <Ar>لغة SQL **غير حساسة لحالة الأحرف**، أما السلاسل النصية فحساسة لها. وتنتهي الأوامر بفاصلة منقوطة، وتوضع السلاسل بين علامتي اقتباس مفردتين.</Ar>
+- **WHERE** checks its Boolean expression for each tuple produced by FROM. The tuples that pass go to SELECT.
+  <Ar>يتحقق **WHERE** من تعبيره المنطقي لكل صف ينتجه FROM، وتنتقل الصفوف التي تجتازه إلى SELECT.</Ar>
+- **SELECT** is an extended projection: it can rename attributes, compute expressions, return constants, and remove duplicates with `DISTINCT` (only once per query).
+  <Ar>**SELECT** إسقاط موسَّع (extended projection): يمكنه إعادة تسمية السمات وحساب تعبيرات وإرجاع ثوابت وحذف المكررات باستخدام `DISTINCT` (مرة واحدة فقط في الاستعلام).</Ar>
+
+```sql title="our example: extended projection"
+SELECT DISTINCT S.name AS student,  -- rename
+       S.gpa * 25      AS percent,  -- expression
+       'active'        AS status    -- constant
+FROM   Students S;
+```
+
+## ER models
+
+<Ar>نماذج ER</Ar>
+
+An **Entity-Relationship (ER) model** designs a whole database using entities and relationships.
+
+<Ar>يصمم **نموذج الكيان والعلاقة (ER)** قاعدة بيانات كاملة باستخدام الكيانات والعلاقات.</Ar>
+
+- It gives the **high-level view** of the whole database. Normalization is more about optimizing individual relations.
+  <Ar>يعطي **نظرة عالية المستوى** لقاعدة البيانات كلها، أما التطبيع فيُعنى أكثر بتحسين كل علاقة على حدة.</Ar>
+- It helps you modularize the design, so most normalization decisions become easier, often at the entity level.
+  <Ar>يساعد على تقسيم التصميم إلى وحدات، فتصبح معظم قرارات التطبيع أسهل، وغالبًا على مستوى الكيان.</Ar>
+- It is **object-oriented, not relational**, and can be mapped to different data models.
+  <Ar>هو **كائني لا علائقي**، ويمكن تحويله إلى نماذج بيانات مختلفة.</Ar>
+- There is **no single accepted notation**. Check the convention before you read a diagram.
+  <Ar>**لا يوجد ترميز واحد متفق عليه**، فتحقق من الاصطلاح المستخدم قبل قراءة أي مخطط.</Ar>
+
+<Callout type="warning" title="Relationship isn't relation" titleAr="الفرق بين relationship و relation">
+  An ER <strong>relationship</strong> links entities. A <strong>relation</strong> is a table of the relational model. A relationship doesn't necessarily become a relation of its own.
+
+  <Ar>تربط <strong>العلاقة (relationship)</strong> في نموذج ER بين الكيانات، أما <strong>العلاقة (relation)</strong> فهي جدول في النموذج العلائقي. وليس من الضروري أن تصبح كل relationship جدولًا مستقلًا.</Ar>
+</Callout>
+
+## Entities, attributes and keys
+
+<Ar>الكيانات والسمات والمفاتيح</Ar>
+
+<Definition term="Entity class" termAr="فئة الكيان">
+  A class of objects we would like to store information about. Its <strong>attributes are simple values</strong> (no sets or multivalued attributes), and it <strong>must have a key</strong>, which defines what the entity means.
+
+  <Ar>فئة من الأشياء التي نريد تخزين معلومات عنها. <strong>سماتها قيم بسيطة</strong> (دون مجموعات أو سمات متعددة القيم)، و<strong>يجب أن يكون لها مفتاح</strong> يحدد معنى الكيان.</Ar>
+</Definition>
+
+<ErDiagram
+  height={140}
+  nodes="rin:key:110,30:RIN; name:attr:280,25:Name; year:attr:450,30:Year; stu:entity:280,110:Students"
+  links="stu-rin; stu-name; stu-year"
+  caption="Box: entity. Ellipse: attribute. Underlined: part of the key."
+  captionAr="المستطيل: كيان. الشكل البيضاوي: سمة. ما تحته خط: جزء من المفتاح."
+/>
+
+- Use **plural names** for entities: People, Students, Faculty, Companies.
+  <Ar>استخدم **أسماء الجمع** للكيانات: People و Students و Faculty و Companies.</Ar>
+- Prefer **real attributes** as keys to invented IDs.
+  <Ar>فضّل **السمات الحقيقية** مفاتيحَ على المعرّفات المخترعة.</Ar>
+- The key must imply all the other attributes: the entity must be in **BCNF**, or in 3NF if that isn't possible.
+  <Ar>يجب أن يحدد المفتاح كل السمات الأخرى: أي يجب أن يكون الكيان في **BCNF**، أو في 3NF إن لم يكن ذلك ممكنًا.</Ar>
+- An attribute must **not refer to another entity**. `advisor` isn't a good attribute of Students, because it refers to a faculty member. It should be a relationship.
+  <Ar>يجب **ألا تشير السمة إلى كيان آخر**. فالسمة `advisor` ليست سمة جيدة للكيان Students لأنها تشير إلى عضو هيئة تدريس، والأصح أن تكون علاقة.</Ar>
+
+## Relationships
+
+<Ar>العلاقات</Ar>
+
+Think of a relationship as the **verb** of a sentence: faculty *work in* departments, students *take* classes. Each entity it connects has a **participation constraint**, drawn with arrows or numbers:
+
+<Ar>فكّر في العلاقة (relationship) على أنها **فعل** الجملة: أعضاء هيئة التدريس *يعملون في* الأقسام، والطلاب *يأخذون* المقررات. ولكل كيان تربطه العلاقة **قيد مشاركة (participation constraint)** يُرسم بالأسهم أو بالأرقام:</Ar>
+
+| At the end of the link <Ar>عند طرف الخط</Ar> | Means <Ar>معناه</Ar> | In numbers <Ar>بالأرقام</Ar> |
+|---|---|---|
+| No arrow <Ar>دون سهم</Ar> | Many <Ar>متعدد</Ar> | 0..N |
+| Arrow <Ar>سهم</Ar> | At most one <Ar>واحد على الأكثر</Ar> | 0..1 |
+| Rounded arrow <Ar>سهم مستدير</Ar> | Exactly one, required <Ar>واحد بالضبط، وهو إلزامي</Ar> | 1..1 |
+
+Most relationships are **binary**. In this notation relationships have **no key**.
+
+<Ar>معظم العلاقات **ثنائية (binary)**، و**ليس للعلاقات مفتاح** في هذا الترميز.</Ar>
+
+### One-to-many
+
+<Ar>واحد إلى متعدد</Ar>
+
+Each faculty member is in exactly one department. A department can have many faculty.
+
+<Ar>كل عضو هيئة تدريس في قسم واحد بالضبط، وقد يضم القسم أعضاء كثيرين.</Ar>
+
+<ErDiagram
+  height={80}
+  nodes="fac:entity:90,40:Faculty; in:rel:280,40:In; dep:entity:470,40:Depts"
+  links="fac-in; in-)dep"
+  caption="The rounded arrow at Depts: each faculty member has one department."
+  captionAr="السهم المستدير عند Depts: لكل عضو هيئة تدريس قسم واحد."
+/>
+
+### One-to-one
+
+<Ar>واحد إلى واحد</Ar>
+
+Each department must have one chair at all times. A faculty member chairs at most one department, and usually none.
+
+<Ar>يجب أن يكون لكل قسم رئيس واحد في كل الأوقات، ويرأس عضو هيئة التدريس قسمًا واحدًا على الأكثر، وغالبًا لا يرأس أي قسم.</Ar>
+
+<ErDiagram
+  height={80}
+  nodes="fac:entity:80,40:Faculty; ch:rel:280,40:Chair Of; dep:entity:480,40:Depts"
+  links="ch-)fac; ch->dep"
+  caption="Rounded arrow at Faculty: one chair, required. Plain arrow at Depts: at most one department."
+  captionAr="سهم مستدير عند Faculty: رئيس واحد إلزامي. سهم عادي عند Depts: قسم واحد على الأكثر."
+/>
+
+### Many-to-many
+
+<Ar>متعدد إلى متعدد</Ar>
+
+By far the most common kind. A student can be in many classes, and a class can have many students. A relationship can have **attributes** too: `Grade` is about a student *in a specific class*, not about either of them alone.
+
+<Ar>وهو النوع الأكثر شيوعًا بكثير. قد يكون الطالب في مقررات كثيرة، وقد يضم المقرر طلابًا كثيرين. ويمكن أن تكون للعلاقة **سمات** أيضًا: فالدرجة `Grade` تخص طالبًا *في مقرر معيّن*، لا أحدهما وحده.</Ar>
+
+<ErDiagram
+  height={140}
+  nodes="stu:entity:85,100:Students; take:rel:280,100:Takes; cls:entity:475,100:Classes; g:attr:280,25:Grade"
+  links="stu-take; take-cls; take-g"
+  caption="No arrows: many on both sides. Grade belongs to the relationship."
+  captionAr="دون أسهم: متعدد من الجهتين. السمة Grade تتبع العلاقة."
+/>
+
+### Recursive relationships
+
+<Ar>العلاقات الذاتية</Ar>
+
+A relationship can connect an entity to **itself**. The **roles** on the links then tell the two ends apart: each faculty member has a single mentor, but can mentor many mentees.
+
+<Ar>يمكن أن تربط العلاقة الكيان **بنفسه**، وعندها تميّز **الأدوار (roles)** المكتوبة على الخطوط بين الطرفين: لكل عضو هيئة تدريس مرشد واحد، لكنه قد يرشد كثيرين.</Ar>
+
+<ErDiagram
+  height={110}
+  nodes="fac:entity:110,55:Faculty; men:rel:420,55:mentors"
+  links="men->fac:mentor@-14; men-fac:mentee@14"
+  caption="Arrow on the mentor role: at most one mentor each. No arrow on the mentee role: many mentees."
+  captionAr="سهم على دور المرشد: مرشد واحد على الأكثر. ودور المتدرب دون سهم: متدربون كثيرون."
+/>
+
+### Exact numbers
+
+<Ar>أعداد محددة</Ar>
+
+Numbers can state more complex constraints. Employees work in at least 1 and at most 2 teams, and each team has 2 to 4 members:
+
+<Ar>يمكن للأرقام أن تعبّر عن قيود أكثر تعقيدًا. يعمل الموظف في فريق واحد على الأقل وفريقين على الأكثر، ويضم كل فريق من عضوين إلى 4 أعضاء:</Ar>
+
+<ErDiagram
+  height={80}
+  nodes="emp:entity:70,40:Employee; wi:rel:275,40:Works In; team:entity:480,40:Project Team"
+  links="emp-wi:2..4; wi-team:1..2"
+  caption="A team has 2..4 employees; an employee is in 1..2 teams."
+  captionAr="في الفريق من 2 إلى 4 موظفين، والموظف في فريق أو فريقين."
+/>
+
+<Callout type="tip" title="Use constraints that you know are true" titleAr="استخدم القيود التي تعرف أنها صحيحة">
+  A strong referential integrity constraint keeps incorrect data out, but it also limits what can be entered: with the rounded arrow above, we can't store a department without a chair.
+
+  <Ar>يمنع قيد السلامة المرجعية القوي البيانات الخاطئة، لكنه يقيّد أيضًا ما يمكن إدخاله: فمع السهم المستدير أعلاه لا يمكن تخزين قسم بلا رئيس.</Ar>
+</Callout>
+
+## Ternary relationships
+
+<Ar>العلاقات الثلاثية</Ar>
+
+A **ternary** relationship links three entities. To decide its constraints, consider them **in pairs**:
+
+<Ar>تربط العلاقة **الثلاثية (ternary)** ثلاثة كيانات. ولتحديد قيودها انظر إليها **أزواجًا**:</Ar>
+
+<ErDiagram
+  height={190}
+  nodes="stu:entity:80,50:Students; adv:rel:280,50:Advised by; fac:entity:485,50:Faculty; maj:entity:280,155:Majors"
+  links="stu-adv; adv->fac; adv-maj"
+  caption="For a given student and major there is at most one advisor."
+  captionAr="لكل طالب وتخصص معيّنين مشرف واحد على الأكثر."
+/>
+
+- For a given **student and major**: at most one faculty member, so the arrow is at Faculty.
+  <Ar>لكل **طالب وتخصص**: عضو هيئة تدريس واحد على الأكثر، ولذلك يكون السهم عند Faculty.</Ar>
+- For a given **advisor and major**: many students.
+  <Ar>لكل **مشرف وتخصص**: طلاب كثيرون.</Ar>
+- For a given **student and advisor**: possibly several majors.
+  <Ar>لكل **طالب ومشرف**: ربما عدة تخصصات.</Ar>
+
+### Do you really need one?
+
+<Ar>هل تحتاج إليها حقًا؟</Ar>
+
+Many ternary relationships are really combinations of binary ones. If the department code depends only on the class, `classid → departmentcode`, it has nothing to do with the student:
+
+<Ar>كثير من العلاقات الثلاثية هي في الحقيقة توليفات من علاقات ثنائية. فإذا كان رمز القسم يعتمد على المقرر وحده، `classid → departmentcode`، فلا صلة له بالطالب:</Ar>
+
+<ErDiagram
+  height={190}
+  nodes="stu:entity:80,45:Students; tak:rel:280,45:taking; cls:entity:475,45:Classes; for:rel:475,145:for; dc:entity:230,145:DepartmentCodes"
+  links="stu-tak; tak-cls; cls-for; for->dc"
+  caption="Two binary relationships instead of one ternary."
+  captionAr="علاقتان ثنائيتان بدلًا من علاقة ثلاثية واحدة."
+/>
+
+### Splitting can lose information
+
+<Ar>قد يؤدي التقسيم إلى فقدان المعلومات</Ar>
+
+The first example can't simply be split into binary relationships between its three entities. It implies `AdvisedBy(student, major, faculty)` with `student, major → faculty` and the key (student, major). Suppose we replaced it with three binary relationships:
+
+<Ar>أما المثال الأول فلا يمكن تقسيمه ببساطة إلى علاقات ثنائية بين كياناته الثلاثة. فهو يعني العلاقة `AdvisedBy(student, major, faculty)` مع `student, major → faculty` ومفتاحها (student, major). لنفترض أننا استبدلنا بها ثلاث علاقات ثنائية:</Ar>
+
+```sql title="decomposition"
+A1 (student, major)
+A2 (student, faculty)
+A3 (major, faculty)
+```
+
+If A2 has an arrow at Faculty, a student has only one advisor overall. Without it, a student can have many advisors for the same major. Neither is the original model. The **Chase algorithm** confirms it, with one row for each relation:
+
+<Ar>إذا كان في A2 سهم عند Faculty كان للطالب مشرف واحد فقط في المجمل، ومن دونه يمكن أن يكون له مشرفون كثيرون للتخصص نفسه، وكلاهما ليس النموذج الأصلي. وتؤكد **خوارزمية Chase** ذلك بصف لكل علاقة:</Ar>
+
+{/* data-table */}
+
+| student <Ar>الطالب</Ar> | major <Ar>التخصص</Ar> | faculty <Ar>عضو هيئة التدريس</Ar> |
+|---|---|---|
+| s | m | f1 |
+| s | m2 | f |
+| s3 | m | f |
+
+No two rows agree on both student *and* major, so there is no way to apply the FD. The decomposition is **lossy**.
+
+<Ar>لا يوجد صفان متفقان في الطالب *و*التخصص معًا، فلا يمكن تطبيق الاعتماد الوظيفي. إذن التفكيك **فاقد للمعلومات (lossy)**.</Ar>
+
+## Weak entities
+
+<Ar>الكيانات الضعيفة</Ar>
+
+<Definition term="Weak entity" termAr="الكيان الضعيف">
+  An entity whose own key <strong>isn't guaranteed to be unique</strong> in the database. It is always linked to one or more strong entities that determine it, and its key is unique only <strong>in combination with theirs</strong>.
+
+  <Ar>كيان <strong>لا يُضمن أن يكون مفتاحه فريدًا</strong> في قاعدة البيانات. يرتبط دائمًا بكيان قوي واحد أو أكثر يحدده، ولا يكون مفتاحه فريدًا إلا <strong>مع مفاتيحها</strong>.</Ar>
+</Definition>
+
+<ErDiagram
+  height={140}
+  nodes="eid:key:85,25:EmpId; emp:entity:85,100:Employees; d:support:280,100:depend; dep:weak:470,100:Dependents; n:key:470,25:Name"
+  links="emp-eid; d-)emp; d-dep; dep-n"
+  caption="Double box: weak entity. Double diamond: supporting relationship."
+  captionAr="مستطيل مزدوج: كيان ضعيف. معيّن مزدوج: علاقة داعمة."
+/>
+
+The names of dependents aren't guaranteed to be unique, but the names of the dependents **of one employee** are. So the key is (EmpId, Name).
+
+<Ar>لا يُضمن أن تكون أسماء المُعالين فريدة، لكن أسماء مُعالي **الموظف الواحد** فريدة. فالمفتاح هو (EmpId, Name).</Ar>
+
+### Two uses of weak entities
+
+<Ar>استخدامان للكيانات الضعيفة</Ar>
+
+**1. Replacing a ternary relationship.** For each student, major and faculty member there is a unique advising entity, linked by three binary relationships:
+
+<Ar>**1. بديل عن علاقة ثلاثية.** لكل طالب وتخصص وعضو هيئة تدريس كيان إشراف فريد، تربطه ثلاث علاقات ثنائية:</Ar>
+
+<ErDiagram
+  height={290}
+  nodes="stu:entity:70,45:Students; ab:support:255,45:Advised by; av:weak:470,45:Advisors; has:support:255,145:has; maj:entity:70,145:Majors; sv:support:255,245:Serves as; fac:entity:70,245:Faculty"
+  links="ab-)stu; av-ab; av-has; has-)maj; av-sv; sv-)fac"
+  caption="Advisors is a weak entity supported by Students, Majors and Faculty."
+  captionAr="Advisors كيان ضعيف تدعمه الكيانات Students و Majors و Faculty."
+/>
+
+**2. Multivalued attributes.** A student can have many emails and many phones. They are unrelated, so they go into **different** weak entities:
+
+<Ar>**2. السمات متعددة القيم.** قد يكون للطالب عناوين بريد وهواتف كثيرة، ولا صلة بينهما، فيوضعان في كيانين ضعيفين **مختلفين**:</Ar>
+
+<ErDiagram
+  height={260}
+  nodes="rin:key:65,45:RIN; stu:entity:65,130:Student; he:support:245,65:hasemail; em:weak:420,65:Email; et:key:510,20:Type; en:attr:510,105:Number; hp:support:245,195:hasphone; ph:weak:420,195:Phone; pn:key:500,152:Number; pp:attr:485,240:Preferred?"
+  links="stu-rin; he-)stu; he-em; em-et; em-en; hp-)stu; hp-ph; ph-pn; ph-pp"
+  caption="One weak entity for each multivalued attribute."
+  captionAr="كيان ضعيف لكل سمة متعددة القيم."
+/>
+
+## Subclasses
+
+<Ar>الفئات الفرعية</Ar>
+
+Student and Staff are **subclasses** of Person. Both **inherit** the attributes and the key of Person, and each can have special attributes of its own.
+
+<Ar>الكيانان Student و Staff **فئتان فرعيتان (subclasses)** من Person. **يرث** كل منهما سمات Person ومفتاحه، وقد تكون له سماته الخاصة.</Ar>
+
+<ErDiagram
+  height={290}
+  nodes="id:key:150,45:id; name:attr:410,45:name; p:entity:280,45:People; isa:isa:280,130:isa; stu:entity:160,205:Student; st:entity:400,205:Staff; c:attr:160,268:class; s:attr:400,268:salary"
+  links="p-id; p-name; p-isa; isa-stu; isa-st; stu-c; st-s"
+  caption="isa: a student is a person, and a staff member is a person."
+  captionAr="isa: الطالب شخص، والموظف شخص."
+/>
+
+- Are the subclasses **disjoint**? Can a person be a student and staff at the same time?
+  <Ar>هل الفئتان **منفصلتان (disjoint)**؟ هل يمكن أن يكون الشخص طالبًا وموظفًا في الوقت نفسه؟</Ar>
+- Are they **covering**? Or are there people who are neither students nor staff?
+  <Ar>هل هما **شاملتان (covering)**؟ أم يوجد أشخاص ليسوا طلابًا ولا موظفين؟</Ar>
+
+## Design rules
+
+<Ar>قواعد التصميم</Ar>
+
+- **Every entity has a key**, and the key defines its meaning. If the key of a class is its code (CSCI 4380), it is a catalog class. If it is the CRN, it is a section offered in a specific semester and year. If no natural key exists, an arbitrary one is reasonable.
+  <Ar>**لكل كيان مفتاح** يحدد معناه. فإذا كان مفتاح المقرر رمزه (CSCI 4380) فهو مقرر في الدليل، وإذا كان CRN فهو شعبة تُقدَّم في فصل وسنة محددين. وإن لم يوجد مفتاح طبيعي فمن المعقول وضع مفتاح اصطناعي (arbitrary).</Ar>
+- **Mark all relationships** with their referential integrity and cardinality constraints: they are crucial when converting to relations.
+  <Ar>**حدّد على كل العلاقات** قيود السلامة المرجعية والتعددية، فهي أساسية عند التحويل إلى علاقات.</Ar>
+- **Faithfulness**: satisfy all the requirements, no more and no less. Leave out anything that can be inferred.
+  <Ar>**الأمانة (faithfulness)**: حقّق كل المتطلبات دون زيادة أو نقصان، واترك ما يمكن استنتاجه.</Ar>
+- Put **repeated data** in a separate entity if it makes sense.
+  <Ar>ضع **البيانات المكررة** في كيان منفصل إذا كان ذلك منطقيًا.</Ar>
+- **Simpler is better**: prefer binary relationships to higher-order ones.
+  <Ar>**الأبسط أفضل**: فضّل العلاقات الثنائية على العلاقات الأعلى رتبة.</Ar>
+- **Attribute or entity?** An entity with only key attributes may become an attribute: if a student has a single email, list it in Students, unless other relationships connect to the email entity. An attribute that doesn't depend solely on the key must go to a separate entity.
+  <Ar>**سمة أم كيان؟** الكيان الذي ليس فيه إلا سمات المفتاح قد يصبح سمة: إذا كان للطالب بريد واحد فاكتبه في Students، إلا إذا ارتبطت علاقات أخرى بكيان البريد. والسمة التي لا تعتمد على المفتاح وحده يجب نقلها إلى كيان منفصل.</Ar>
+
+### An entity that isn't in BCNF
+
+<Ar>كيان ليس في BCNF</Ar>
+
+`Students(crn, dormName, dormAddress, roomNo)` with `dormName → dormAddress` isn't in BCNF, because dormName isn't a key. A separate entity means a dorm's address isn't repeated for every student:
+
+<Ar>الكيان `Students(crn, dormName, dormAddress, roomNo)` مع الاعتماد `dormName → dormAddress` ليس في BCNF، لأن dormName ليست مفتاحًا. ومع كيان منفصل لا يتكرر عنوان السكن مع كل طالب:</Ar>
+
+<ErDiagram
+  height={140}
+  nodes="crn:key:80,25:crn; stu:entity:80,100:Students; isin:rel:265,100:isin; rn:attr:265,25:roomNo; d:entity:440,100:Dorms; dn:key:370,25:dormName; da:attr:497,25:dormAddress"
+  links="stu-crn; stu-isin; isin->d; isin-rn; d-dn; d-da"
+  caption="The room number belongs to the relationship, and the address to the dorm."
+  captionAr="رقم الغرفة يتبع العلاقة، والعنوان يتبع السكن."
+/>
+
+## Mapping ER to the relational model
+
+<Ar>تحويل ER إلى النموذج العلائقي</Ar>
+
+| ER element <Ar>عنصر ER</Ar> | Becomes <Ar>يصبح</Ar> | Key <Ar>المفتاح</Ar> |
+|---|---|---|
+| **Entity** <Ar>**كيان**</Ar> | A relation with its simple attributes <Ar>علاقة بسماته البسيطة</Ar> | The entity's key <Ar>مفتاح الكيان</Ar> |
+| **Weak entity** <Ar>**كيان ضعيف**</Ar> | One relation, together with its supporting relationships <Ar>علاقة واحدة مع العلاقات الداعمة له</Ar> | Keys of all the supporting entities + its own key <Ar>مفاتيح كل الكيانات الداعمة + مفتاحه</Ar> |
+| **One-to-many** <Ar>**واحد إلى متعدد**</Ar> | An extra attribute on the **many** side <Ar>سمة إضافية في جهة **المتعدد**</Ar> | Unchanged <Ar>دون تغيير</Ar> |
+| **One-to-one** <Ar>**واحد إلى واحد**</Ar> | An extra attribute on either side, better on the side that **must** participate <Ar>سمة إضافية في إحدى الجهتين، والأفضل الجهة التي **يجب** أن تشارك</Ar> | Unchanged <Ar>دون تغيير</Ar> |
+| **Many-to-many** <Ar>**متعدد إلى متعدد**</Ar> | A new relation <Ar>علاقة جديدة</Ar> | Keys of all the participating entities <Ar>مفاتيح كل الكيانات المشاركة</Ar> |
+| **Relationship attribute** <Ar>**سمة العلاقة**</Ar> | An attribute of the relation that holds the relationship <Ar>سمة في العلاقة التي تحمل الربط</Ar> | Not part of the key <Ar>ليست جزءًا من المفتاح</Ar> |
+
+**Entity and weak entities.** An employee with many hobbies and many phones:
+
+<Ar>**كيان وكيانات ضعيفة.** موظف له هوايات وهواتف كثيرة:</Ar>
+
+```sql title="employees"
+Employees (Id, firstname, lastname,
+           street, city, state, zip)   -- key Id
+EmployeeHobbies (Id, HobbyName)        -- key (Id, HobbyName)
+EmployeePhones (Id, Type, Number)      -- key (Id, Type)
+```
+
+**Relationships.** One example of each kind:
+
+<Ar>**العلاقات.** مثال لكل نوع:</Ar>
+
+```sql title="relationships between employees and departments"
+-- works_for: each employee has one department
+Employee (..., departmentkey)      -- key keyforEmployee
+
+-- chair_for: each department must have a chair
+Department (..., Employeekey)      -- key keyforDepartment
+
+-- aff_with (many-to-many), with attribute title
+Aff_with (keyforEmployee, keyforDepartment, title)
+                      -- key (keyforEmployee, keyforDepartment)
+```
+
+A one-to-many relationship could technically be its own relation R(keyforA, keyforB) with key keyforA. It generally makes sense to combine it with A if we often query them together.
+
+<Ar>يمكن تقنيًا أن تكون علاقة واحد إلى متعدد جدولًا مستقلًا R(keyforA, keyforB) مفتاحه keyforA، لكن دمجها مع A منطقي عمومًا إذا كنا كثيرًا ما نستعلم عنهما معًا.</Ar>
+
+### Three ways to map subclasses
+
+<Ar>ثلاث طرق لتحويل الفئات الفرعية</Ar>
+
+| Option <Ar>الخيار</Ar> | Relations <Ar>العلاقات</Ar> | Advantage <Ar>الميزة</Ar> | Disadvantage <Ar>العيب</Ar> |
+|---|---|---|---|
+| **1. Only unique information in each** <Ar>**المعلومات الخاصة فقط في كل علاقة**</Ar> | `Person(personid, name)` `Student(personid, class)` `Staff(personid, salary)` | Finding all people is easy <Ar>سهولة إيجاد كل الأشخاص</Ar> | Frequent joins increase query time <Ar>كثرة عمليات الربط تزيد زمن الاستعلام</Ar> |
+| **2. Each entity separately** <Ar>**كل كيان على حدة**</Ar> | `Person(personid, name)` `Student(personid, name, class)` `Staff(personid, name, salary)` | All the information about a student or staff member is in one place <Ar>كل معلومات الطالب أو الموظف في مكان واحد</Ar> | Queries about all people need a union of three relations <Ar>الاستعلام عن كل الأشخاص يحتاج إلى اتحاد ثلاث علاقات</Ar> |
+| **3. One relation** <Ar>**علاقة واحدة**</Ar> | `Person(personid, name, student_class, staff_salary, …)` plus boolean flags <Ar>مع أعلام منطقية</Ar> | Fast queries, smaller model <Ar>استعلامات سريعة ونموذج أصغر</Ar> | Many nulls, and a model that is harder to comprehend <Ar>قيم null كثيرة ونموذج أصعب فهمًا</Ar> |
+
+The key is `personid` everywhere. The best option depends on whether the hierarchy is covering and/or disjoint. In option 2, `Person` stores only the people who are neither students nor staff, and isn't needed if there are none.
+
+<Ar>المفتاح `personid` في كل الحالات. ويعتمد الخيار الأفضل على كون التسلسل شاملًا و/أو منفصلًا. وفي الخيار 2 لا تخزّن `Person` إلا من ليسوا طلابًا ولا موظفين، ولا حاجة إليها إن لم يوجد أحد منهم.</Ar>
+
+## Worked example: airline reservations
+
+<Ar>مثال محلول: حجوزات الطيران</Ar>
+
+- **Flights**: code and name of the departure and arrival airports, with dates and times. Each flight has several **pricing plans** with different conditions.
+  <Ar>**الرحلات**: رمز واسم مطاري المغادرة والوصول مع التواريخ والأوقات، ولكل رحلة عدة **خطط أسعار** بشروط مختلفة.</Ar>
+- **Passengers**: name, telephone number and seat preference.
+  <Ar>**المسافرون**: الاسم ورقم الهاتف والمقعد المفضل.</Ar>
+- **Reservations** include the assigned seat. A passenger can have several.
+  <Ar>**الحجوزات** تتضمن المقعد المخصص، وقد تكون للمسافر عدة حجوزات.</Ar>
+
+<ErDiagram
+  height={370}
+  nodes="air:entity:65,140:Airports; dep:rel:200,90:depart; arr:rel:200,190:arrive; d1:attr:155,25:date; t1:attr:240,25:time; d2:attr:110,258:date; t2:attr:190,258:time; fl:entity:340,140:Flights; has:support:475,140:has; pp:weak:475,240:Pricing Plans; res:rel:315,255:reservation; seat:attr:160,325:seat; pas:entity:315,340:Passengers"
+  links="dep-)air; arr-)air; fl-dep; fl-arr; dep-d1; dep-t1; arr-d2; arr-t2; has-)fl; has-pp; fl-res; res-pas; res-seat"
+  caption="Each flight departs from exactly one airport and arrives at exactly one. The attributes of the entities are listed below."
+  captionAr="تغادر كل رحلة من مطار واحد بالضبط وتصل إلى مطار واحد بالضبط. سمات الكيانات مذكورة أدناه."
+/>
+
+```sql title="relational model"
+Airports (code, name)                    -- key code
+Flights (id, depAirportCode, depDate, depTime,
+         arrAirportCode, arrDate, arrTime)  -- key id
+PricingPlans (flightId, name, conditions)
+                               -- key (flightId, name)
+Passengers (id, name, phone, seatPref)   -- key id
+Reservations (passengerId, flightId, seat)
+                        -- key (passengerId, flightId)
+```
+
+- `depart` and `arrive` are one-to-many, so they become attributes of Flights, along with their dates and times.
+  <Ar>العلاقتان `depart` و`arrive` من نوع واحد إلى متعدد، فتصبحان سمات في Flights مع تواريخهما وأوقاتهما.</Ar>
+- PricingPlans is a weak entity, so its key includes flightId.
+  <Ar>الكيان PricingPlans ضعيف، ولذلك يتضمن مفتاحه flightId.</Ar>
+- `reservation` is many-to-many, so it becomes its own relation.
+  <Ar>العلاقة `reservation` من نوع متعدد إلى متعدد، فتصبح جدولًا مستقلًا.</Ar>
+
+## Book notes
+
+<Ar>ملاحظات على الكتاب</Ar>
+
+<Callout type="note" title="Small slips in the printed appendix" titleAr="أخطاء صغيرة في الملحق المطبوع">
+  P. 129 uses "arrow" for exactly one. The rule given on p. 133 is the one used here: a plain arrow is at most one, a rounded arrow is exactly one. The title of section 6.10.1 says "to ER Model" and should say relational model. On p. 153 the flags of option 3 are printed as is_person and is_staff. In the dorm example the key of Students is crn, probably meant to be RIN as elsewhere. The attribute Number of Email presumably holds the address.
+
+  <Ar>تستخدم صفحة 129 كلمة «arrow» بمعنى واحد بالضبط، أما القاعدة المستخدمة هنا فهي الواردة في صفحة 133: السهم العادي واحد على الأكثر والسهم المستدير واحد بالضبط. وعنوان القسم 6.10.1 يقول «to ER Model» والصحيح النموذج العلائقي. وفي صفحة 153 طُبع علما الخيار 3 باسمي is_person و is_staff. وفي مثال السكن مفتاح Students هو crn، والأرجح أن المقصود RIN كما في بقية الملحق. ويُرجَّح أن السمة Number في Email تحمل عنوان البريد.</Ar>
+</Callout>
+
+<Takeaways>
+
+- An ER model designs the **whole database**: entities are the nouns, relationships are the verbs.
+  <Ar>يصمم نموذج ER **قاعدة البيانات كلها**: الكيانات هي الأسماء والعلاقات هي الأفعال.</Ar>
+- No arrow = **many**, arrow = **at most one**, rounded arrow = **exactly one**.
+  <Ar>دون سهم = **متعدد**، سهم = **واحد على الأكثر**، سهم مستدير = **واحد بالضبط**.</Ar>
+- A **weak entity** needs the key of its supporting entity. It also models multivalued attributes.
+  <Ar>يحتاج **الكيان الضعيف** إلى مفتاح الكيان الداعم له، ويُستخدم أيضًا لنمذجة السمات متعددة القيم.</Ar>
+- 1-N goes to the **many side**, and N-N becomes a **new relation** whose key combines both keys.
+  <Ar>تُخزَّن 1-N في **جهة المتعدد**، وتصبح N-N **علاقة جديدة** يجمع مفتاحها المفتاحين.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+The appendix has no exercises of its own, so these are ours, built from its examples.
+
+<Ar>لا يحتوي الملحق على تمارين، ولذلك فهذه التمارين من وضعنا ومبنية على أمثلته.</Ar>
+
+<Exercise title="Map students and classes" titleAr="حوّل الطلاب والمقررات" level="easy">
+
+Students(RIN, Name, Year) take Classes(crn, title), and the relationship Takes has the attribute Grade. Give the relations and their keys.
+
+<Ar>يأخذ الطلاب Students(RIN, Name, Year) مقررات Classes(crn, title)، وللعلاقة Takes السمة Grade. اذكر العلاقات ومفاتيحها.</Ar>
+
+<Solution>
+
+Takes is many-to-many, so it becomes a new relation that also holds Grade:
+
+<Ar>العلاقة Takes من نوع متعدد إلى متعدد، فتصبح علاقة جديدة تحمل Grade أيضًا:</Ar>
+
+```sql title="answer"
+Students (RIN, Name, Year)   -- key RIN
+Classes (crn, title)         -- key crn
+Takes (RIN, crn, Grade)      -- key (RIN, crn)
+```
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Map a student's emails and phones" titleAr="حوّل عناوين بريد الطالب وهواتفه" level="medium">
+
+Map the diagram of Student with the weak entities Email(Type, Number) and Phone(Number, Preferred?) to relations.
+
+<Ar>حوّل مخطط Student مع الكيانين الضعيفين Email(Type, Number) و Phone(Number, Preferred?) إلى علاقات.</Ar>
+
+<Solution>
+
+Each weak entity becomes one relation, and its key includes the student's key:
+
+<Ar>يصبح كل كيان ضعيف علاقة واحدة، ويتضمن مفتاحها مفتاح الطالب:</Ar>
+
+```sql title="answer"
+Student (RIN)                     -- key RIN
+Email (RIN, Type, Number)         -- key (RIN, Type)
+Phone (RIN, Number, Preferred)    -- key (RIN, Number)
+```
+
+The supporting relationships hasemail and hasphone need no relations of their own.
+
+<Ar>لا تحتاج العلاقتان الداعمتان hasemail و hasphone إلى جداول مستقلة.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "What is the smallest chunk read from or written to disk at once?",
+      qAr: "ما أصغر قطعة تُقرأ من القرص أو تُكتب عليه دفعة واحدة؟",
+      options: ["A row", "A data page", "A file"],
+      optionsAr: ["صف", "صفحة بيانات", "ملف"],
+      answer: 1,
+      explain: "A page is a fixed-size unit that groups many rows, so fetching it is more efficient than fetching rows one by one.",
+      explainAr: "الصفحة وحدة ثابتة الحجم تجمع صفوفًا عديدة، فجلبها أكفأ من جلب الصفوف واحدًا واحدًا."
+    },
+    {
+      q: "Which model combines explicit facts with rules that infer new information?",
+      qAr: "أي نموذج يجمع بين حقائق صريحة وقواعد تستنتج معلومات جديدة؟",
+      options: ["Network", "Deductive", "Hierarchical"],
+      optionsAr: ["الشبكي", "الاستنتاجي", "الهرمي"],
+      answer: 1,
+      explain: "The facts are the extensional database and the rules are the intensional database.",
+      explainAr: "الحقائق هي extensional database والقواعد هي intensional database."
+    },
+    {
+      q: "In the book's ER notation, a rounded arrow at an entity means…",
+      qAr: "في ترميز ER المستخدم في الكتاب، السهم المستدير عند كيان يعني…",
+      options: ["at most one", "exactly one", "many"],
+      optionsAr: ["واحد على الأكثر", "واحد بالضبط", "متعدد"],
+      answer: 1,
+      explain: "Participation is required: zero isn't allowed. A plain arrow allows zero or one.",
+      explainAr: "المشاركة إلزامية ولا يُسمح بالصفر، أما السهم العادي فيسمح بصفر أو واحد."
+    },
+    {
+      q: "Why isn't advisor a good attribute of Students?",
+      qAr: "لماذا لا تصلح advisor سمةً للكيان Students؟",
+      options: ["It is not a simple value", "It refers to another entity", "It is a key"],
+      optionsAr: ["ليست قيمة بسيطة", "تشير إلى كيان آخر", "هي مفتاح"],
+      answer: 1,
+      explain: "It refers to a faculty member, so it should be a relationship between Students and Faculty.",
+      explainAr: "تشير إلى عضو هيئة تدريس، فالأصح أن تكون علاقة بين Students و Faculty."
+    },
+    {
+      q: "What is the key of the relation mapped from a weak entity?",
+      qAr: "ما مفتاح العلاقة الناتجة من كيان ضعيف؟",
+      options: ["Its own key only", "The supporting entity's key only", "Both keys together"],
+      optionsAr: ["مفتاحه فقط", "مفتاح الكيان الداعم فقط", "المفتاحان معًا"],
+      answer: 2,
+      explain: "Its own key isn't guaranteed to be unique without the keys of the supporting entities.",
+      explainAr: "لا يُضمن أن يكون مفتاحه فريدًا دون مفاتيح الكيانات الداعمة."
+    },
+    {
+      q: "Which relationship must be mapped to a new relation?",
+      qAr: "أي علاقة يجب تحويلها إلى جدول جديد؟",
+      options: ["One-to-one", "One-to-many", "Many-to-many"],
+      optionsAr: ["واحد إلى واحد", "واحد إلى متعدد", "متعدد إلى متعدد"],
+      answer: 2,
+      explain: "Its key is the combination of the keys of all the participating entities.",
+      explainAr: "ومفتاحه توليفة من مفاتيح كل الكيانات المشاركة."
+    }
+  ]}
+/>

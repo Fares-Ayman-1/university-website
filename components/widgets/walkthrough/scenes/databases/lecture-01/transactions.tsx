@@ -4,18 +4,18 @@ import type { transactions } from "@/lib/walkthroughs/databases/lecture-01";
 import { AMOUNT, START, deposits, total, transfer, type TxEvent } from "@/lib/widgets/transactions";
 import type { PanelIdOf } from "@/lib/widgets/walkthrough";
 import { bi } from "../../../../types";
-import { Arrow, Box, Chip, Cylinder, Fade, Mark, Svg, Text, Token, type Tone } from "../../../primitives";
+import { Arrow, Box, Chip, Fade, Mark, Svg, Text, Token, type Tone } from "../../../primitives";
 import { sceneSet } from "../../../scene-set";
 
 const ok = transfer(START, AMOUNT);
 const crashed = transfer(START, AMOUNT, true);
 
-function Acid() {
+function Transfer() {
   const letters = [bi("Atomicity", "الذرّية"), bi("Consistency", "الاتساق"), bi("Isolation", "العزل"), bi("Durability", "الديمومة")];
   return (
     <Svg>
       <Box x={20} y={14} w={520} h={170} r={14} tone="ghost" dashed d={0} />
-      <Text x={36} y={32} text="BEGIN" anchor="start" mono size={11.5} tone="muted" d={0} />
+      <Text x={36} y={32} text="begin" anchor="start" mono size={11.5} tone="muted" d={0} />
       <Box x={50} y={58} w={150} h={64} label="A" sub={`${START.A}`} mono tone="slate" size={16} d={100} />
       <Box x={360} y={58} w={150} h={64} label="B" sub={`${START.B}`} mono tone="slate" size={16} d={200} />
       <Arrow pts={[[202, 90], [356, 90]]} tone="gold" d={500} width={2.4} label={`${AMOUNT}`} labelAt={[279, 74]} labelTone="gold" />
@@ -26,7 +26,7 @@ function Acid() {
       <Fade d={1500}>
         <Box x={360} y={58} w={150} h={64} label="B" sub={`${ok.final.B}  (+${AMOUNT})`} mono tone="success" size={16} />
       </Fade>
-      <Text x={524} y={168} text="COMMIT" anchor="end" mono size={11.5} tone="gold" d={1800} />
+      <Text x={524} y={168} text="commit" anchor="end" mono size={11.5} tone="gold" d={1800} />
       <Text x={280} y={150} text={`A + B = ${total(ok.final)}`} mono size={13} tone="success" d={2000} />
       <Mark x={356} y={150} ok d={2100} />
       {letters.map((l, i) => (
@@ -39,10 +39,10 @@ function Acid() {
 function Crash({ control }: { control: string }) {
   const crash = control === "crash";
   const ops: [string, number, number][] = [
-    ["BEGIN", 20, 86],
-    [`UPDATE A −${AMOUNT}`, 116, 150],
-    [`UPDATE B +${AMOUNT}`, 276, 150],
-    ["COMMIT", 436, 104],
+    ["begin", 20, 86],
+    [`A = A − ${AMOUNT}`, 116, 150],
+    [`B = B + ${AMOUNT}`, 276, 150],
+    ["commit", 436, 104],
   ];
   const done = crash ? 2 : 4;
   const log = crash ? ["T1 start", `T1 A: ${START.A} → ${crashed.afterDebit.A}`] : ["T1 start", `T1 A: ${START.A} → ${ok.afterDebit.A}`, `T1 B: ${START.B} → ${ok.final.B}`, "T1 commit"];
@@ -63,7 +63,7 @@ function Crash({ control }: { control: string }) {
       <Text x={420} y={168} text={`A + B = ${total(shown)}`} mono size={12.5} tone={crash ? "danger" : "success"} d={1200} />
       {crash ? (
         <>
-          <Box x={296} y={186} w={248} h={74} label={bi("Restart: no COMMIT in the log", "إعادة التشغيل: لا COMMIT في السجل")} sub={bi(`undo A, back to ${crashed.final.A}`, `تراجع عن A وعودة إلى ${crashed.final.A}`)} tone="success" d={1800} />
+          <Box x={296} y={186} w={248} h={74} label={bi("Log: T1 didn't commit", "السجل: لم تُؤكَّد T1")} sub={bi(`roll back: A = ${crashed.final.A} again`, `تراجع: يعود A إلى ${crashed.final.A}`)} tone="success" d={1800} />
           <Arrow pts={[[272, 172], [294, 210]]} tone="success" d={2100} dur={300} />
           <Fade d={2600}>
             <Box x={296} y={96} w={116} h={52} label="A" sub={`${crashed.final.A}`} mono tone="success" />
@@ -87,7 +87,7 @@ function opLabel(e: TxEvent) {
   return `${e.op} ${e.value}`;
 }
 
-function LostUpdate({ control }: { control: string }) {
+function Locks({ control }: { control: string }) {
   const locking = control === "lock";
   const run = deposits(START.A, AMOUNT, AMOUNT, locking);
   const n = run.events.length;
@@ -134,7 +134,7 @@ function Deadlock({ control }: { control: string }) {
       <Box x={400} y={40} w={90} h={46} label="B" mono size={15} tone="outline" d={100} />
       <Box x={100} y={176} w={90} h={46} label="T1" sub="A → B" mono tone="navy" d={200} />
       {resolved ? (
-        <Box x={400} y={172} w={90} h={58} label="T2" sub={bi("victim", "الضحية")} mono tone="danger" d={300} />
+        <Box x={400} y={172} w={90} h={58} label="T2" sub={bi("cancelled", "أُلغيت")} mono tone="danger" d={300} />
       ) : (
         <Box x={400} y={176} w={90} h={46} label="T2" sub="B → A" mono tone="navy" d={300} />
       )}
@@ -143,8 +143,8 @@ function Deadlock({ control }: { control: string }) {
         <>
           <Arrow pts={[[400, 80], [192, 182]]} tone="gold" d={900} label={bi("B released, now held by T1", "تحرر B وتحتجزه T1 الآن")} labelAt={[262, 104]} labelTone="gold" />
           <Mark x={190} y={176} ok d={1300} />
-          <Chip x={145} y={258} text="COMMIT" tone="success" center d={1500} />
-          <Chip x={430} y={258} text={bi("rolled back, restarts later", "تراجع عنها وتبدأ لاحقًا")} tone="muted" center d={1700} />
+          <Chip x={145} y={258} text="commit" tone="success" center d={1500} />
+          <Chip x={430} y={258} text={bi("rolled back (aborted)", "تراجع عنها النظام")} tone="muted" center d={1700} />
         </>
       ) : (
         <>
@@ -152,36 +152,16 @@ function Deadlock({ control }: { control: string }) {
           <Arrow pts={[[192, 180], [398, 84]]} tone="danger" dashed d={1000} />
           <Arrow pts={[[398, 180], [192, 84]]} tone="danger" dashed d={1250} />
           <Text x={295} y={100} text={bi("waits for", "تنتظر")} tone="danger" size={11} d={1300} />
-          <Text x={295} y={256} text={bi("a cycle: deadlock", "دورة: جمود")} tone="danger" size={13} d={1600} />
+          <Text x={295} y={256} text={bi("none can proceed: deadlock", "لا تستطيع أي منهما المتابعة: جمود")} tone="danger" size={13} d={1600} />
         </>
       )}
     </Svg>
   );
 }
 
-function Durable() {
-  return (
-    <Svg>
-      <Box x={40} y={30} w={210} h={76} label={bi("Memory buffers", "المخازن المؤقتة في الذاكرة")} sub={`A=${ok.final.A}  B=${ok.final.B}`} tone="slate" d={0} />
-      <Arrow pts={[[140, 106], [136, 154]]} tone="gold" d={400} label={bi("COMMIT logged first", "تُسجَّل COMMIT أولًا")} labelAt={[244, 128]} labelTone="gold" />
-      <Cylinder x={60} y={158} w={150} h={96} tone="gold" label={bi("Log", "السجل")} sub="T1 COMMIT" d={600} />
-      <Cylinder x={350} y={158} w={160} h={96} tone="navy" label={bi("Data on disk", "البيانات على القرص")} sub={`A=${START.A}  B=${START.B}`} d={200} />
-      <Chip x={420} y={62} text={bi("crash: memory lost", "تعطّل: ضاعت الذاكرة")} tone="danger" center d={1100} />
-      <Fade d={1200}>
-        <Box x={40} y={30} w={210} h={76} label={bi("Memory buffers", "المخازن المؤقتة في الذاكرة")} sub={bi("lost", "ضاعت")} tone="muted" />
-      </Fade>
-      <Arrow pts={[[212, 214], [346, 214]]} tone="success" d={1700} label={bi("redo from the log", "إعادة التنفيذ من السجل")} labelAt={[280, 192]} labelTone="success" />
-      <Fade d={2300}>
-        <Cylinder x={350} y={158} w={160} h={96} tone="success" label={bi("Data on disk", "البيانات على القرص")} sub={`A=${ok.final.A}  B=${ok.final.B}`} />
-      </Fade>
-    </Svg>
-  );
-}
-
 export const Scene = sceneSet<PanelIdOf<typeof transactions>>({
-  acid: Acid,
+  transfer: Transfer,
   crash: Crash,
-  "lost-update": LostUpdate,
+  locks: Locks,
   deadlock: Deadlock,
-  durable: Durable,
 });

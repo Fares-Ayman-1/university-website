@@ -1,0 +1,629 @@
+---
+number: 4
+title: Schema Refinement and Normal Forms
+titleAr: "تحسين المخطط والصيغ العادية"
+summary: The problems redundancy causes, functional dependencies and how to reason about them, attribute closure and keys, then normalization step by step into 1NF, 2NF and 3NF, with BCNF as the stronger test.
+summaryAr: "المشكلات التي يسببها التكرار (redundancy)، والاعتمادات الوظيفية (functional dependencies) وكيفية الاستدلال بها، وإغلاق السمات والمفاتيح، ثم التطبيع (normalization) خطوة بخطوة إلى 1NF و 2NF و 3NF، مع BCNF بوصفها الاختبار الأقوى."
+topics: [Redundancy, Update, insertion and deletion anomalies, Functional dependencies, Inference rules, Attribute closure, Keys, Prime and nonprime attributes, 1NF, 2NF, 3NF, BCNF]
+duration: 75 min study
+sources: []
+bookRefs:
+  - book: db-book
+    chapter: Ch 4 · Schema Refinement and Normal Forms
+    pages: "91–117"
+---
+
+<Objectives>
+
+- Explain the four problems caused by **redundancy**.
+  <Ar>شرح المشكلات الأربع التي يسببها **التكرار (redundancy)**.</Ar>
+- Read and check a **functional dependency (FD)** on a relation instance.
+  <Ar>قراءة **اعتماد وظيفي (FD)** والتحقق منه على نسخة علاقة.</Ar>
+- Infer new FDs with the **rules**, and compute the **closure** of a set of attributes.
+  <Ar>استنتاج اعتمادات وظيفية جديدة باستخدام **القواعد**، وحساب **إغلاق (closure)** مجموعة من السمات.</Ar>
+- Find the **keys** of a relation, and its **prime** and **nonprime** attributes.
+  <Ar>إيجاد **مفاتيح** العلاقة وسماتها **الأولية (prime)** و**غير الأولية (nonprime)**.</Ar>
+- Normalize a relation into **1NF**, **2NF** and **3NF**, and test for **BCNF**.
+  <Ar>تطبيع علاقة إلى **1NF** و**2NF** و**3NF**، واختبار **BCNF**.</Ar>
+
+</Objectives>
+
+## Problems caused by redundancy
+
+<Ar>المشكلات التي يسببها التكرار</Ar>
+
+Instead of the two relations `Faculties` and `Departments`, suppose the university used a single relation. Some queries would need fewer joins, so it looks like a good idea:
+
+<Ar>افترض أن الجامعة استخدمت علاقة واحدة بدلًا من `Faculties` و`Departments`. ستحتاج بعض الاستعلامات إلى عمليات ربط أقل، فتبدو الفكرة جيدة:</Ar>
+
+{/* data-table */}
+
+| ID <Ar>الرقم</Ar> | name <Ar>الاسم</Ar> | salary <Ar>الراتب</Ar> | dept_name <Ar>القسم</Ar> | building <Ar>المبنى</Ar> | budget <Ar>الميزانية</Ar> |
+|---|---|---|---|---|---|
+| 22222 | Einstein | 95000 | Physics | Watson | 70000 |
+| 12121 | Wu | 90000 | Finance | Painter | 120000 |
+| 32343 | El Said | 60000 | History | Painter | 50000 |
+| 45565 | Katz | 75000 | **Comp. Sci.** | **Taylor** | **100000** |
+| 98345 | Kim | 80000 | Elec. Eng. | Taylor | 85000 |
+| 76766 | Crick | 72000 | Biology | Watson | 90000 |
+| 10101 | Srinivasan | 65000 | **Comp. Sci.** | **Taylor** | **100000** |
+| 58583 | Califieri | 62000 | History | Painter | 50000 |
+| 83821 | Brandt | 92000 | **Comp. Sci.** | **Taylor** | **100000** |
+| 15151 | Mozart | 40000 | Music | Packard | 80000 |
+| 33456 | Gold | 87000 | Physics | Watson | 70000 |
+| 76543 | Singh | 80000 | Finance | Painter | 120000 |
+
+This is `Inst_dept`. A department's building and budget are repeated **once for each faculty member**: (Taylor, 100000) is stored with Katz, Srinivasan and Brandt. Storing the same information redundantly leads to four problems:
+
+<Ar>هذه هي العلاقة `Inst_dept`. يتكرر مبنى القسم وميزانيته **مرة لكل عضو هيئة تدريس**: فالقيمتان (Taylor, 100000) مخزَّنتان مع Katz و Srinivasan و Brandt. ويؤدي تخزين المعلومة نفسها مكررة إلى أربع مشكلات:</Ar>
+
+| Problem <Ar>المشكلة</Ar> | In Inst_dept <Ar>في Inst_dept</Ar> |
+|---|---|
+| **Increased storage** <Ar>**زيادة التخزين**</Ar> | The same values take space, and cost, many times <Ar>تشغل القيم نفسها مساحة وتكلفة مرات عديدة</Ar> |
+| **Update anomaly** <Ar>**شذوذ التحديث**</Ar> | Changing the Comp. Sci. budget in one tuple but not the others creates an inconsistency <Ar>تغيير ميزانية Comp. Sci. في صف دون غيره يسبب عدم اتساق</Ar> |
+| **Insertion anomaly** <Ar>**شذوذ الإدراج**</Ar> | A new department can't be added until its first faculty member is hired <Ar>لا يمكن إضافة قسم جديد قبل تعيين أول عضو هيئة تدريس فيه</Ar> |
+| **Deletion anomaly** <Ar>**شذوذ الحذف**</Ar> | Deleting the last faculty member of a department erases the department too <Ar>حذف آخر عضو هيئة تدريس في قسم يمحو معلومات القسم أيضًا</Ar> |
+
+<Callout type="note" title="Do null values help?" titleAr="هل تفيد قيم null؟">
+  Only in some cases. They can address insertion and deletion anomalies by leaving the missing data null, but they can't eliminate redundant storage or update anomalies: the repeated values are still there. And the primary key can never be null, so in <code>Inst_dept</code> a department with no faculty member still has no ID to store.
+
+  <Ar>في بعض الحالات فقط. يمكنها معالجة شذوذ الإدراج والحذف بترك البيانات الناقصة null، لكنها لا تلغي التخزين المكرر ولا شذوذ التحديث، لأن القيم المكررة ما زالت موجودة. كما أن المفتاح الأساسي لا يمكن أن يكون null، فالقسم الذي لا عضو هيئة تدريس فيه لا يجد قيمة ID تُخزَّن في <code>Inst_dept</code>.</Ar>
+</Callout>
+
+Intuitively, redundancy arises when a schema forces an association between attributes that isn't natural. The refinement strategy is **decomposition**: replace the relation with smaller ones. **Functional dependencies** show where it is needed.
+
+<Ar>من الناحية الحدسية، ينشأ التكرار عندما يفرض المخطط ارتباطًا غير طبيعي بين السمات. واستراتيجية التحسين هي **التفكيك (decomposition)**: استبدال العلاقة بعلاقات أصغر. وتبيّن **الاعتمادات الوظيفية** أين نحتاج إليه.</Ar>
+
+## Functional dependencies
+
+<Ar>الاعتمادات الوظيفية</Ar>
+
+Each department is in a single building and has a single budget. So for a given `dept_name` there is only one possible `building` and one possible `budget`: `dept_name` **determines** them.
+
+<Ar>لكل قسم مبنى واحد وميزانية واحدة. ولذلك لا توجد لقيمة معيّنة من `dept_name` إلا قيمة واحدة ممكنة لكل من `building` و`budget`: أي أن `dept_name` **يحددهما**.</Ar>
+
+<Definition term="Functional dependency (FD)" termAr="الاعتماد الوظيفي">
+  If two tuples of R agree on all of the attributes A₁, …, Aₙ, then they must also agree on all of B₁, …, Bₘ. We say that A₁…Aₙ <strong>functionally determine</strong> B₁…Bₘ.
+
+  <Ar>إذا اتفق صفان من R في كل السمات A₁, …, Aₙ فيجب أن يتفقا أيضًا في كل السمات B₁, …, Bₘ. ونقول إن A₁…Aₙ <strong>تحدد وظيفيًا</strong> B₁…Bₘ.</Ar>
+</Definition>
+
+$$
+A_1 A_2 \dots A_n \rightarrow B_1 B_2 \dots B_m
+$$
+
+**Example.** Which FD is true in this instance of `Movies1`?
+
+<Ar>**مثال.** أي اعتماد وظيفي صحيح في هذه النسخة من `Movies1`؟</Ar>
+
+{/* data-table */}
+
+| title <Ar>العنوان</Ar> | year <Ar>السنة</Ar> | length <Ar>المدة</Ar> | genre <Ar>النوع</Ar> | studioName <Ar>الاستوديو</Ar> | starName <Ar>اسم النجم</Ar> |
+|---|---|---|---|---|---|
+| Star Wars | 1977 | 124 | SciFi | Fox | Carrie Fisher |
+| Star Wars | 1977 | 124 | SciFi | Fox | Mark Hamill |
+| Star Wars | 1977 | 124 | SciFi | Fox | Harrison Ford |
+| Gone With the Wind | 1939 | 231 | drama | MGM | Vivien Leigh |
+| Wayne's World | 1992 | 95 | comedy | Paramount | Dana Carvey |
+| Wayne's World | 1992 | 95 | comedy | Paramount | Mike Meyers |
+
+- `title, year → length, genre, studioName` is **true**: tuples with the same title and year agree on all three.
+  <Ar>الاعتماد `title, year → length, genre, studioName` **صحيح**: الصفوف المتفقة في العنوان والسنة تتفق في السمات الثلاث.</Ar>
+- `title, year → starName` is **false**: the three Star Wars tuples have different stars.
+  <Ar>الاعتماد `title, year → starName` **خاطئ**: لصفوف Star Wars الثلاثة نجوم مختلفون.</Ar>
+
+<Definition term="Trivial FD" termAr="الاعتماد البديهي">
+  An FD whose right side is a <strong>subset of its left side</strong>, such as title, year → title. It holds in every relation.
+
+  <Ar>اعتماد وظيفي طرفه الأيمن <strong>مجموعة جزئية من طرفه الأيسر</strong>، مثل title, year → title، وهو صحيح في كل علاقة.</Ar>
+</Definition>
+
+### Rules for inferring FDs
+
+<Ar>قواعد استنتاج الاعتمادات الوظيفية</Ar>
+
+| Rule <Ar>القاعدة</Ar> | If you have <Ar>إذا كان لديك</Ar> | Then <Ar>فإن</Ar> |
+|---|---|---|
+| **1. Transitivity** <Ar>**التعدي**</Ar> | $A \to B$, $B \to C$ | $A \to C$ |
+| **2. Decomposition** (splitting) <Ar>**التفكيك**</Ar> | $X \to B_1 B_2 \dots B_m$ | $X \to B_i$ for each $i$ <Ar>لكل $i$</Ar> |
+| **3. Union** (combining) <Ar>**الاتحاد**</Ar> | $X \to B_i$ for each $i$ <Ar>لكل $i$</Ar> | $X \to B_1 B_2 \dots B_m$ |
+| **4. Composition** <Ar>**التركيب**</Ar> | $X \to B_1$, $Y \to B_2$ | $XY \to B_1 B_2$ |
+| **5. Augmentation** <Ar>**الزيادة**</Ar> | $X \to Y$ | $XZ \to YZ$ for any $Z$ <Ar>لأي $Z$</Ar> |
+
+**Trivial-dependency rule.** Attributes on the right that also appear on the left can be removed, and the FD stays equivalent.
+
+<Ar>**قاعدة الاعتماد البديهي.** يمكن حذف السمات الموجودة في الطرف الأيمن إذا كانت موجودة أيضًا في الطرف الأيسر، ويبقى الاعتماد مكافئًا.</Ar>
+
+A set of FDs S **follows from** a set T if every instance that satisfies T also satisfies S. Two sets are **equivalent** if each follows from the other.
+
+<Ar>مجموعة الاعتمادات S **تنتج من** المجموعة T إذا كانت كل نسخة تحقق T تحقق S أيضًا. وتكون المجموعتان **متكافئتين** إذا نتجت كل منهما من الأخرى.</Ar>
+
+**Example.** For R(A, B, C, D, E, F) with A → BC, CD → F and BE → D, is AE → CDF true?
+
+<Ar>**مثال.** للعلاقة R(A, B, C, D, E, F) مع الاعتمادات A → BC و CD → F و BE → D، هل AE → CDF صحيح؟</Ar>
+
+| Step <Ar>الخطوة</Ar> | FD <Ar>الاعتماد</Ar> | Why <Ar>السبب</Ar> |
+|---|---|---|
+| 1 | $BCE \to CD$, so $BCE \to D$ <Ar>إذن</Ar> | $BE \to D$ augmented with C, then decomposed <Ar>زيادة C ثم التفكيك</Ar> |
+| 2 | $AE \to BCE$ | $A \to BC$ augmented with E <Ar>زيادة E</Ar> |
+| 3 | $AE \to D$ | Transitivity of 2 and 1 <Ar>التعدي من 2 و 1</Ar> |
+| 4 | $AE \to CD$ | Union of 2 and 3, then decomposition <Ar>اتحاد 2 و 3 ثم التفكيك</Ar> |
+| 5 | $AE \to F$ | Transitivity with $CD \to F$ <Ar>التعدي مع هذا الاعتماد المعطى</Ar> |
+| 6 | $AE \to CDF$ ✓ | Union of 4 and 5 <Ar>اتحاد 4 و 5</Ar> |
+
+### Closure of a set of attributes
+
+<Ar>إغلاق مجموعة من السمات</Ar>
+
+<Definition term="Closure, A⁺" termAr="الإغلاق">
+  The attributes of A together with every attribute they determine, using the given FDs.
+
+  <Ar>سمات المجموعة A مضافًا إليها كل سمة تحددها باستخدام الاعتمادات الوظيفية المعطاة.</Ar>
+</Definition>
+
+<Steps>
+
+1. Start with A⁺ = A.
+   <Ar>ابدأ بالمجموعة A⁺ = A.</Ar>
+2. If necessary, split the FDs so that each has a **single attribute on the right**.
+   <Ar>عند الحاجة فكّك الاعتمادات ليكون في **الطرف الأيمن سمة واحدة** لكل منها.</Ar>
+3. Find an FD whose left side is entirely in A⁺ but whose right side isn't. Add the right side to A⁺, and repeat.
+   <Ar>ابحث عن اعتماد طرفه الأيسر كله داخل A⁺ وطرفه الأيمن ليس فيها. أضف الطرف الأيمن إلى A⁺ وكرّر.</Ar>
+4. Stop when nothing more can be added.
+   <Ar>توقف عندما لا يمكن إضافة أي سمة أخرى.</Ar>
+
+</Steps>
+
+**Example.** R(A, B, C, D, E, F) with AB → C, BC → AD, D → E and CF → B. Compute \{A, B\}⁺:
+
+<Ar>**مثال.** R(A, B, C, D, E, F) مع الاعتمادات AB → C و BC → AD و D → E و CF → B. احسب \{A, B\}⁺:</Ar>
+
+| FD used <Ar>الاعتماد المستخدم</Ar> | Closure so far <Ar>الإغلاق حتى الآن</Ar> |
+|---|---|
+| Start <Ar>البداية</Ar> | $\{A, B\}$ |
+| $AB \to C$ | $\{A, B, C\}$ |
+| $BC \to D$ | $\{A, B, C, D\}$ |
+| $D \to E$ | $\{A, B, C, D, E\}$ |
+
+CF → B can't be used, because F never enters the closure. So \{A, B\}⁺ = \{A, B, C, D, E\}.
+
+<Ar>لا يمكن استخدام CF → B لأن F لا تدخل الإغلاق أبدًا. إذن \{A, B\}⁺ = \{A, B, C, D, E\}.</Ar>
+
+**Testing an FD.** X → B follows from the given FDs exactly when B is in X⁺:
+
+<Ar>**اختبار اعتماد وظيفي.** ينتج X → B من الاعتمادات المعطاة بالضبط عندما تكون B في X⁺:</Ar>
+
+- AB → D **follows**: D is in \{A, B\}⁺.
+  <Ar>الاعتماد AB → D **ينتج**: لأن D موجودة في \{A, B\}⁺.</Ar>
+- D → A **doesn't follow**: \{D\}⁺ = \{D, E\}, and A isn't in it.
+  <Ar>الاعتماد D → A **لا ينتج**: لأن \{D\}⁺ = \{D, E\} ولا تحتوي على A.</Ar>
+
+### Keys, defined with FDs
+
+<Ar>تعريف المفاتيح بالاعتمادات الوظيفية</Ar>
+
+<Definition term="Key" termAr="المفتاح">
+  A set of attributes that (1) <strong>functionally determines all the other attributes</strong> of R, and (2) is <strong>minimal</strong>: no proper subset of it does.
+
+  <Ar>مجموعة من السمات (1) <strong>تحدد وظيفيًا كل السمات الأخرى</strong> في R، و(2) <strong>أصغرية</strong>: لا تفعل ذلك أي مجموعة جزئية فعلية منها.</Ar>
+</Definition>
+
+**Example.** \{title, year, starName\} is a key of `Movies1`:
+
+<Ar>**مثال.** المجموعة \{title, year, starName\} مفتاح للعلاقة `Movies1`:</Ar>
+
+- It determines everything: title and year determine length, genre and studioName, and starName is already in the set.
+  <Ar>تحدد كل شيء: يحدد title و year كلًّا من length و genre و studioName، والسمة starName موجودة في المجموعة أصلًا.</Ar>
+- \{title, year\} isn't a key: it doesn't determine starName.
+  <Ar>المجموعة \{title, year\} ليست مفتاحًا: لا تحدد starName.</Ar>
+- \{year, starName\} isn't a key: a star can be in two movies in the same year. \{title, starName\} isn't either: two movies with the same title can be made in different years with the same star.
+  <Ar>المجموعة \{year, starName\} ليست مفتاحًا: قد يشارك نجم في فيلمين في السنة نفسها. وكذلك \{title, starName\}: قد يُنتج فيلمان بالعنوان نفسه في سنتين مختلفتين وبالنجم نفسه.</Ar>
+
+An attribute is **prime** if it is a member of some candidate key, and **nonprime** if it isn't a member of any.
+
+<Ar>تكون السمة **أولية (prime)** إذا كانت جزءًا من مفتاح مرشَّح ما، و**غير أولية (nonprime)** إذا لم تكن جزءًا من أي مفتاح مرشَّح.</Ar>
+
+## Normalization
+
+<Ar>التطبيع</Ar>
+
+**Normalization** takes a relation schema through a series of tests to certify that it satisfies a certain **normal form**. A schema that fails a test is decomposed into smaller schemas that pass it. The objective is to minimize (1) redundancy and (2) insertion, deletion and update anomalies.
+
+<Ar>يمرّر **التطبيع (normalization)** مخطط العلاقة عبر سلسلة من الاختبارات للتأكد من أنه يحقق **صيغة عادية (normal form)** معيّنة. والمخطط الذي يفشل في اختبار يُفكَّك إلى مخططات أصغر تجتازه. والهدف تقليل (1) التكرار و(2) شذوذ الإدراج والحذف والتحديث.</Ar>
+
+| Form <Ar>الصيغة</Ar> | Test <Ar>الاختبار</Ar> |
+|---|---|
+| **1NF** <Ar>الأولى</Ar> | Every field holds atomic (indivisible) values <Ar>يحتوي كل حقل على قيم ذرية (غير قابلة للتجزئة)</Ar> |
+| **2NF** <Ar>الثانية</Ar> | 1NF, and no **partial** dependency on the primary key <Ar>1NF، ولا يوجد اعتماد **جزئي** على المفتاح الأساسي</Ar> |
+| **3NF** <Ar>الثالثة</Ar> | 2NF, and no **transitive** dependency on the primary key <Ar>2NF، ولا يوجد اعتماد **متعدٍّ** على المفتاح الأساسي</Ar> |
+| **BCNF** <Ar>بويس-كود</Ar> | Every **determinant** (left side of an FD) is a candidate key <Ar>كل **محدِّد (determinant)**، أي الطرف الأيسر لاعتماد وظيفي، مفتاح مرشَّح</Ar> |
+
+### First normal form (1NF)
+
+<Ar>الصيغة العادية الأولى (1NF)</Ar>
+
+1NF disallows multivalued attributes, composite attributes and their combinations: each value must be **single and atomic**. This `DEPARTMENT` isn't in 1NF, because a department can have several locations. If the domain of `Dlocations` is single locations, `Dnumber` doesn't determine it. If the domain is sets of locations, `Dnumber → Dlocations` holds, but the values aren't atomic:
+
+<Ar>تمنع 1NF السمات متعددة القيم والسمات المركبة وتوليفاتهما: يجب أن تكون كل قيمة **مفردة وذرية (atomic)**. والعلاقة `DEPARTMENT` التالية ليست في 1NF لأن القسم قد تكون له عدة مواقع. فإذا كان نطاق `Dlocations` مواقع مفردة فإن `Dnumber` لا يحددها، وإذا كان النطاق مجموعات من المواقع صح الاعتماد `Dnumber → Dlocations` لكن القيم ليست ذرية:</Ar>
+
+{/* data-table */}
+
+| Dname <Ar>اسم القسم</Ar> | Dnumber <Ar>رقم القسم</Ar> | Dmgr_ssn <Ar>رقم المدير</Ar> | Dlocations <Ar>المواقع</Ar> |
+|---|---|---|---|
+| Research | 5 | 333445555 | \{Bellaire, Sugarland, Houston\} |
+| Administration | 4 | 987654321 | \{Stafford\} |
+| Headquarters | 1 | 888665555 | \{Houston\} |
+
+**Solution 1 (best): a separate relation.** Move `Dlocations` to a new relation together with the primary key `Dnumber`. Its key is the combination \{Dnumber, Dlocation\}:
+
+<Ar>**الحل 1 (الأفضل): علاقة منفصلة.** انقل `Dlocations` إلى علاقة جديدة مع المفتاح الأساسي `Dnumber`، ومفتاحها التوليفة \{Dnumber, Dlocation\}:</Ar>
+
+<Grid cols={2}>
+<div>
+
+`DEPARTMENT`
+
+{/* data-table */}
+
+| Dname <Ar>اسم القسم</Ar> | Dnumber <Ar>رقم القسم</Ar> | Dmgr_ssn <Ar>رقم المدير</Ar> |
+|---|---|---|
+| Research | 5 | 333445555 |
+| Administration | 4 | 987654321 |
+| Headquarters | 1 | 888665555 |
+
+</div>
+<div>
+
+`DEPT_LOCATIONS`
+
+{/* data-table */}
+
+| Dnumber <Ar>رقم القسم</Ar> | Dlocation <Ar>الموقع</Ar> |
+|---|---|
+| 1 | Houston |
+| 4 | Stafford |
+| 5 | Bellaire |
+| 5 | Sugarland |
+| 5 | Houston |
+
+</div>
+</Grid>
+
+**Solution 2 (rarely adopted): expand the key.** Keep one relation with a separate tuple for each location and the key \{Dnumber, Dlocation\}. The Research tuple then appears three times, so redundancy is back. Later normalization steps would decompose it into solution 1 anyway.
+
+<Ar>**الحل 2 (نادرًا ما يُستخدم): توسيع المفتاح.** احتفظ بعلاقة واحدة فيها صف منفصل لكل موقع ومفتاحها \{Dnumber, Dlocation\}. عندها يظهر صف Research ثلاث مرات، فيعود التكرار. وستفككه خطوات التطبيع التالية إلى الحل 1 على أي حال.</Ar>
+
+#### Nested relations
+
+<Ar>العلاقات المتداخلة</Ar>
+
+1NF also disallows multivalued attributes that are themselves composite. In `EMP_PROJ(Ssn, Ename, {PROJS(Pnumber, Hours)})` each tuple contains a whole relation of projects (three of the book's eight employees):
+
+<Ar>تمنع 1NF أيضًا السمات متعددة القيم التي هي نفسها مركبة. ففي `EMP_PROJ(Ssn, Ename, {PROJS(Pnumber, Hours)})` يحتوي كل صف على علاقة كاملة من المشاريع (ثلاثة من موظفي الكتاب الثمانية):</Ar>
+
+{/* data-table */}
+
+| Ssn <Ar>رقم الضمان</Ar> | Ename <Ar>اسم الموظف</Ar> | Pnumber <Ar>رقم المشروع</Ar> | Hours <Ar>الساعات</Ar> |
+|---|---|---|---|
+| 123456789 | Smith, John B. | 1 | 32.5 |
+| | | 2 | 7.5 |
+| 666884444 | Narayan, Ramesh K. | 3 | 40.0 |
+| 453453453 | English, Joyce A. | 1 | 20.0 |
+| | | 2 | 20.0 |
+
+`Ssn` is the primary key, and `Pnumber` is the **partial key** of the nested relation: it is unique only within one tuple. To reach 1NF, move the nested attributes to a new relation and **propagate the primary key** into it:
+
+<Ar>السمة `Ssn` هي المفتاح الأساسي، و`Pnumber` **مفتاح جزئي (partial key)** للعلاقة المتداخلة: فهي فريدة داخل الصف الواحد فقط. وللوصول إلى 1NF انقل السمات المتداخلة إلى علاقة جديدة و**مرّر المفتاح الأساسي** إليها:</Ar>
+
+| Relation <Ar>العلاقة</Ar> | Key <Ar>المفتاح</Ar> |
+|---|---|
+| `EMP_PROJ1(Ssn, Ename)` | Ssn <Ar>سمة واحدة</Ar> |
+| `EMP_PROJ2(Ssn, Pnumber, Hours)` | \{Ssn, Pnumber\} <Ar>سمتان معًا</Ar> |
+
+### Second normal form (2NF)
+
+<Ar>الصيغة العادية الثانية (2NF)</Ar>
+
+- **Full** functional dependency X → Y: removing any attribute from X breaks it.
+  <Ar>اعتماد وظيفي **كامل (full)** X → Y: حذف أي سمة من X يبطله.</Ar>
+- **Partial** dependency: some attribute can be removed from X and the dependency still holds.
+  <Ar>اعتماد **جزئي (partial)**: يمكن حذف سمة ما من X ويظل الاعتماد صحيحًا.</Ar>
+
+<Definition term="2NF" termAr="الصيغة العادية الثانية">
+  Every nonprime attribute is <strong>fully functionally dependent</strong> on the primary key. If the key is a single attribute, the test need not be applied at all.
+
+  <Ar>كل سمة غير أولية <strong>معتمدة وظيفيًا اعتمادًا كاملًا</strong> على المفتاح الأساسي. وإذا كان المفتاح سمة واحدة فلا حاجة إلى الاختبار أصلًا.</Ar>
+</Definition>
+
+**Example.** `EMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation)` with key \{Ssn, Pnumber\}:
+
+<Ar>**مثال.** `EMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation)` ومفتاحها \{Ssn, Pnumber\}:</Ar>
+
+| FD <Ar>الاعتماد</Ar> | Kind <Ar>نوعه</Ar> | Goes to <Ar>ينتقل إلى</Ar> |
+|---|---|---|
+| FD1: \{Ssn, Pnumber\} → Hours <Ar>على المفتاح كله</Ar> | Full <Ar>كامل</Ar> | `EP1(Ssn, Pnumber, Hours)` |
+| FD2: Ssn → Ename <Ar>على جزء من المفتاح</Ar> | Partial ✗ <Ar>جزئي</Ar> | `EP2(Ssn, Ename)` |
+| FD3: Pnumber → Pname, Plocation <Ar>على جزء من المفتاح</Ar> | Partial ✗ <Ar>جزئي</Ar> | `EP3(Pnumber, Pname, Plocation)` |
+
+FD2 and FD3 violate 2NF. In the decomposition, each nonprime attribute stays only with the part of the key it fully depends on, so EP1, EP2 and EP3 are in 2NF.
+
+<Ar>يخالف FD2 و FD3 الصيغة 2NF. وفي التفكيك تبقى كل سمة غير أولية مع جزء المفتاح الذي تعتمد عليه اعتمادًا كاملًا فقط، فتكون EP1 و EP2 و EP3 في 2NF.</Ar>
+
+### Third normal form (3NF)
+
+<Ar>الصيغة العادية الثالثة (3NF)</Ar>
+
+X → Y is a **transitive dependency** if there is a set of attributes Z, neither a candidate key nor a subset of any key, with both X → Z and Z → Y.
+
+<Ar>يكون X → Y **اعتمادًا متعديًا (transitive)** إذا وُجدت مجموعة سمات Z ليست مفتاحًا مرشَّحًا ولا مجموعة جزئية من أي مفتاح، بحيث يصح X → Z و Z → Y معًا.</Ar>
+
+<Definition term="3NF" termAr="الصيغة العادية الثالثة">
+  The relation is in 2NF, and no nonprime attribute is <strong>transitively dependent</strong> on the primary key. In simpler terms: no non-key attribute depends on another non-key attribute.
+
+  <Ar>العلاقة في 2NF، ولا توجد سمة غير أولية <strong>تعتمد اعتمادًا متعديًا</strong> على المفتاح الأساسي. وببساطة: لا تعتمد سمة غير مفتاحية على سمة غير مفتاحية أخرى.</Ar>
+</Definition>
+
+**Example.** `EMP_DEPT(Ename, Ssn, Bdate, Address, Dnumber, Dname, Dmgr_ssn)` with key Ssn. It is in 2NF, because the key is a single attribute. It isn't in 3NF: Ssn → Dnumber and Dnumber → Dname, Dmgr_ssn, and Dnumber isn't a key.
+
+<Ar>**مثال.** `EMP_DEPT(Ename, Ssn, Bdate, Address, Dnumber, Dname, Dmgr_ssn)` ومفتاحها Ssn. هي في 2NF لأن المفتاح سمة واحدة، لكنها ليست في 3NF: لأن Ssn → Dnumber و Dnumber → Dname, Dmgr_ssn، والسمة Dnumber ليست مفتاحًا.</Ar>
+
+```sql title="3NF decomposition (key first)"
+ED1 (Ssn, Ename, Bdate, Address, Dnumber)
+ED2 (Dnumber, Dname, Dmgr_ssn)
+```
+
+ED1 and ED2 hold independent facts about employees and departments. Their **natural join recovers** `EMP_DEPT` without generating spurious tuples.
+
+<Ar>تحتوي ED1 و ED2 على حقائق مستقلة عن الموظفين والأقسام، و**يستعيد الربط الطبيعي بينهما** العلاقة `EMP_DEPT` دون إنتاج صفوف زائفة (spurious tuples).</Ar>
+
+**Two more violations of 3NF**
+
+<Ar>**مخالفتان أخريان للصيغة 3NF**</Ar>
+
+- `Patient(PatientID, DoctorID, DoctorName)`: DoctorName depends on DoctorID, so a doctor's name is repeated for each patient. Store doctors in a separate `Doctor` relation, referenced by a foreign key.
+  <Ar>العلاقة `Patient(PatientID, DoctorID, DoctorName)`: يعتمد DoctorName على DoctorID، فيتكرر اسم الطبيب مع كل مريض. خزّن الأطباء في علاقة منفصلة `Doctor` يشير إليها مفتاح أجنبي.</Ar>
+- `Tournament`, with key \{Name, Year\}:
+  <Ar>العلاقة `Tournament` ومفتاحها \{Name, Year\}:</Ar>
+
+{/* data-table */}
+
+| Name <Ar>الاسم</Ar> | Year <Ar>السنة</Ar> | WinnerID <Ar>رقم الفائز</Ar> | WinnerName <Ar>اسم الفائز</Ar> | WinnerBirthdate <Ar>ميلاد الفائز</Ar> |
+|---|---|---|---|---|
+| Indiana Invitational | 1998 | 1 | Al Fredrickson | 1975-07-21 |
+| Cleveland Open | 1999 | 2 | Bob Albertson | 1968-09-28 |
+| Des Moines Masters | 1999 | 1 | Al Fredrickson | 1975-07-21 |
+| Indiana Invitational | 1999 | 3 | Chip Masterson | 1977-03-14 |
+
+The winner's name and birthdate depend on WinnerID, so a winner of two tournaments could be given two different birthdates. After the decomposition that isn't possible:
+
+<Ar>يعتمد اسم الفائز وتاريخ ميلاده على WinnerID، فقد يُعطى الفائز ببطولتين تاريخي ميلاد مختلفين. وبعد التفكيك يصبح ذلك مستحيلًا:</Ar>
+
+<Grid cols={2}>
+<div>
+
+`Tournament`
+
+{/* data-table */}
+
+| Name <Ar>الاسم</Ar> | Year <Ar>السنة</Ar> | WinnerID <Ar>رقم الفائز</Ar> |
+|---|---|---|
+| Indiana Invitational | 1998 | 1 |
+| Cleveland Open | 1999 | 2 |
+| Des Moines Masters | 1999 | 1 |
+| Indiana Invitational | 1999 | 3 |
+
+</div>
+<div>
+
+`Winner`
+
+{/* data-table */}
+
+| WinnerID <Ar>رقم الفائز</Ar> | Name <Ar>الاسم</Ar> | Birthdate <Ar>تاريخ الميلاد</Ar> |
+|---|---|---|
+| 1 | Al Fredrickson | 1975-07-21 |
+| 2 | Bob Albertson | 1968-09-28 |
+| 3 | Chip Masterson | 1977-03-14 |
+
+</div>
+</Grid>
+
+`WinnerID` in `Tournament` is now a **foreign key** that references `Winner`.
+
+<Ar>أصبح `WinnerID` في `Tournament` **مفتاحًا أجنبيًا** يشير إلى `Winner`.</Ar>
+
+### Boyce-Codd normal form (BCNF)
+
+<Ar>صيغة بويس-كود العادية (BCNF)</Ar>
+
+BCNF is a stronger definition of 3NF. To verify it, list all the **determinants** (the left sides of the FDs) and check that each one is a **candidate key**. A relation in BCNF is automatically in 3NF, 2NF and 1NF as well. Lecture 5 has an example with students and dorms.
+
+<Ar>صيغة BCNF تعريف أقوى للصيغة 3NF. وللتحقق منها اذكر كل **المحدِّدات (determinants)**، أي الأطراف اليسرى للاعتمادات، وتأكد أن كلًّا منها **مفتاح مرشَّح**. والعلاقة التي في BCNF هي تلقائيًا في 3NF و 2NF و 1NF أيضًا. وفي المحاضرة 5 مثال على ذلك عن الطلاب والسكن.</Ar>
+
+## Book notes
+
+<Ar>ملاحظات على الكتاب</Ar>
+
+<Callout type="note" title="Small slips in the printed chapter" titleAr="أخطاء صغيرة في الفصل المطبوع">
+  P. 92 calls <code>Inst_dept</code> a cartesian product of Faculties and Departments, but the instance pairs each faculty member only with their own department. Two figures are numbered 4.4. Example 4.5 cites "Fig. 14.3(b)" and Example 4.6 cites "Fig. 4.3(a)"; both relations are in the second Fig. 4.4 (p. 110).
+
+  <Ar>تصف صفحة 92 العلاقة <code>Inst_dept</code> بأنها ضرب ديكارتي للعلاقتين Faculties و Departments، لكن النسخة تقرن كل عضو هيئة تدريس بقسمه فقط. ويحمل شكلان الرقم 4.4. ويشير المثال 4.5 إلى «Fig. 14.3(b)» والمثال 4.6 إلى «Fig. 4.3(a)»، والعلاقتان موجودتان في الشكل 4.4 الثاني (ص 110).</Ar>
+</Callout>
+
+<Takeaways>
+
+- Redundancy costs storage and causes **update**, **insertion** and **deletion** anomalies.
+  <Ar>يكلّف التكرار مساحة تخزين ويسبب شذوذ **التحديث** و**الإدراج** و**الحذف**.</Ar>
+- X → Y: tuples that agree on X must agree on Y.
+  <Ar>X → Y: الصفوف المتفقة في X يجب أن تتفق في Y.</Ar>
+- The **closure** X⁺ answers two questions: does an FD follow, and does X determine every attribute? (A key must also be minimal.)
+  <Ar>يجيب **الإغلاق** X⁺ عن سؤالين: هل ينتج اعتماد معيّن؟ وهل تحدد X كل السمات؟ (ويجب أن يكون المفتاح أصغريًا أيضًا.)</Ar>
+- **1NF**: atomic values. **2NF**: no partial dependency. **3NF**: no transitive dependency. **BCNF**: every determinant is a candidate key.
+  <Ar>**1NF**: قيم ذرية. **2NF**: لا اعتماد جزئي. **3NF**: لا اعتماد متعدٍّ. **BCNF**: كل محدِّد مفتاح مرشَّح.</Ar>
+
+</Takeaways>
+
+## Practice
+
+<Ar>تدريب</Ar>
+
+<Exercise title="Put R in 2NF (book Q1)" titleAr="ضع R في 2NF (سؤال الكتاب 1)" level="medium">
+
+R(A, B, C, D, E, F, G, H) with A → BD, B → C, E → FG and AE → H. Put R in the second normal form.
+
+<Ar>العلاقة R(A, B, C, D, E, F, G, H) مع الاعتمادات A → BD و B → C و E → FG و AE → H. ضع R في الصيغة العادية الثانية.</Ar>
+
+<Solution>
+
+**Key.** \{A, E\}⁺: A gives B and D, B gives C, E gives F and G, and AE gives H. That is every attribute. \{A\}⁺ = \{A, B, C, D\} and \{E\}⁺ = \{E, F, G\}, so **AE** is the key.
+
+<Ar>**المفتاح.** \{A, E\}⁺: تعطي A كلًّا من B و D، وتعطي B السمة C، وتعطي E كلًّا من F و G، وتعطي AE السمة H، أي كل السمات. أما \{A\}⁺ = \{A, B, C, D\} و \{E\}⁺ = \{E, F, G\}، فالمفتاح هو **AE**.</Ar>
+
+**Partial dependencies.** B, C and D depend on A alone, and F and G on E alone. Decompose:
+
+<Ar>**الاعتمادات الجزئية.** تعتمد B و C و D على A وحدها، وتعتمد F و G على E وحدها. فكّك:</Ar>
+
+```sql title="2NF"
+R1 (A, B, C, D)   -- key A
+R2 (E, F, G)      -- key E
+R3 (A, E, H)      -- key (A, E)
+```
+
+R1 is still not in 3NF, because A → B → C is transitive.
+
+<Ar>ما زالت R1 خارج 3NF لأن A → B → C اعتماد متعدٍّ.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Find all candidate keys (book Q2)" titleAr="أوجد كل المفاتيح المرشَّحة (سؤال الكتاب 2)" level="medium">
+
+R(A, B, C, D) with A → B, B → C and C → A. Find all the candidate keys, and show whether R satisfies 2NF.
+
+<Ar>العلاقة R(A, B, C, D) مع الاعتمادات A → B و B → C و C → A. أوجد كل المفاتيح المرشَّحة وبيّن هل تحقق R الصيغة 2NF.</Ar>
+
+<Solution>
+
+D isn't on the right of any FD, so every key contains D. Each of A, B and C determines the other two. The candidate keys are **\{A, D\}, \{B, D\} and \{C, D\}**.
+
+<Ar>لا تظهر D في الطرف الأيمن لأي اعتماد، فكل مفتاح يحتوي على D. وكل من A و B و C تحدد الاثنتين الأخريين. فالمفاتيح المرشَّحة هي **\{A, D\} و \{B, D\} و \{C, D\}**.</Ar>
+
+Every attribute is therefore **prime**. 2NF restricts only nonprime attributes, so R **is in 2NF**. It isn't in BCNF: the determinants A, B and C aren't candidate keys.
+
+<Ar>إذن كل السمات **أولية**، والصيغة 2NF تقيّد السمات غير الأولية فقط، فالعلاقة R **في 2NF**. لكنها ليست في BCNF لأن المحدِّدات A و B و C ليست مفاتيح مرشَّحة.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Highest normal form (book Q3)" titleAr="أعلى صيغة عادية (سؤال الكتاب 3)" level="medium">
+
+Find the highest normal form of R(A, B, C, D, E) with BC → D, AC → BE and B → E.
+
+<Ar>أوجد أعلى صيغة عادية للعلاقة R(A, B, C, D, E) مع الاعتمادات BC → D و AC → BE و B → E.</Ar>
+
+<Solution>
+
+\{A, C\}⁺ = \{A, C, B, E, D\}, and neither A nor C can be derived from other attributes, so the only candidate key is **AC**.
+
+<Ar>\{A, C\}⁺ = \{A, C, B, E, D\}، ولا يمكن استنتاج A أو C من سمات أخرى، فالمفتاح المرشَّح الوحيد هو **AC**.</Ar>
+
+- **2NF: yes.** Neither A nor C alone determines anything else, so there are no partial dependencies.
+  <Ar>**2NF: نعم.** لا تحدد A وحدها ولا C وحدها أي سمة أخرى، فلا توجد اعتمادات جزئية.</Ar>
+- **3NF: no.** AC → B and B → E, so the nonprime attribute E depends on the key transitively.
+  <Ar>**3NF: لا.** لأن AC → B و B → E، فتعتمد السمة غير الأولية E على المفتاح اعتمادًا متعديًا.</Ar>
+
+The highest normal form is **2NF**.
+
+<Ar>أعلى صيغة عادية هي **2NF**.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Drinkers (book Q4)" titleAr="العلاقة Drinkers (سؤال الكتاب 4)" level="medium">
+
+{/* data-table */}
+
+| name <Ar>الاسم</Ar> | addr <Ar>العنوان</Ar> | beersLiked <Ar>المشروب المحبوب</Ar> | manf <Ar>المُصنِّع</Ar> | favBeer <Ar>المشروب المفضل</Ar> |
+|---|---|---|---|---|
+| Janeway | Voyager | Bud | A.B. | WickedAle |
+| Janeway | Voyager | WickedAle | Pete's | WickedAle |
+| Spock | Enterprise | Bud | A.B. | Bud |
+
+Infer FDs that hold, give a key and a superkey, and say whether the relation is in 2NF.
+
+<Ar>استنتج اعتمادات وظيفية صحيحة، واذكر مفتاحًا ومفتاحًا أعلى، وبيّن هل العلاقة في 2NF.</Ar>
+
+<Solution>
+
+- **FDs**: name → addr, favBeer, and beersLiked → manf.
+  <Ar>**الاعتمادات**: name → addr, favBeer و beersLiked → manf.</Ar>
+- **Key**: \{name, beersLiked\}. A **superkey**: \{name, beersLiked, addr\}.
+  <Ar>**مفتاح**: \{name, beersLiked\}. و**مفتاح أعلى**: \{name, beersLiked, addr\}.</Ar>
+- **Not in 2NF**: addr and favBeer depend on name alone, and manf on beersLiked alone. Both are parts of the key, so these are partial dependencies.
+  <Ar>**ليست في 2NF**: يعتمد addr و favBeer على name وحدها، ويعتمد manf على beersLiked وحدها، وكلتاهما جزء من المفتاح، فهذه اعتمادات جزئية.</Ar>
+
+</Solution>
+
+</Exercise>
+
+<Quiz
+  questions={[
+    {
+      q: "Which problem occurs when a department can't be stored until it has a faculty member?",
+      qAr: "ما المشكلة التي تحدث عندما لا يمكن تخزين قسم قبل أن يكون فيه عضو هيئة تدريس؟",
+      options: ["Update anomaly", "Insertion anomaly", "Deletion anomaly"],
+      optionsAr: ["شذوذ التحديث", "شذوذ الإدراج", "شذوذ الحذف"],
+      answer: 1,
+      explain: "A new record can't be added because other related data is missing.",
+      explainAr: "لا يمكن إضافة سجل جديد لأن بيانات أخرى مرتبطة به غير موجودة."
+    },
+    {
+      q: "Null values can't help eliminate redundant storage or update anomalies.",
+      qAr: "لا تفيد قيم null في إلغاء التخزين المكرر أو شذوذ التحديث.",
+      options: ["True", "False"],
+      optionsAr: ["صواب", "خطأ"],
+      answer: 0,
+      explain: "They can address insertion and deletion anomalies only.",
+      explainAr: "يمكنها معالجة شذوذ الإدراج والحذف فقط."
+    },
+    {
+      q: "Which FD is trivial?",
+      qAr: "أي اعتماد وظيفي بديهي؟",
+      options: ["title, year → length", "title, year → title", "title → year"],
+      optionsAr: ["title, year → length", "title, year → title", "title → year"],
+      answer: 1,
+      explain: "Its right side is a subset of its left side.",
+      explainAr: "طرفه الأيمن مجموعة جزئية من طرفه الأيسر."
+    },
+    {
+      q: "With AB → C, BC → AD, D → E and CF → B, what is the closure of {D}?",
+      qAr: "مع الاعتمادات AB → C و BC → AD و D → E و CF → B، ما إغلاق {D}؟",
+      options: ["{D}", "{D, E}", "{A, D, E}", "{A, B, C, D, E}"],
+      optionsAr: ["{D}", "{D, E}", "{A, D, E}", "{A, B, C, D, E}"],
+      answer: 1,
+      explain: "D → E adds E. No other left side is contained in {D, E}.",
+      explainAr: "يضيف D → E السمة E، ولا يوجد طرف أيسر آخر داخل {D, E}."
+    },
+    {
+      q: "A relation whose primary key is a single attribute, and whose values are atomic, is at least in…",
+      qAr: "علاقة مفتاحها الأساسي سمة واحدة وقيمها ذرية تكون على الأقل في…",
+      options: ["1NF only", "2NF", "3NF"],
+      optionsAr: ["1NF فقط", "2NF", "3NF"],
+      answer: 1,
+      explain: "A partial dependency needs a key of two or more attributes. A transitive one is still possible.",
+      explainAr: "يحتاج الاعتماد الجزئي إلى مفتاح من سمتين أو أكثر، لكن الاعتماد المتعدي يظل ممكنًا."
+    },
+    {
+      q: "In BCNF, every determinant must be…",
+      qAr: "في BCNF يجب أن يكون كل محدِّد…",
+      options: ["a foreign key", "a candidate key", "a nonprime attribute"],
+      optionsAr: ["مفتاحًا أجنبيًا", "مفتاحًا مرشَّحًا", "سمة غير أولية"],
+      answer: 1,
+      explain: "A relation in BCNF is automatically in 3NF, 2NF and 1NF.",
+      explainAr: "والعلاقة التي في BCNF هي تلقائيًا في 3NF و 2NF و 1NF."
+    }
+  ]}
+/>

@@ -38,6 +38,7 @@ const PROP_TWINS = {
   Card: [["title", "titleAr"]],
   Exercise: [["title", "titleAr"]],
   SlideFigure: [["caption", "captionAr"]],
+  ErDiagram: [["caption", "captionAr"]],
   ...Object.fromEntries(
     [...WIDGETS].map((name) => [
       name,

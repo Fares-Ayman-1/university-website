@@ -3,7 +3,7 @@
 import type { programs } from "@/lib/walkthroughs/databases/lecture-01";
 import type { PanelIdOf } from "@/lib/widgets/walkthrough";
 import { bi } from "../../../../types";
-import { Arrow, Box, Chip, Cylinder, Mark, Svg, Table, Text, Token } from "../../../primitives";
+import { Arrow, Box, Mark, Svg, Table, Text, Token } from "../../../primitives";
 import { sceneSet } from "../../../scene-set";
 
 const RECORDS: [string, string][] = [
@@ -51,8 +51,7 @@ function Declarative({ control }: { control: string }) {
         rows={[["Sara"], ["Mona"]]}
         d={1300}
       />
-      <Text x={170} y={150} text={bi("index? full scan? which order?", "فهرس؟ مسح كامل؟ أي ترتيب؟")} tone="muted" size={11.5} d={1000} />
-      <Text x={170} y={186} text={bi("the optimizer chooses", "المُحسِّن يختار")} tone="gold" size={12} d={1200} />
+      <Text x={170} y={160} text={bi("the query compiler makes the plan", "يضع مترجم الاستعلامات الخطة")} tone="gold" size={12} d={1200} />
     </Svg>
   );
 }
@@ -61,24 +60,21 @@ function Api() {
   const P = 110;
   const D = 450;
   const msgs: { label: string; to: boolean }[] = [
-    { label: "connect('school.db')", to: true },
-    { label: "connection", to: false },
-    { label: "execute(SQL, (3.5,))", to: true },
-    { label: "cursor", to: false },
-    { label: "next row", to: true },
-    { label: "('Sara',)", to: false },
-    { label: "next row", to: true },
-    { label: "('Mona',)", to: false },
-    { label: "close()", to: true },
+    { label: "connect", to: true },
+    { label: "connected", to: false },
+    { label: "send: SELECT name FROM student …", to: true },
+    { label: "results: Sara, Mona", to: false },
+    { label: "send: UPDATE student …", to: true },
+    { label: "done", to: false },
   ];
   return (
     <Svg>
-      <Box x={P - 80} y={8} w={160} h={34} label="api_approach.py" mono tone="slate" d={0} />
+      <Box x={P - 80} y={2} w={160} h={40} label={bi("C or Java program", "برنامج C أو Java")} tone="slate" d={0} />
       <Box x={D - 70} y={8} w={140} h={34} label="DBMS" tone="navy" d={100} />
       <Arrow pts={[[P, 42], [P, 274]]} tone="faint" dashed head={false} d={150} />
       <Arrow pts={[[D, 42], [D, 274]]} tone="faint" dashed head={false} d={150} />
       {msgs.map((m, i) => {
-        const y = 66 + i * 24;
+        const y = 78 + i * 36;
         const pts: [number, number][] = m.to ? [[P + 4, y], [D - 4, y]] : [[D - 4, y], [P + 4, y]];
         return (
           <g key={i}>
@@ -93,7 +89,7 @@ function Api() {
 
 function Embedded() {
   const src = ["int main() {", "  EXEC SQL SELECT name", "    INTO :n FROM student", "    WHERE id = :id;", '  printf("%s", n);', "}"];
-  const out = ["int main() {", "  sql_prepare(stmt, …);", "  sql_bind(stmt, &id);", "  sql_fetch(stmt, &n);", '  printf("%s", n);', "}"];
+  const out = ["int main() {", "  call_db(query, …);", "  set_input(&id);", "  get_result(&n);", '  printf("%s", n);', "}"];
   return (
     <Svg>
       <Text x={115} y={14} text={bi("Your source", "شيفرتك المصدرية")} tone="heading" size={12} d={0} />
@@ -102,61 +98,50 @@ function Embedded() {
         <Text key={i} x={26} y={56 + i * 22} text={l} anchor="start" mono size={10.5} tone={i >= 1 && i <= 3 ? "gold" : "heading"} d={100 + i * 100} />
       ))}
       <Arrow pts={[[215, 110], [236, 110]]} tone="gold" d={800} dur={200} />
-      <Box x={238} y={84} w={100} h={52} label={bi("Precompiler", "المترجم الأولي")} tone="gold" d={900} />
+      <Box x={238} y={84} w={100} h={52} label={bi("Pre-compiler", "المترجم الأولي")} tone="gold" d={900} />
       <Arrow pts={[[338, 110], [356, 110]]} tone="gold" d={1100} dur={200} />
-      <Text x={452} y={14} text={bi("After precompiling", "بعد الترجمة الأولية")} tone="heading" size={12} d={1200} />
+      <Text x={452} y={14} text={bi("After pre-compiling", "بعد الترجمة الأولية")} tone="heading" size={12} d={1200} />
       <Box x={358} y={36} w={190} h={146} r={10} tone="outline" d={1200} />
       {out.map((l, i) => (
         <Text key={i} x={368} y={56 + i * 22} text={l} anchor="start" mono size={10.5} tone={i >= 1 && i <= 3 ? "slate" : "heading"} d={1300 + i * 100} />
       ))}
       <Arrow pts={[[452, 182], [452, 198]]} d={1900} dur={250} />
       <Box x={358} y={200} w={190} h={68} label={bi("C compiler", "مترجم C")} sub={bi("builds the program", "يبني البرنامج")} tone="slate" d={2000} />
-      <Text x={115} y={214} text={bi("EXEC SQL lines become API calls", "تصبح أسطر EXEC SQL استدعاءات API")} tone="muted" size={11.5} d={1600} />
+      <Text x={115} y={214} text={bi("DML lines become procedure calls", "تصبح أسطر DML استدعاءات إجراءات")} tone="muted" size={11.5} d={1600} />
     </Svg>
   );
 }
 
-function Plsql({ control }: { control: string }) {
-  const server = control === "server";
+function Tiers({ control }: { control: string }) {
+  const three = control === "three";
   return (
     <Svg>
-      <Box x={20} y={50} w={130} h={170} r={12} label={bi("Application", "التطبيق")} tone="slate" d={0} />
-      <Box x={350} y={20} w={190} h={236} r={14} tone="ghost" dashed d={0} />
-      <Text x={445} y={36} text={bi("DBMS server", "خادم النظام")} tone="muted" size={11.5} d={0} />
-      <Cylinder x={395} y={172} w={100} h={72} tone="navy" label={bi("Data", "البيانات")} d={100} />
-      {server ? (
+      <Box x={60} y={10} w={440} h={three ? 104 : 108} r={14} tone="ghost" dashed d={0} />
+      <Text x={74} y={28} text={bi("client", "العميل")} anchor="start" tone="muted" size={11.5} d={0} />
+      <Box x={60} y={three ? 148 : 156} w={440} h={three ? 124 : 104} r={14} tone="ghost" dashed d={100} />
+      <Text x={74} y={three ? 166 : 174} text={bi("server", "الخادم")} anchor="start" tone="muted" size={11.5} d={100} />
+      <Box x={205} y={18} w={150} h={36} label={bi("user", "المستخدم")} tone="outline" d={200} />
+      <Arrow pts={[[280, 54], [280, 68]]} both d={350} dur={200} />
+      <Box x={205} y={70} w={150} h={38} label={three ? bi("application client", "عميل التطبيق") : bi("application", "التطبيق")} tone={three ? "slate" : "gold"} d={400} />
+      <Arrow pts={[[280, 108], [280, three ? 156 : 186]]} both tone="gold" d={700} />
+      <Text x={304} y={three ? 124 : 130} text={bi("network", "الشبكة")} anchor="start" tone="gold" size={11.5} d={800} />
+      {three ? (
         <>
-          <Arrow pts={[[150, 100], [356, 100]]} tone="gold" d={300} label="CALL raise_all()" labelAt={[252, 86]} labelTone="heading" />
-          <Token pts={[[150, 100], [356, 100]]} d={400} dur={700} />
-          <Box x={366} y={58} w={158} h={86} label="PL/SQL" sub={bi("loop: 3 UPDATEs", "حلقة: 3 عبارات UPDATE")} tone="gold" d={900} />
-          {[0, 1, 2].map((k) => (
-            <Token key={k} pts={[[445, 144], [445, 172]]} d={1200 + k * 450} dur={380} tone="navy" r={5} />
-          ))}
-          <Arrow pts={[[356, 160], [150, 160]]} tone="slate" dashed d={2700} label="done" labelAt={[252, 146]} labelTone="slate" />
-          <Chip x={252} y={250} text={bi("1 round trip", "رحلة واحدة")} tone="success" center d={3000} />
+          <Box x={200} y={158} w={160} h={42} label={bi("application server", "خادم التطبيقات")} tone="gold" d={1000} />
+          <Arrow pts={[[280, 200], [280, 218]]} both tone="gold" d={1250} dur={200} />
+          <Box x={200} y={220} w={160} h={42} label={bi("database system", "نظام قاعدة البيانات")} tone="navy" d={1350} />
         </>
       ) : (
-        <>
-          {[0, 1, 2].map((k) => {
-            const y = 74 + k * 50;
-            return (
-              <g key={k}>
-                <Arrow pts={[[150, y], [390, y]]} tone="gold" d={300 + k * 800} label={`UPDATE … (${k + 1})`} labelAt={[260, y - 12]} labelTone="heading" />
-                <Token pts={[[150, y], [390, y]]} d={300 + k * 800} dur={500} />
-                <Arrow pts={[[390, y + 16], [150, y + 16]]} tone="slate" dashed d={700 + k * 800} />
-              </g>
-            );
-          })}
-          <Chip x={252} y={250} text={bi("3 round trips", "3 رحلات ذهاب وإياب")} tone="warn" center d={2800} />
-        </>
+        <Box x={200} y={188} w={160} h={48} label={bi("database system", "نظام قاعدة البيانات")} tone="navy" d={1000} />
       )}
+      <Token pts={three ? [[280, 89], [280, 179], [280, 241]] : [[280, 89], [280, 212]]} d={1700} dur={1300} />
     </Svg>
   );
 }
 
 export const Scene = sceneSet<PanelIdOf<typeof programs>>({
+  tiers: Tiers,
   declarative: Declarative,
   api: Api,
   embedded: Embedded,
-  plsql: Plsql,
 });

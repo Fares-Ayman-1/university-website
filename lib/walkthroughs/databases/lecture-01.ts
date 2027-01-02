@@ -3,396 +3,100 @@ import { defineWalkthrough } from "@/lib/widgets/walkthrough";
 import { AMOUNT, START, deposits, total, transfer } from "@/lib/widgets/transactions";
 
 /*
- * Databases · Lecture 1 (content/subjects/databases/lectures/01-databases-and-users.mdx).
- * One walkthrough per heading; the scenes are in
+ * Databases · Lecture 1 (content/subjects/databases/lectures/01-introduction.mdx), which
+ * follows Chapter 1 of the course book. Facts come from the book only (Chapter 1, and the
+ * Dictionary in Chapter 5 for the data models and for commit and rollback); the names and
+ * numbers in the scenes are made-up sample data. The scenes are in
  * components/widgets/walkthrough/scenes/databases/.
  */
 
-// ---------- Basic concepts ----------
-export const basics = defineWalkthrough({
-  id: "db-basics",
-  title: bi("From recorded facts to a database system", "من الحقائق المسجَّلة إلى نظام قاعدة البيانات"),
-  analogy: bi(
-    "A library. The books are the data, the card catalogue is the metadata, and the librarian who shelves, lends and protects the books is the DBMS.",
-    "مكتبة: الكتب هي البيانات، وفهرس البطاقات هو البيانات الوصفية، وأمين المكتبة الذي يرتّب الكتب ويعيرها ويحميها هو نظام إدارة قواعد البيانات.",
-  ),
-  panels: [
-    {
-      id: "data-info",
-      pill: bi("Data → information", "من البيانات إلى المعلومات"),
-      heading: bi("Information is data that has been processed", "المعلومات بيانات عولِجت"),
-      control: {
-        label: bi("Process the facts by", "عالِج الحقائق عن طريق"),
-        options: [
-          { id: "context", label: bi("Putting them in context", "وضعها في سياق") },
-          { id: "summary", label: bi("Summarizing them", "تلخيصها") },
-        ],
-        initial: "context",
-      },
-      points: [
-        bi("**Data** are recorded facts: a name, a course code, a grade. On their own they answer no question.", "**البيانات (Data)** حقائق مسجَّلة: اسم، ورمز مقرر، ودرجة، وهي وحدها لا تجيب عن أي سؤال."),
-        bi("**Information** is the same data processed so that it helps a decision.", "**المعلومات (Information)** هي البيانات نفسها بعد معالجتها بحيث تساعد على اتخاذ قرار."),
-      ],
-      pointsFor: {
-        context: [bi("Put in **context**, the facts become a class roster: who is enrolled in which course.", "عند وضعها في **سياق**، تصبح الحقائق كشف أسماء للفصل: من المسجَّل في أي مقرر.")],
-        summary: [bi("**Summarized**, the same facts become a chart: how many students got each grade.", "وعند **تلخيصها**، تصبح الحقائق نفسها رسمًا بيانيًا: كم طالبًا حصل على كل تقدير.")],
-      },
-    },
-    {
-      id: "metadata",
-      pill: bi("Metadata", "البيانات الوصفية"),
-      heading: bi("Metadata is data that describes data", "البيانات الوصفية بيانات تصف البيانات"),
-      points: [
-        bi("Each field of a record has a description: its **type**, its **size** and its **allowed values**.", "لكل حقل في السجل وصف: **نوعه (type)** و**حجمه (size)** و**القيم المسموح بها (allowed values)**."),
-        bi("The DBMS keeps these descriptions in its **catalog** (data dictionary), apart from the data itself.", "ويحتفظ نظام إدارة قواعد البيانات (DBMS) بهذه الأوصاف في **الكتالوج (catalog)** (قاموس البيانات)، منفصلةً عن البيانات نفسها."),
-      ],
-    },
-    {
-      id: "mini-world",
-      pill: bi("Mini-world", "العالم المصغَّر"),
-      heading: bi("A database describes a mini-world", "قاعدة البيانات تصف عالمًا مصغَّرًا"),
-      points: [
-        bi("The **mini-world** is the part of reality the database records, here a university.", "**العالم المصغَّر (mini-world)** هو جزء الواقع الذي تسجّله قاعدة البيانات، وهو هنا جامعة."),
-        bi("Its **entities** are students, professors, courses and classrooms.", "**كياناته (entities)** هي الطلاب والأساتذة والمقررات وقاعات الدراسة."),
-        bi("Its **relationships** link them: a student takes a course, a professor teaches it, it meets in a room.", "و**علاقاته (relationships)** تربط بينها: طالب يدرس مقررًا، وأستاذ يدرّسه، ويُعقد في قاعة."),
-      ],
-    },
-    {
-      id: "layers",
-      pill: bi("Database, DBMS, system", "القاعدة والنظام"),
-      heading: bi("Database, DBMS and database system", "قاعدة البيانات ونظام إدارتها ونظام قاعدة البيانات"),
-      points: [
-        bi("The **database** is the stored, logically related data.", "**قاعدة البيانات (database)** هي البيانات المخزَّنة المترابطة منطقيًا."),
-        bi("The **DBMS** is the software around it that creates and maintains it and controls every access to it.", "**نظام إدارة قواعد البيانات (DBMS)** هو البرمجيات المحيطة بها التي تنشئها وتصونها وتتحكم في كل وصول إليها."),
-        bi("The **database system** is both together, usually with the applications that use them.", "**نظام قاعدة البيانات (database system)** هو الاثنان معًا، وغالبًا مع التطبيقات التي تستخدمهما."),
-      ],
-    },
-    {
-      id: "dbms-jobs",
-      pill: bi("What a DBMS does", "وظائف النظام"),
-      heading: bi("Five jobs of a DBMS", "خمس وظائف لنظام إدارة قواعد البيانات"),
-      points: [
-        bi("**Define** the types, structures and constraints, then **construct** (load) the data onto disk.", "**يعرّف** الأنواع والبُنى والقيود (constraints)، ثم **ينشئ** البيانات (يحمّلها) على القرص."),
-        bi("**Manipulate** it with queries and updates, and **share** it among many users at once.", "**يعالجها (Manipulate)** بالاستعلامات والتحديثات، و**يشاركها** بين مستخدمين كثيرين في وقت واحد."),
-        bi("**Protect** it with security, backup and recovery, and **maintain** it as needs change.", "**يحميها** بالأمان والنسخ الاحتياطي والاسترداد، و**يصونها** مع تغيّر الاحتياجات."),
-      ],
-    },
-  ],
-});
-
-// ---------- Why not just use files? ----------
+// ---------- Why not the operating system? ----------
 export const files = defineWalkthrough({
   id: "db-files",
-  title: bi("Why file processing breaks down", "لماذا تتعثر معالجة الملفات"),
+  title: bi("Why the operating system isn't enough", "لماذا لا يكفي نظام التشغيل"),
   analogy: bi(
-    "Three offices that each keep their own paper copy of your address. Move house, tell one office, and the other two keep posting letters to the old one.",
-    "ثلاثة مكاتب يحتفظ كل منها بنسخة ورقية من عنوانك؛ فإذا انتقلت وأبلغت مكتبًا واحدًا، ظل المكتبان الآخران يرسلان الخطابات إلى العنوان القديم.",
+    "Looking up one word in a dictionary. The operating system hands you the whole shelf; the DBMS opens the right page.",
+    "البحث عن كلمة واحدة في معجم: يسلّمك نظام التشغيل الرف كله، أما نظام إدارة قواعد البيانات فيفتح لك الصفحة المطلوبة.",
   ),
   panels: [
     {
-      id: "silos",
-      pill: bi("A file per department", "ملف لكل قسم"),
-      heading: bi("Every department, its own programs and files", "لكل قسم برامجه وملفاته"),
-      points: [
-        bi("Before DBMSs, each department wrote programs over files that only those programs could read.", "قبل أنظمة إدارة قواعد البيانات، كان كل قسم يكتب برامج تعمل على ملفات لا تقرؤها إلا تلك البرامج."),
-        bi("At Pine Valley Furniture, order filling and invoicing both need customers, so the **customer file** exists twice.", "في شركة Pine Valley Furniture يحتاج نظاما تنفيذ الطلبات والفوترة كلاهما إلى العملاء، لذلك يوجد **ملف العملاء** مرتين."),
-      ],
-    },
-    {
-      id: "inconsistency",
-      pill: bi("Duplication", "التكرار"),
-      heading: bi("Three copies of one address", "ثلاث نسخ من عنوان واحد"),
-      control: {
-        label: bi("Event", "الحدث"),
-        options: [
-          { id: "before", label: bi("Before the move", "قبل الانتقال") },
-          { id: "after", label: bi("The student moves", "الطالب ينتقل") },
-        ],
-        initial: "before",
-      },
-      points: [bi("A student's address is stored three times: by the registrar, the library and the housing office.", "عنوان الطالب مخزَّن ثلاث مرات: لدى شؤون الطلاب والمكتبة ومكتب السكن.")],
-      pointsFor: {
-        before: [bi("All three copies agree, but one fact takes three times the space. That is **redundancy**.", "تتطابق النسخ الثلاث، لكن حقيقة واحدة تشغل ثلاثة أضعاف المساحة، وهذا هو **التكرار (redundancy)**.")],
-        after: [
-          bi(
-            "The student tells only the registrar. The library and housing copies are now wrong: the data is **inconsistent** and has lost its **integrity**.",
-            "يُبلغ الطالب شؤون الطلاب فقط، فتصبح نسختا المكتبة والسكن خاطئتين: البيانات الآن **غير متسقة (inconsistent)** وقد فقدت **سلامتها (integrity)**.",
-          ),
-        ],
-      },
-    },
-    {
-      id: "dependence",
-      pill: bi("Program–data dependence", "اعتماد البرامج"),
-      heading: bi("Change the file format, and the programs break", "غيّر صيغة الملف فتتعطل البرامج"),
-      control: {
-        label: bi("Who manages the file", "من يدير الملف"),
-        options: [
-          { id: "files", label: bi("Plain files", "ملفات عادية") },
-          { id: "dbms", label: bi("A DBMS", "نظام DBMS") },
-        ],
-        initial: "files",
-      },
-      points: [bi("The student file gets a new field, an email address, so its record layout changes.", "يُضاف إلى ملف الطلاب حقل جديد هو البريد الإلكتروني، فتتغير بنية السجل فيه.")],
-      pointsFor: {
-        files: [bi("Each program hard-codes the old layout in its own read and write routines, so **every program** must be rewritten.", "كل برنامج يثبّت البنية القديمة في إجراءات القراءة والكتابة الخاصة به، لذلك يجب إعادة كتابة **كل البرامج**.")],
-        dbms: [
-          bi(
-            "With a DBMS the layout lives in the **catalog**. Only the catalog changes, and programs that don't use the new field keep working.",
-            "مع نظام إدارة قواعد البيانات تكون البنية في **الكتالوج (catalog)**، فلا يتغير إلا الكتالوج، وتستمر البرامج التي لا تستخدم الحقل الجديد في العمل.",
-          ),
-        ],
-      },
-    },
-    {
       id: "os",
-      pill: bi("Why not the OS?", "لماذا لا نظام التشغيل؟"),
-      heading: bi("An operating system manages files, not data", "نظام التشغيل يدير الملفات لا البيانات"),
+      pill: bi("Files and security", "الملفات والأمان"),
+      heading: bi("Two views of the same file", "نظرتان إلى الملف نفسه"),
       control: {
         label: bi("Compare", "قارن"),
         options: [
-          { id: "load", label: bi("Reading one record", "قراءة سجل واحد") },
+          { id: "load", label: bi("Reading a file", "قراءة ملف") },
           { id: "security", label: bi("Security", "الأمان") },
         ],
         initial: "load",
       },
       points: [
         bi(
-          "To the OS a file is a **string of characters**. To a DBMS it is **pages of records** that it can find and lock one by one.",
-          "الملف بالنسبة إلى نظام التشغيل **سلسلة من الحروف**، أما بالنسبة إلى نظام إدارة قواعد البيانات فهو **صفحات من السجلات** يستطيع أن يعثر عليها ويقفلها واحدًا واحدًا.",
+          "To the OS a file is a **string of characters**. To a DBMS it is a **collection of pages**, and each page is a collection of records.",
+          "الملف بالنسبة إلى نظام التشغيل **سلسلة من الحروف**، أما بالنسبة إلى نظام إدارة قواعد البيانات فهو **مجموعة من الصفحات (pages)**، وكل صفحة مجموعة من السجلات (records).",
         ),
       ],
       pointsFor: {
         load: [
           bi(
-            "The slides say the OS loads the **whole file** to read one record. A DBMS uses an **index** to fetch only the page that holds it.",
-            "تقول الشرائح إن نظام التشغيل يحمّل **الملف كاملًا** لقراءة سجل واحد، أما نظام إدارة قواعد البيانات فيستخدم **فهرسًا (index)** ليجلب الصفحة التي تحتويه فقط.",
+            "The OS moves the **entire file** to main memory, even for a small part of it. A DBMS moves only the **appropriate pages**, and an index helps it find them.",
+            "ينقل نظام التشغيل **الملف كاملًا** إلى الذاكرة الرئيسية حتى لو أردت جزءًا صغيرًا منه. أما نظام إدارة قواعد البيانات فينقل **الصفحات المطلوبة** فقط، ويساعده الفهرس (index) على العثور عليها.",
           ),
         ],
         security: [
           bi(
-            "OS security works per **file**: you can open it or you can't. A DBMS gives each user a **view** with only the rows and columns they may see.",
-            "الأمان في نظام التشغيل يعمل على مستوى **الملف**: إما أن تفتحه أو لا. أما نظام إدارة قواعد البيانات فيعطي كل مستخدم **عرضًا (view)** لا يحتوي إلا على الصفوف والأعمدة المسموح له برؤيتها.",
+            "The OS secures data with a **password**, which isn't flexible enough. A DBMS gives each group of users the data its permissions allow.",
+            "يؤمّن نظام التشغيل البيانات **بكلمة مرور**، وهذا لا يوفر مرونة كافية. أما نظام إدارة قواعد البيانات فيعطي كل مجموعة من المستخدمين البيانات التي تسمح بها صلاحياتها.",
           ),
         ],
       },
     },
     {
       id: "sql",
-      pill: bi("A program per question", "برنامج لكل سؤال"),
-      heading: bi("One query language instead of a program per question", "لغة استعلام واحدة بدلًا من برنامج لكل سؤال"),
+      pill: bi("A script per question", "برنامج لكل سؤال"),
+      heading: bi("One query language instead of a script per question", "لغة استعلام واحدة بدلًا من برنامج لكل سؤال"),
       control: {
         label: bi("Answer questions with", "أجب عن الأسئلة باستخدام"),
         options: [
-          { id: "programs", label: bi("New programs", "برامج جديدة") },
-          { id: "sql", label: bi("SQL", "SQL") },
+          { id: "programs", label: bi("Scripts (OS)", "برامج (نظام التشغيل)") },
+          { id: "sql", label: bi("SQL (DBMS)", "لغة SQL (نظام DBMS)") },
         ],
         initial: "programs",
       },
       points: [
-        bi("With files, every new question needs a programmer to write, test and run a **new program**.", "مع الملفات، يحتاج كل سؤال جديد إلى مبرمج يكتب **برنامجًا جديدًا** ويختبره ويشغّله."),
-        bi("A DBMS answers any question written in **SQL**, its standard query language, with no new program.", "أما نظام إدارة قواعد البيانات فيجيب عن أي سؤال مكتوب بلغة **SQL**، وهي لغة الاستعلام القياسية فيه، دون برنامج جديد."),
-      ],
-    },
-  ],
-});
-
-// ---------- The database approach ----------
-export const approach = defineWalkthrough({
-  id: "db-approach",
-  title: bi("The database approach", "منهج قواعد البيانات"),
-  analogy: bi(
-    "One shared online document instead of copies sent by email: a single version that everyone works on, with permissions deciding who may read or change each part.",
-    "مستند واحد مشترك على الإنترنت بدلًا من نسخ تُرسل بالبريد: نسخة واحدة يعمل عليها الجميع، وتحدد الصلاحيات من يستطيع قراءة كل جزء أو تعديله.",
-  ),
-  panels: [
-    {
-      id: "central",
-      pill: bi("Central repository", "مستودع مركزي"),
-      heading: bi("One shared store, managed by the DBMS", "مخزن مشترك واحد يديره نظام إدارة قواعد البيانات"),
-      points: [
-        bi("The departments' separate files are replaced by **one central repository** of shared data.", "يحل محل ملفات الأقسام المنفصلة **مستودعٌ مركزي واحد (central repository)** للبيانات المشتركة."),
-        bi("Every program and user goes through the **DBMS**, which stores each fact once, in a standard form.", "يمر كل برنامج وكل مستخدم عبر **نظام إدارة قواعد البيانات (DBMS)**، الذي يخزّن كل حقيقة مرة واحدة وبصيغة قياسية."),
-      ],
-    },
-    {
-      id: "catalog",
-      pill: bi("Self-describing", "الوصف الذاتي"),
-      heading: bi("The database describes itself", "قاعدة البيانات تصف نفسها"),
-      points: [
-        bi("Before touching the data, the DBMS reads the **catalog** to learn the tables, columns, types and constraints.", "قبل أن يصل نظام إدارة قواعد البيانات إلى البيانات، يقرأ **الكتالوج (catalog)** ليعرف الجداول والأعمدة والأنواع والقيود."),
-        bi("Because the description is stored with the data, one DBMS can serve many different databases.", "ولأن الوصف مخزَّن مع البيانات، يستطيع نظام واحد أن يخدم قواعد بيانات كثيرة مختلفة."),
-      ],
-    },
-    {
-      id: "independence",
-      pill: bi("Program–data independence", "استقلال البرامج"),
-      heading: bi("Storage can change without the programs noticing", "يتغير التخزين دون أن تلاحظ البرامج"),
-      control: {
-        label: bi("Storage", "التخزين"),
-        options: [
-          { id: "before", label: bi("Original layout", "التخطيط الأصلي") },
-          { id: "after", label: bi("Reorganized", "بعد إعادة التنظيم") },
-        ],
-        initial: "before",
-      },
-      points: [
-        bi("The program asks the DBMS for a student by name. It never sees how the records are stored.", "يطلب البرنامج من نظام إدارة قواعد البيانات طالبًا باسمه، ولا يرى أبدًا كيف تُخزَّن السجلات."),
-        bi("This works because a **data model** hides storage details behind a conceptual view: **data abstraction**.", "ويتحقق ذلك لأن **نموذج البيانات (data model)** يُخفي تفاصيل التخزين خلف رؤية مفاهيمية، وهذا هو **تجريد البيانات (data abstraction)**."),
-      ],
-      pointsFor: {
-        after: [bi("The DBA reorders the records and adds an **index**. The DBMS updates the catalog, and the program runs unchanged.", "يعيد مدير قاعدة البيانات (DBA) ترتيب السجلات ويضيف **فهرسًا (index)**، فيحدّث نظام إدارة قواعد البيانات الكتالوج، ويعمل البرنامج دون تغيير.")],
-      },
-    },
-    {
-      id: "views",
-      pill: bi("Multiple views", "العروض المتعددة"),
-      heading: bi("Each user sees only what they need", "كل مستخدم يرى ما يحتاجه فقط"),
-      control: {
-        label: bi("Signed in as", "المستخدم الحالي"),
-        options: [
-          { id: "registrar", label: bi("Registrar", "شؤون الطلاب") },
-          { id: "library", label: bi("Library", "المكتبة") },
-        ],
-        initial: "registrar",
-      },
-      points: [bi("The STUDENT table is stored once, with all its columns.", "يُخزَّن جدول STUDENT مرة واحدة بكل أعمدته.")],
-      pointsFor: {
-        registrar: [bi("The registrar's **view** shows names, majors and GPAs, and hides addresses.", "يعرض **عرض (view)** شؤون الطلاب الأسماء والتخصصات والمعدلات، ويُخفي العناوين.")],
-        library: [bi("The library's view shows names and addresses, and hides grades.", "ويعرض عرض المكتبة الأسماء والعناوين، ويُخفي الدرجات.")],
-      },
-    },
-    {
-      id: "sharing",
-      pill: bi("Shared transactions", "المعاملات المشتركة"),
-      heading: bi("Many users, one database, at the same time", "مستخدمون كثيرون وقاعدة بيانات واحدة في الوقت نفسه"),
-      points: [
-        bi("Two clerks try to book the last seat on a flight at the same moment (OLTP).", "يحاول موظفان حجز المقعد الأخير على رحلة في اللحظة نفسها (OLTP)."),
-        bi("**Concurrency control** makes the second booking wait for the first, so the seat is sold only once.", "يجعل **التحكم في التزامن (concurrency control)** الحجز الثاني ينتظر الأول، فيُباع المقعد مرة واحدة فقط."),
-        bi("**Recovery** makes sure a booking cut off by a failure leaves no half-written data.", "ويضمن **الاسترداد (recovery)** ألا يترك حجزٌ قطعه عطلٌ بياناتٍ مكتوبةً جزئيًا."),
-      ],
-    },
-    {
-      id: "tradeoffs",
-      pill: bi("Advantages and costs", "المزايا والتكاليف"),
-      heading: bi("Advantages, and when a DBMS isn't worth it", "المزايا، ومتى لا يستحق نظام إدارة قواعد البيانات تكلفته"),
-      control: {
-        label: bi("Show", "اعرض"),
-        options: [
-          { id: "pros", label: bi("Advantages", "المزايا") },
-          { id: "costs", label: bi("When not to use one", "متى لا نستخدمه") },
-        ],
-        initial: "pros",
-      },
-      points: [bi("A DBMS brings real advantages, but it also costs money and processing time.", "يقدّم نظام إدارة قواعد البيانات مزايا حقيقية، لكنه يكلّف مالًا ووقت معالجة أيضًا.")],
-      pointsFor: {
-        pros: [bi("Less redundancy, enforced standards and quality, security and recovery, and faster development with SQL.", "تكرار أقل، ومعايير وجودة مفروضة، وأمان واسترداد، وتطوير أسرع باستخدام SQL.")],
-        costs: [
-          bi(
-            "It may be unnecessary for a small application that won't change, for a single user, or for **hard real-time** work that can't afford its overhead.",
-            "وقد يكون غير ضروري لتطبيق صغير لن يتغير، أو لمستخدم واحد، أو لعمل في **الزمن الحقيقي الصارم (hard real-time)** لا يحتمل عبئه الإضافي.",
-          ),
-        ],
-      },
-    },
-  ],
-});
-
-// ---------- Database users ----------
-export const users = defineWalkthrough({
-  id: "db-users",
-  title: bi("Who works with a database", "من يعمل مع قاعدة البيانات"),
-  analogy: bi(
-    "A theatre: the cast and crew you see (DBA, designers, programmers, end users) depend on the people who built the stage and the lights (DBMS and tool developers).",
-    "مسرح: الممثلون وطاقم العرض الذين تراهم (مدير قاعدة البيانات والمصممون والمبرمجون والمستخدمون النهائيون) يعتمدون على من بنوا خشبة المسرح والإضاءة (مطوّرو نظام إدارة قواعد البيانات وأدواته).",
-  ),
-  panels: [
-    {
-      id: "stage",
-      pill: bi("On and behind the scene", "على المسرح وخلفه"),
-      heading: bi("Actors on the scene, workers behind it", "ممثلون على المسرح وعاملون خلفه"),
-      points: [
         bi(
-          "**Actors on the scene** use or run the database every day: the DBA, the designers, the application programmers and the end users.",
-          "**الممثلون على المسرح (actors on the scene)** يستخدمون قاعدة البيانات أو يديرونها كل يوم: مدير قاعدة البيانات (DBA) والمصممون ومبرمجو التطبيقات والمستخدمون النهائيون.",
+          "In an OS, a special program (**script**) must be written for each question, and it is complex because the data is so large.",
+          "في نظام التشغيل يجب كتابة برنامج خاص (**script**) لكل سؤال، وهو برنامج معقد بسبب ضخامة البيانات.",
         ),
-        bi(
-          "**Workers behind the scene** never touch your data: they build the DBMS software and tools, and keep the system running.",
-          "**العاملون خلف الكواليس (workers behind the scene)** لا يتعاملون مع بياناتك أبدًا: فهم يبنون برمجيات نظام إدارة قواعد البيانات وأدواته، ويحافظون على تشغيل النظام.",
-        ),
+        bi("DBMSs solve this with one language, **SQL**, which lets the user ask the database directly.", "تحل أنظمة إدارة قواعد البيانات هذه المشكلة بلغة واحدة هي **SQL** تتيح للمستخدم أن يسأل قاعدة البيانات مباشرة."),
       ],
-    },
-    {
-      id: "handoff",
-      pill: bi("Who does what", "من يفعل ماذا"),
-      heading: bi("From design to daily use", "من التصميم إلى الاستخدام اليومي"),
-      points: [
-        bi("**Designers** decide the content, structure and constraints after talking to the users.", "يحدد **المصممون** المحتوى والبنية والقيود بعد التحاور مع المستخدمين."),
-        bi("**Application programmers** write and test the canned transactions.", "يكتب **مبرمجو التطبيقات** المعاملات الجاهزة (canned transactions) ويختبرونها."),
-        bi("The **DBA** grants access, monitors use and tunes performance while the **end users** work.", "ويمنح **مدير قاعدة البيانات (DBA)** صلاحيات الوصول، ويراقب الاستخدام، ويضبط الأداء، بينما يعمل **المستخدمون النهائيون**."),
-      ],
-    },
-    {
-      id: "end-users",
-      pill: bi("Four kinds of end user", "أنواع المستخدمين النهائيين"),
-      heading: bi("How each kind of end user reaches the data", "كيف يصل كل نوع من المستخدمين النهائيين إلى البيانات"),
-      control: {
-        label: bi("End user", "المستخدم النهائي"),
-        options: [
-          { id: "casual", label: bi("Casual", "العَرَضي") },
-          { id: "parametric", label: bi("Parametric", "البارامتري") },
-          { id: "sophisticated", label: bi("Sophisticated", "المتمرّس") },
-          { id: "standalone", label: bi("Stand-alone", "المستقل") },
-        ],
-        initial: "parametric",
-      },
-      points: [bi("End users differ in how often they use the database and how much they know about it.", "يختلف المستخدمون النهائيون في عدد مرات استخدامهم لقاعدة البيانات ومقدار معرفتهم بها.")],
-      pointsFor: {
-        casual: [bi("**Casual**: an occasional ad-hoc query, with a different need each time, like a manager asking for this month's sales.", "**العَرَضي (Casual)**: استعلام مخصص (ad-hoc query) من حين لآخر باحتياج مختلف كل مرة، مثل مدير يطلب مبيعات هذا الشهر.")],
-        parametric: [
-          bi(
-            "**Naïve / parametric**, the largest group: a bank teller fills in the same fixed screen all day, and the screen runs a canned transaction.",
-            "**المبتدئ / البارامتري (parametric)**، وهو أكبر فئة: صرّاف بنك يملأ الشاشة الثابتة نفسها طوال اليوم، وتشغّل الشاشة معاملة جاهزة (canned transaction).",
-          ),
-        ],
-        sophisticated: [bi("**Sophisticated**: analysts and engineers who write their own complex queries with advanced tools.", "**المتمرّس (Sophisticated)**: محللون ومهندسون يكتبون استعلاماتهم المعقدة بأنفسهم باستخدام أدوات متقدمة.")],
-        standalone: [bi("**Stand-alone**: one person with a personal database inside packaged software, such as a tax program.", "**المستقل (Stand-alone)**: شخص واحد لديه قاعدة بيانات شخصية داخل برمجيات جاهزة، مثل برنامج لحساب الضرائب.")],
-      },
     },
   ],
 });
 
-// ---------- Applications and the evolution of data models ----------
+// ---------- Data models ----------
 export const evolution = defineWalkthrough({
   id: "db-evolution",
-  title: bi("How data models evolved", "كيف تطورت نماذج البيانات"),
+  title: bi("Data models, from the 1960s to today", "نماذج البيانات من الستينيات إلى اليوم"),
   analogy: bi(
-    "Directions to a friend's house. The navigational models are turn-by-turn instructions from your front door; the relational model is an address you hand to a taxi driver.",
-    "الوصول إلى بيت صديق: النماذج التنقلية تعليمات منعطفًا بعد منعطف تبدأ من باب بيتك، أما النموذج العلائقي فعنوان تعطيه لسائق سيارة أجرة.",
+    "A data model is a template: like the empty form you fill in, it fixes the shape of the data before any data exists.",
+    "نموذج البيانات قالب: مثل الاستمارة الفارغة التي تملؤها، يحدد شكل البيانات قبل أن توجد أي بيانات.",
   ),
   panels: [
     {
       id: "timeline",
       pill: bi("Timeline", "الخط الزمني"),
-      heading: bi("Fifty years of data models", "خمسون عامًا من نماذج البيانات"),
+      heading: bi("When each data model appeared", "متى ظهر كل نموذج بيانات"),
       points: [
-        bi("A **data model** is a set of concepts for describing data that hides how it is stored.", "**نموذج البيانات (data model)** مجموعة من المفاهيم لوصف البيانات تُخفي طريقة تخزينها."),
-        bi("Each new model fixed a weakness of the one before: duplication, rigid pointers, no objects, a fixed structure.", "عالج كل نموذج جديد نقطة ضعف في النموذج السابق: التكرار، ثم المؤشرات الجامدة، ثم غياب الكائنات، ثم البنية الثابتة."),
+        bi("A **data model** is a collection of high-level constructs for describing data that hide many low-level storage details.", "**نموذج البيانات (data model)** مجموعة من التراكيب عالية المستوى لوصف البيانات تُخفي كثيرًا من تفاصيل التخزين منخفضة المستوى."),
+        bi("Eight models appeared over the years. The **relational** model is still the dominant one.", "ظهرت ثمانية نماذج على مر السنين، وما زال النموذج **العلائقي** هو السائد."),
       ],
     },
     {
-      id: "flat",
-      pill: bi("1960s · Flat files", "الملفات المسطحة"),
-      heading: bi("Flat files: one big table per file", "الملفات المسطحة: جدول كبير واحد لكل ملف"),
-      points: [
-        bi("Each file is a single table, so a customer with three orders is written out three times.", "كل ملف جدول واحد، لذلك يُكتب العميل الذي له ثلاثة طلبات ثلاث مرات."),
-        bi("The repeated name and address are the duplication the later models set out to remove.", "والاسم والعنوان المكرران هما التكرار الذي سعت النماذج اللاحقة إلى إزالته."),
-      ],
-    },
-    {
-      id: "navigational",
-      pill: bi("1960s–70s · Hierarchical, network", "الهرمي والشبكي"),
-      heading: bi("Records linked by pointers", "سجلات تربطها المؤشرات"),
+      id: "tree-graph",
+      pill: bi("Hierarchical, network", "الهرمي والشبكي"),
+      heading: bi("A tree, then a graph", "شجرة ثم رسم بياني"),
       control: {
         label: bi("Model", "النموذج"),
         options: [
@@ -401,43 +105,43 @@ export const evolution = defineWalkthrough({
         ],
         initial: "hierarchical",
       },
-      points: [bi("Records are linked by **pointers**, and a program reaches data by **navigating** from record to record.", "ترتبط السجلات **بمؤشرات (pointers)**، ويصل البرنامج إلى البيانات **بالتنقل (navigating)** من سجل إلى آخر.")],
+      points: [bi("Both are from the **1960s**: the hierarchical model early in the decade, the network model late in it.", "كلاهما من **ستينيات القرن العشرين**: النموذج الهرمي في أولها، والشبكي في أواخرها.")],
       pointsFor: {
         hierarchical: [
           bi(
-            "**Hierarchical**: a parent–child tree. Each record has exactly one parent, so a course offered by two departments must be stored twice.",
-            "**الهرمي (Hierarchical)**: شجرة أب–ابن (parent–child)؛ لكل سجل أب واحد فقط، لذلك يجب تخزين المقرر الذي يقدّمه قسمان مرتين.",
+            "**Hierarchical**: a tree with a single **root** at the top that branches into parent and child nodes.",
+            "**الهرمي (Hierarchical)**: شجرة لها **جذر (root)** واحد في الأعلى يتفرع إلى عقد أب وعقد ابن.",
           ),
         ],
         network: [
           bi(
-            "**Network**: a general graph. A record can have several owners, so the course is stored once, but the access paths are fixed in the program.",
-            "**الشبكي (Network)**: مخطط بياني عام (graph)؛ يمكن أن يكون للسجل عدة مالكين، فيُخزَّن المقرر مرة واحدة، لكن مسارات الوصول مثبتة في البرنامج.",
+            "**Network**: a graph. Records are nodes and relationships are edges, so it also allows complex **many-to-many** relationships.",
+            "**الشبكي (Network)**: رسم بياني (graph) عقده السجلات وحوافه العلاقات، ولذلك يسمح أيضًا بعلاقات معقدة من نوع **متعدد إلى متعدد (many-to-many)**.",
           ),
         ],
       },
     },
     {
       id: "relational",
-      pill: bi("1970s–80s · Relational", "العلائقي"),
-      heading: bi("Relational: tables linked by values", "العلائقي: جداول تربطها القيم"),
+      pill: bi("Relational", "العلائقي"),
+      heading: bi("Relational: data in tables", "العلائقي: البيانات في جداول"),
       points: [
-        bi("Codd (1970) put all data in **tables** (relations). Rows refer to each other by **key values**, not pointers.", "وضع Codd عام 1970 كل البيانات في **جداول** (علاقات relations)، وتشير الصفوف بعضها إلى بعض **بقيم المفاتيح (key values)** لا بالمؤشرات."),
-        bi("You state in **SQL** what you want, and the DBMS finds the path. It is still the dominant model.", "تذكر بلغة **SQL** ما تريد، ويجد نظام إدارة قواعد البيانات الطريق بنفسه، وما زال هذا النموذج هو السائد."),
+        bi("The **relational** model (**1970**) stores data in relations, which look like tables.", "يخزّن النموذج **العلائقي** (**1970**) البيانات في علاقات (relations) تشبه الجداول."),
+        bi("Most DBMSs today, including Oracle and IBM's DB2, are based on it, and it is the focus of this course.", "معظم أنظمة إدارة قواعد البيانات اليوم، ومنها Oracle و DB2 من IBM، مبنية عليه، وهو محور هذا المقرر."),
       ],
     },
     {
       id: "object",
-      pill: bi("1990s · Object", "الكائني"),
-      heading: bi("Objects: data with behaviour", "الكائنات: بيانات لها سلوك"),
+      pill: bi("Object models", "النماذج الكائنية"),
+      heading: bi("Objects: data and behaviour together", "الكائنات: البيانات والسلوك معًا"),
       points: [
-        bi("An **object** keeps its attributes together with its **methods**, as in object-oriented programming.", "يحتفظ **الكائن (object)** بسماته مع **دواله (methods)**، كما في البرمجة الكائنية."),
-        bi("Relational DBMSs adopted object features, which gave the **object-relational** model.", "وتبنّت أنظمة إدارة قواعد البيانات العلائقية خصائص كائنية، فنشأ النموذج **الكائني العلائقي (object-relational)**."),
+        bi("**Object-oriented** (1990s): an object combines attributes (data) and methods (behaviour) in a single unit.", "**الكائني (Object-oriented)** في التسعينيات: يجمع الكائن السمات (البيانات) والدوال methods (السلوك) في وحدة واحدة."),
+        bi("**Object-relational** (late 1990s): tries to combine the best features of the object-oriented and relational models.", "**الكائني العلائقي (Object-relational)** في أواخر التسعينيات: يحاول الجمع بين أفضل خصائص النموذجين الكائني والعلائقي."),
       ],
     },
     {
       id: "semi",
-      pill: bi("2000s · XML, RDF", "XML و RDF"),
+      pill: bi("XML, RDF", "XML و RDF"),
       heading: bi("Semi-structured data", "البيانات شبه المهيكلة"),
       control: {
         label: bi("Format", "الصيغة"),
@@ -447,15 +151,76 @@ export const evolution = defineWalkthrough({
         ],
         initial: "xml",
       },
-      points: [bi("Items of the same type may have **different attributes**, so the structure travels with the data.", "قد تكون لعناصر النوع نفسه **سمات مختلفة**، لذلك تنتقل البنية مع البيانات.")],
+      points: [bi("In **semi-structured** data (early 2000s), items of the same type may have **different sets of attributes**.", "في البيانات **شبه المهيكلة (semi-structured)** (أوائل الألفينيات) قد تكون لعناصر النوع نفسه **مجموعات مختلفة من السمات**.")],
       pointsFor: {
-        xml: [bi("**XML** nests tagged elements: one book lists two authors, another lists an edition instead.", "في **XML** تتداخل عناصر موسومة: كتاب يذكر مؤلفَين، وكتاب آخر يذكر رقم الطبعة بدلًا من ذلك.")],
+        xml: [bi("**XML** is widely used to represent it: one student lists two phones, another lists an email instead.", "وتُستخدم **XML** على نطاق واسع لتمثيلها: طالب له رقما هاتف، وآخر له بريد إلكتروني بدلًا منهما.")],
         rdf: [
           bi(
-            "**RDF** stores facts as subject–predicate–object **triples** that link up into a graph, the basis of knowledge graphs.",
-            "تخزّن **RDF** الحقائق على هيئة **ثلاثيات (triples)** من فاعل ومحمول ومفعول ترتبط معًا في مخطط بياني، وهي أساس رسوم المعرفة البيانية (knowledge graphs).",
+            "**RDF** stores subject–predicate–object **triples** that form a directed graph. It gives a standard, machine-readable way to publish and share data on the web, and is the basis of the Semantic Web and knowledge graphs.",
+            "تخزّن **RDF** **ثلاثيات (triples)** من فاعل ومسند ومفعول (subject–predicate–object) تشكّل رسمًا بيانيًا موجَّهًا. وتوفّر طريقة قياسية تقرؤها الآلات لنشر البيانات ومشاركتها على الويب، وهي أساس الويب الدلالي (Semantic Web) ورسوم المعرفة البيانية (knowledge graphs).",
           ),
         ],
+      },
+    },
+  ],
+});
+
+// ---------- Levels of abstraction and data independence ----------
+export const levels = defineWalkthrough({
+  id: "db-levels",
+  title: bi("Three levels, and data independence", "ثلاثة مستويات واستقلالية البيانات"),
+  analogy: bi(
+    "A restaurant menu. Guests order from the menu (external level) and never notice when the kitchen moves its shelves (physical level).",
+    "قائمة طعام في مطعم: يطلب الزبائن منها (المستوى الخارجي) ولا يلاحظون أبدًا أن المطبخ أعاد ترتيب رفوفه (المستوى الفيزيائي).",
+  ),
+  panels: [
+    {
+      id: "levels",
+      pill: bi("Three levels", "ثلاثة مستويات"),
+      heading: bi("External, conceptual and physical", "الخارجي والمفاهيمي والفيزيائي"),
+      points: [
+        bi("**Conceptual** schema: the stored data in terms of the data model. **Physical** schema: how it is actually stored on disk.", "المخطط **المفاهيمي (conceptual)**: البيانات المخزَّنة بدلالة نموذج البيانات. والمخطط **الفيزيائي (physical)**: كيف تُخزَّن فعلًا على القرص."),
+        bi("A database has exactly **one** conceptual and **one** physical schema, but it may have **several external** schemas.", "لقاعدة البيانات مخطط مفاهيمي **واحد** ومخطط فيزيائي **واحد** بالضبط، لكن قد تكون لها **عدة** مخططات **خارجية (external)**."),
+      ],
+    },
+    {
+      id: "independence",
+      pill: bi("Data independence", "استقلالية البيانات"),
+      heading: bi("Storage changes, programs don't", "يتغير التخزين ولا تتغير البرامج"),
+      control: {
+        label: bi("Physical schema", "المخطط الفيزيائي"),
+        options: [
+          { id: "before", label: bi("Original", "الأصلي") },
+          { id: "after", label: bi("Reorganized", "بعد إعادة التنظيم") },
+        ],
+        initial: "before",
+      },
+      points: [
+        bi("The program asks the DBMS for a student by name. It is far from the details of how the records are stored.", "يطلب البرنامج من نظام إدارة قواعد البيانات طالبًا باسمه، وهو بعيد عن تفاصيل تخزين السجلات."),
+        bi("**Data independence**: application programs are isolated from changes in how the data is structured and stored.", "**استقلالية البيانات (data independence)**: برامج التطبيقات معزولة عن التغييرات في بنية البيانات وطريقة تخزينها."),
+      ],
+      pointsFor: {
+        after: [bi("The DBA sorts the records and adds an **index**. The program runs unchanged.", "يرتّب مدير قاعدة البيانات (DBA) السجلات ويضيف **فهرسًا (index)**، ويعمل البرنامج دون تغيير.")],
+      },
+    },
+    {
+      id: "views",
+      pill: bi("External schemas", "المخططات الخارجية"),
+      heading: bi("Each group of users sees its own part", "كل مجموعة من المستخدمين ترى الجزء الخاص بها"),
+      control: {
+        label: bi("Signed in as", "المستخدم الحالي"),
+        options: [
+          { id: "registrar", label: bi("Registrar", "شؤون الطلاب") },
+          { id: "library", label: bi("Library", "المكتبة") },
+        ],
+        initial: "registrar",
+      },
+      points: [
+        bi("The student table is stored once. An **external schema** customizes and authorizes access for one user or one group.", "يُخزَّن جدول الطلاب مرة واحدة. ويخصّص **المخطط الخارجي (external schema)** الوصول ويمنح صلاحياته لمستخدم واحد أو مجموعة واحدة."),
+      ],
+      pointsFor: {
+        registrar: [bi("The registrar sees names, majors and GPAs, but not addresses.", "ترى شؤون الطلاب الأسماء والتخصصات والمعدلات، ولا ترى العناوين.")],
+        library: [bi("The library sees names and addresses, but not grades.", "وترى المكتبة الأسماء والعناوين، ولا ترى الدرجات.")],
       },
     },
   ],
@@ -473,7 +238,7 @@ export const queryPath = defineWalkthrough({
     {
       id: "ddl-dml",
       pill: bi("DDL and DML", "DDL و DML"),
-      heading: bi("Two kinds of command, two paths", "نوعان من الأوامر ومساران"),
+      heading: bi("Two sources of commands, two paths", "مصدران للأوامر ومساران"),
       control: {
         label: bi("Command", "الأمر"),
         options: [
@@ -482,18 +247,18 @@ export const queryPath = defineWalkthrough({
         ],
         initial: "dml",
       },
-      points: [bi("Commands reach the DBMS from **two sources**, and they take different paths inside it.", "تصل الأوامر إلى نظام إدارة قواعد البيانات من **مصدرين**، وتسلك داخله مسارين مختلفين.")],
+      points: [bi("Commands reach the DBMS from **two distinct sources**, and they take different paths inside it.", "تصل الأوامر إلى نظام إدارة قواعد البيانات من **مصدرين مختلفين**، وتسلك داخله مسارين مختلفين.")],
       pointsFor: {
         ddl: [
           bi(
-            "**DDL** (CREATE, ALTER) comes from the DBA, needs special authority and changes the **schema**: the DDL processor updates the **metadata**.",
-            "تأتي أوامر **DDL** (CREATE و ALTER) من مدير قاعدة البيانات (DBA)، وتحتاج إلى صلاحية خاصة، وتغيّر **المخطط (schema)**: إذ يحدّث معالج DDL **البيانات الوصفية (metadata)**.",
+            "**DDL** comes from the DBA, who needs special authority because it alters the **schema**. The DDL processor parses it, and the execution engine alters the **metadata**.",
+            "تأتي أوامر **DDL** من مدير قاعدة البيانات (DBA)، وتحتاج إلى صلاحية خاصة لأنها تغيّر **المخطط (schema)**. يحلّلها معالج DDL، ويعدّل محرك التنفيذ (execution engine) **البيانات الوصفية (metadata)**.",
           ),
         ],
         dml: [
           bi(
-            "**DML** (SELECT, INSERT, UPDATE, DELETE) comes from users and programs, leaves the schema alone, and reads or changes the **data**.",
-            "تأتي أوامر **DML** (SELECT و INSERT و UPDATE و DELETE) من المستخدمين والبرامج، ولا تمس المخطط، بل تقرأ **البيانات** أو تغيّرها.",
+            "**DML** comes from users and application programs. It doesn't affect the schema: it extracts or modifies the **content**.",
+            "تأتي أوامر **DML** من المستخدمين وبرامج التطبيقات، ولا تؤثر في المخطط، بل تستخرج **المحتوى** أو تعدّله.",
           ),
         ],
       },
@@ -511,15 +276,15 @@ export const queryPath = defineWalkthrough({
         initial: "miss",
       },
       points: [
-        bi("The **query compiler** parses the SQL and optimizes it into a **query plan**.", "يحلّل **مترجم الاستعلامات (query compiler)** عبارة SQL ويحسّنها ليحوّلها إلى **خطة استعلام (query plan)**."),
-        bi("The **execution engine** runs the plan and asks the **index/file/record manager** for the records.", "ينفّذ **محرك التنفيذ (execution engine)** الخطة، ويطلب السجلات من **مدير الفهارس والملفات والسجلات (index/file/record manager)**."),
+        bi("The **query compiler** parses and optimizes the query into a **query plan**, a sequence of actions.", "يحلّل **مترجم الاستعلامات (query compiler)** الاستعلام ويحسّنه ليحوّله إلى **خطة استعلام (query plan)**، أي سلسلة من الإجراءات."),
+        bi("The **execution engine** follows the plan and asks the **index/file/record manager** for small pieces of data.", "يتبع **محرك التنفيذ (execution engine)** الخطة، ويطلب أجزاءً صغيرة من البيانات من **مدير الفهارس والملفات والسجلات (index/file/record manager)**."),
       ],
       pointsFor: {
-        hit: [bi("The page is already in a memory **buffer**, so the answer comes back without touching the disk.", "الصفحة موجودة بالفعل في **مخزن مؤقت (buffer)** في الذاكرة، فتعود الإجابة دون الوصول إلى القرص.")],
+        hit: [bi("The page is already in a main-memory **buffer**, so nothing has to be read from disk.", "الصفحة موجودة بالفعل في **مخزن مؤقت (buffer)** في الذاكرة الرئيسية، فلا حاجة إلى القراءة من القرص.")],
         miss: [
           bi(
-            "The **buffer manager** doesn't have the page, so the **storage manager** first reads the block from disk into a buffer.",
-            "لا يملك **مدير المخازن المؤقتة (buffer manager)** الصفحة، فيقرأ **مدير التخزين (storage manager)** الكتلة من القرص إلى مخزن مؤقت أولًا.",
+            "The **buffer manager** asks the **storage manager** to get the data from disk into a buffer.",
+            "يطلب **مدير المخازن المؤقتة (buffer manager)** من **مدير التخزين (storage manager)** أن يجلب البيانات من القرص إلى مخزن مؤقت.",
           ),
         ],
       },
@@ -527,11 +292,11 @@ export const queryPath = defineWalkthrough({
     {
       id: "info",
       pill: bi("Five kinds of information", "خمسة أنواع من المعلومات"),
-      heading: bi("What the components consult along the way", "ما تستعين به المكوّنات في الطريق"),
+      heading: bi("What the components need along the way", "ما تحتاجه المكوّنات في الطريق"),
       points: [
-        bi("**Data** and **metadata**: the records themselves and the catalog that describes them.", "**البيانات** و**البيانات الوصفية (metadata)**: السجلات نفسها والكتالوج الذي يصفها."),
-        bi("**Statistics** (table sizes, value counts) help the optimizer choose a good plan, and **indexes** find records fast.", "تساعد **الإحصاءات (statistics)** (أحجام الجداول وأعداد القيم) المُحسِّنَ على اختيار خطة جيدة، وتعثر **الفهارس (indexes)** على السجلات بسرعة."),
-        bi("The **log** records every change, so transactions can be undone or redone.", "ويسجّل **السجل (log)** كل تغيير، ليمكن التراجع عن المعاملات أو إعادة تنفيذها."),
+        bi("**Data**: the contents of the database. **Metadata**: the schema, which describes its structure and constraints.", "**البيانات**: محتويات قاعدة البيانات. و**البيانات الوصفية (metadata)**: المخطط الذي يصف بنيتها وقيودها."),
+        bi("**Statistics** describe properties such as sizes and values, and **indexes** support efficient access.", "تصف **الإحصاءات (statistics)** خصائص مثل الأحجام والقيم، وتدعم **الفهارس (indexes)** الوصول الفعّال."),
+        bi("The **log** holds recent changes, which supports durability.", "ويحتفظ **السجل (log)** بالتغييرات الأخيرة، وهذا يدعم الديمومة (durability)."),
       ],
     },
   ],
@@ -554,46 +319,45 @@ export const transactions = defineWalkthrough({
     transfer: AMOUNT,
     total: total(START),
     drop: total(START) - total(crashed.beforeRecovery),
-    lost: noLock.lost,
   },
   panels: [
     {
-      id: "acid",
-      pill: bi("ACID", "ACID"),
-      heading: bi("A transaction is one unit of work", "المعاملة وحدة عمل واحدة"),
+      id: "transfer",
+      pill: bi("A funds transfer", "تحويل الأموال"),
+      heading: bi("One unit of work", "وحدة عمل واحدة"),
       points: [
-        bi(`Moving ${AMOUNT} from A to B is two updates, a debit and a credit. Together they form one **transaction**.`, `نقل ${AMOUNT} من A إلى B تحديثان، خصم وإيداع، ويشكّلان معًا **معاملة (transaction)** واحدة.`),
-        bi(`**Atomicity**: both happen or neither does. **Consistency**: A + B stays ${total(START)}.`, `**الذرّية (Atomicity)**: يحدث الاثنان أو لا يحدث أي منهما. **الاتساق (Consistency)**: يبقى مجموع A + B مساويًا ${total(START)}.`),
-        bi("**Isolation**: no one else sees the halfway state. **Durability**: after COMMIT the transfer survives a crash.", "**العزل (Isolation)**: لا يرى أحد غيرها الحالة الوسيطة. **الديمومة (Durability)**: بعد COMMIT تبقى عملية التحويل حتى لو تعطّل النظام."),
+        bi(`Moving ${AMOUNT} from account A to account B is a debit and a credit. Together they form one **transaction**.`, `نقل ${AMOUNT} من الحساب A إلى الحساب B خصم وإيداع، ويشكّلان معًا **معاملة (transaction)** واحدة.`),
+        bi(`**Atomicity**: both occur or neither does. **Consistency**: the sum A + B stays ${total(START)}.`, `**الذرّية (Atomicity)**: يحدث الاثنان أو لا يحدث أي منهما. **الاتساق (Consistency)**: يبقى مجموع A + B مساويًا ${total(START)}.`),
+        bi("**Isolation**: it appears to run alone. **Durability**: once it succeeds, the new balances persist even if the system fails.", "**العزل (Isolation)**: تبدو المعاملة كأنها تُنفَّذ وحدها. **الديمومة (Durability)**: بمجرد نجاحها تبقى الأرصدة الجديدة حتى لو تعطّل النظام."),
       ],
     },
     {
       id: "crash",
-      pill: bi("Crash before COMMIT", "تعطّل قبل COMMIT"),
-      heading: bi("The log lets the DBMS undo half a transaction", "السجل يتيح التراجع عن نصف معاملة"),
+      pill: bi("Logging", "التسجيل"),
+      heading: bi("The log restores a consistent state", "السجل يعيد حالة متسقة"),
       control: {
-        label: bi("The server", "الخادم"),
+        label: bi("The system", "النظام"),
         options: [
           { id: "ok", label: bi("Runs normally", "يعمل طبيعيًا") },
           { id: "crash", label: bi("Crashes after the debit", "يتعطل بعد الخصم") },
         ],
         initial: "crash",
       },
-      points: [bi("Before changing a record, the DBMS writes the change to the **log** on disk.", "قبل تغيير أي سجل، يكتب نظام إدارة قواعد البيانات التغيير في **السجل (log)** على القرص.")],
+      points: [bi("Every change in the database is **logged** separately on disk.", "يُسجَّل كل تغيير في قاعدة البيانات على حدة في **السجل (log)** على القرص.")],
       pointsFor: {
-        ok: [bi(`Both updates run and COMMIT is logged: A = ${ok.final.A}, B = ${ok.final.B}.`, `يُنفَّذ التحديثان وتُسجَّل COMMIT، فيصبح A = ${ok.final.A} و B = ${ok.final.B}.`)],
+        ok: [bi(`Both steps succeed and the transaction **commits**: A = ${ok.final.A}, B = ${ok.final.B}.`, `تنجح الخطوتان وتُؤكَّد المعاملة (**commit**): A = ${ok.final.A} و B = ${ok.final.B}.`)],
         crash: [
           bi(
-            `The server dies after the debit: A = ${crashed.beforeRecovery.A}, B = ${crashed.beforeRecovery.B}, and ${AMOUNT} has vanished. On restart the **recovery manager** finds no COMMIT in the log and **undoes** the debit.`,
-            `يتعطل الخادم بعد الخصم: A = ${crashed.beforeRecovery.A} و B = ${crashed.beforeRecovery.B}، واختفت ${AMOUNT}. وعند إعادة التشغيل لا يجد **مدير الاسترداد (recovery manager)** عبارة COMMIT في السجل، فيتراجع (undo) عن الخصم.`,
+            `A crash after the debit leaves A = ${crashed.beforeRecovery.A} and B = ${crashed.beforeRecovery.B}. The **recovery manager** examines the log and restores a consistent state by rolling the debit back.`,
+            `يترك التعطل بعد الخصم A = ${crashed.beforeRecovery.A} و B = ${crashed.beforeRecovery.B}. فيفحص **مدير الاسترداد (recovery manager)** السجل ويعيد حالة متسقة بالتراجع عن الخصم (rollback).`,
           ),
         ],
       },
     },
     {
-      id: "lost-update",
+      id: "locks",
       pill: bi("Locks", "الأقفال"),
-      heading: bi("Two deposits at the same moment", "إيداعان في اللحظة نفسها"),
+      heading: bi("Two transactions on the same account", "معاملتان على الحساب نفسه"),
       control: {
         label: bi("Concurrency control", "التحكم في التزامن"),
         options: [
@@ -602,18 +366,18 @@ export const transactions = defineWalkthrough({
         ],
         initial: "none",
       },
-      points: [bi(`T1 and T2 each deposit ${AMOUNT} into account A, which holds ${START.A}, at the same moment.`, `تودع المعاملتان T1 و T2 كلٌّ منهما ${AMOUNT} في الحساب A، الذي يحتوي على ${START.A}، في اللحظة نفسها.`)],
+      points: [bi(`T1 and T2 each add ${AMOUNT} to account A, which holds ${START.A}, at the same time.`, `تضيف المعاملتان T1 و T2 كلٌّ منهما ${AMOUNT} إلى الحساب A، الذي يحتوي على ${START.A}، في الوقت نفسه.`)],
       pointsFor: {
         none: [
           bi(
-            `Both read ${START.A} and both write ${noLock.final}: one deposit is **lost**, and A ends at ${noLock.final} instead of ${noLock.correct}.`,
-            `تقرأ كلتاهما ${START.A} وتكتب كلتاهما ${noLock.final}، فيضيع أحد الإيداعين (**lost update**)، وينتهي A عند ${noLock.final} بدلًا من ${noLock.correct}.`,
+            `They interact badly: both read ${START.A} and both write ${noLock.final}, so A ends at ${noLock.final} instead of ${noLock.correct}.`,
+            `تتداخلان تداخلًا سيئًا: تقرأ كلتاهما ${START.A} وتكتب كلتاهما ${noLock.final}، فينتهي A عند ${noLock.final} بدلًا من ${noLock.correct}.`,
           ),
         ],
         lock: [
           bi(
-            `T1 **locks** A first. T2 waits, then reads ${withLock.events.find((e) => e.who === "T2" && e.op === "read")!.value} and writes ${withLock.final}. The scheduler keeps locks in a lock table in memory.`,
-            `تقفل T1 الحساب A أولًا (**lock**)، فتنتظر T2، ثم تقرأ ${withLock.events.find((e) => e.who === "T2" && e.op === "read")!.value} وتكتب ${withLock.final}. ويحتفظ المُجدوِل (scheduler) بالأقفال في جدول أقفال (lock table) في الذاكرة.`,
+            `T1 **locks** A, so T2 has to wait. A ends at ${withLock.final}, the same as running the transactions one at a time. Locks are kept in a main-memory **lock table**.`,
+            `تقفل T1 الحساب A (**lock**)، فتضطر T2 إلى الانتظار. وينتهي A عند ${withLock.final}، كما لو نُفِّذت المعاملتان واحدة بعد الأخرى. وتُحفظ الأقفال في **جدول أقفال (lock table)** في الذاكرة الرئيسية.`,
           ),
         ],
       },
@@ -621,34 +385,25 @@ export const transactions = defineWalkthrough({
     {
       id: "deadlock",
       pill: bi("Deadlock", "الجمود"),
-      heading: bi("Waiting for each other forever", "انتظار متبادل إلى الأبد"),
+      heading: bi("None can proceed", "لا تستطيع أي منهما المتابعة"),
       control: {
         label: bi("Stage", "المرحلة"),
         options: [
           { id: "stuck", label: bi("Both waiting", "كلتاهما تنتظر") },
-          { id: "resolved", label: bi("Victim rolled back", "التراجع عن الضحية") },
+          { id: "resolved", label: bi("One rolled back", "التراجع عن إحداهما") },
         ],
         initial: "stuck",
       },
-      points: [bi("T1 (A → B) locks A, and T2 (B → A) locks B. Now T1 needs B and T2 needs A.", "تقفل T1 (من A إلى B) الحساب A، وتقفل T2 (من B إلى A) الحساب B؛ والآن تحتاج T1 إلى B وتحتاج T2 إلى A.")],
+      points: [bi("T1 (A → B) has locked A, and T2 (B → A) has locked B. Each now needs something the other one has.", "قفلت T1 (من A إلى B) الحساب A، وقفلت T2 (من B إلى A) الحساب B؛ والآن تحتاج كل منهما إلى شيء تملكه الأخرى.")],
       pointsFor: {
-        stuck: [bi("The wait-for graph has a **cycle**: neither transaction can ever continue.", "في مخطط الانتظار (wait-for graph) **دورة (cycle)**: لا تستطيع أي من المعاملتين المتابعة أبدًا.")],
+        stuck: [bi("Neither can proceed. This is a **deadlock**.", "لا تستطيع أي منهما المتابعة، وهذا هو **الجمود (deadlock)**.")],
         resolved: [
           bi(
-            "The DBMS picks a **victim**, the one that has done less work (T2), and **rolls it back**. Its lock on B is released, T1 commits, and T2 restarts later.",
-            "يختار نظام إدارة قواعد البيانات **ضحية (victim)**، وهي المعاملة التي أنجزت عملًا أقل (T2)، ويتراجع عنها (**rolls it back**)، فيتحرر قفلها على B، وتُؤكَّد T1، ثم يُعاد تشغيل T2 لاحقًا.",
+            "The **transaction manager** intervenes and cancels (rolls back, aborts) one of them, here T2, so the other can proceed.",
+            "يتدخل **مدير المعاملات (transaction manager)** ويُلغي إحداهما (roll back أو abort)، وهي هنا T2، لتتمكن الأخرى من المتابعة.",
           ),
         ],
       },
-    },
-    {
-      id: "durable",
-      pill: bi("After COMMIT", "بعد COMMIT"),
-      heading: bi("Committed means it survives", "ما أُكِّد يبقى"),
-      points: [
-        bi("Once COMMIT is in the log, the transfer is **durable**, even if the new balances were still only in memory.", "بمجرد أن تصل COMMIT إلى السجل تصبح عملية التحويل **دائمة (durable)**، حتى لو كانت الأرصدة الجديدة ما زالت في الذاكرة فقط."),
-        bi("After a crash the recovery manager **redoes** committed work from the log and **undoes** uncommitted work.", "وبعد التعطل يعيد مدير الاسترداد تنفيذ العمل المؤكَّد من السجل (**redo**)، ويتراجع عن العمل غير المؤكَّد (**undo**)."),
-      ],
     },
   ],
 });
@@ -656,70 +411,75 @@ export const transactions = defineWalkthrough({
 // ---------- Accessing a database from programs ----------
 export const programs = defineWalkthrough({
   id: "db-programs",
-  title: bi("Talking to a database from a program", "التخاطب مع قاعدة البيانات من برنامج"),
+  title: bi("Reaching a database from a program", "الوصول إلى قاعدة البيانات من برنامج"),
   analogy: bi(
-    "Sending a letter for every question (API calls), compared with handing a trusted clerk inside the office a list of tasks to do there (PL/SQL).",
-    "إرسال خطاب مع كل سؤال (استدعاءات API)، مقارنةً بتسليم موظف موثوق داخل المكتب قائمة مهام ينجزها هناك (PL/SQL).",
+    "Ordering by phone: in two tiers you call the kitchen yourself, and in three tiers a waiter takes your order and talks to the kitchen for you.",
+    "طلب الطعام: في المعمارية ثنائية الطبقات تتصل بالمطبخ بنفسك، وفي ثلاثية الطبقات يأخذ النادل طلبك ويخاطب المطبخ نيابةً عنك.",
   ),
   panels: [
     {
+      id: "tiers",
+      pill: bi("Two and three tiers", "طبقتان وثلاث"),
+      heading: bi("Where the application lives", "أين يوجد التطبيق"),
+      control: {
+        label: bi("Architecture", "المعمارية"),
+        options: [
+          { id: "two", label: bi("Two-tier", "ثنائية الطبقات") },
+          { id: "three", label: bi("Three-tier", "ثلاثية الطبقات") },
+        ],
+        initial: "two",
+      },
+      points: [bi("Remote users work on **client** machines. The database system runs on a **server** machine, and a network connects them.", "يعمل المستخدمون البعيدون على أجهزة **العميل (client)**، ويعمل نظام قاعدة البيانات على جهاز **الخادم (server)**، وتربط بينهما شبكة.")],
+      pointsFor: {
+        two: [bi("**Two-tier**: the application is on the client and invokes the database system through query language statements.", "**ثنائية الطبقات (Two-tier)**: التطبيق على جهاز العميل، ويستدعي نظام قاعدة البيانات بعبارات لغة الاستعلام.")],
+        three: [
+          bi(
+            "**Three-tier**: the client is only a front end, with no direct database calls. An **application server** holds the logic and talks to the database system.",
+            "**ثلاثية الطبقات (Three-tier)**: العميل مجرد واجهة أمامية دون استدعاءات مباشرة لقاعدة البيانات، ويحتوي **خادم التطبيقات (application server)** على المنطق ويخاطب نظام قاعدة البيانات.",
+          ),
+        ],
+      },
+    },
+    {
       id: "declarative",
       pill: bi("What, not how", "ماذا لا كيف"),
-      heading: bi("SQL says what you want", "SQL تقول ما تريد"),
+      heading: bi("SQL says what you want", "تقول SQL ما تريد"),
       control: {
         label: bi("Style", "الأسلوب"),
         options: [
           { id: "sql", label: bi("SQL (declarative)", "SQL (تصريحية)") },
-          { id: "loop", label: bi("Hand-written loop", "حلقة مكتوبة يدويًا") },
+          { id: "loop", label: bi("Procedural loop", "حلقة إجرائية") },
         ],
         initial: "sql",
       },
       points: [
-        bi("SQL is **declarative**: you describe the result, and the DBMS decides how to get it.", "لغة SQL **تصريحية (declarative)**: تصف النتيجة، ويقرر نظام إدارة قواعد البيانات كيف يحصل عليها."),
-        bi("SQL can't read input, draw screens or use the network, so applications are written in a **host language** that sends SQL to the DBMS.", "ولا تستطيع SQL قراءة المدخلات أو رسم الشاشات أو استخدام الشبكة، لذلك تُكتب التطبيقات بـ**لغة مضيفة (host language)** ترسل عبارات SQL إلى نظام إدارة قواعد البيانات."),
+        bi("SQL is **declarative**: you express what you want, not how to get it.", "لغة SQL **تصريحية (declarative)**: تعبّر عمّا تريد لا عن كيفية الحصول عليه."),
+        bi("It has no input from users, output to displays or network communication. Those are written in a **host language** such as C, C++ or Java.", "ولا تدعم المدخلات من المستخدمين أو الإخراج على الشاشات أو الاتصال عبر الشبكة؛ فهذه تُكتب بـ**لغة مضيفة (host language)** مثل C أو C++ أو Java."),
       ],
       pointsFor: {
-        loop: [bi("Without SQL the program spells out the **how**: open the file, read every record, test the GPA, print the name.", "ومن دون SQL يشرح البرنامج **الكيفية**: يفتح الملف، ويقرأ كل سجل، ويختبر المعدل، ويطبع الاسم.")],
+        loop: [bi("A procedural program spells out the **how**, step by step.", "أما البرنامج الإجرائي فيشرح **الكيفية** خطوة بخطوة.")],
       },
     },
     {
       id: "api",
-      pill: bi("Procedure-call API", "واجهة API"),
-      heading: bi("The API approach: send SQL, fetch rows", "منهج API: أرسل SQL واجلب الصفوف"),
+      pill: bi("API", "واجهة API"),
+      heading: bi("Way 1: send statements through an API", "الطريقة 1: إرسال العبارات عبر API"),
       points: [
-        bi("A library (ODBC, JDBC, Python DB-API) **connects**, sends the SQL as a **string**, and gets back a **cursor**.", "تتصل مكتبة (ODBC أو JDBC أو Python DB-API) بقاعدة البيانات، وترسل عبارة SQL على هيئة **نص (string)**، وتحصل على **مؤشر (cursor)**."),
-        bi("The program pulls the result rows through the cursor one at a time, as in api_approach.py.", "ويسحب البرنامج صفوف النتيجة عبر المؤشر واحدًا تلو الآخر، كما في api_approach.py."),
+        bi("An **Application Program Interface** sends DML and DDL statements to the database and retrieves the results.", "ترسل **واجهة برمجة التطبيقات (Application Program Interface)** عبارات DML و DDL إلى قاعدة البيانات وتسترجع النتائج."),
+        bi("**ODBC** is the commonly used standard for C, and **JDBC** provides the same for Java.", "ومعيار **ODBC** هو الشائع مع لغة C، ويوفّر **JDBC** الخصائص المقابلة للغة Java."),
       ],
     },
     {
       id: "embedded",
-      pill: bi("Embedded SQL", "SQL المضمَّنة"),
-      heading: bi("Embedded SQL: a precompiler rewrites it", "SQL المضمَّنة: يعيد مترجم أولي كتابتها"),
+      pill: bi("Embedded DML", "DML المضمَّنة"),
+      heading: bi("Way 2: embed DML in the host language", "الطريقة 2: تضمين DML في اللغة المضيفة"),
       points: [
-        bi("SQL is written straight into the C or Java source, marked with EXEC SQL.", "تُكتب عبارات SQL مباشرة داخل شيفرة C أو Java، وتُميَّز بالكلمة EXEC SQL."),
-        bi("A **precompiler** replaces each EXEC SQL with API calls, then the normal compiler builds the program.", "يستبدل **مترجم أولي (precompiler)** كل EXEC SQL باستدعاءات API، ثم يبني المترجم العادي البرنامج."),
+        bi("The host language's syntax is extended, and usually a special character prefaces each DML call. Our example uses the marker EXEC SQL.", "تُوسَّع صيغة اللغة المضيفة، وعادةً ما يسبق رمز خاص كل استدعاء DML. ويستخدم مثالنا العلامة EXEC SQL."),
+        bi("The **DML pre-compiler** converts those statements to normal procedure calls before the host language compiler runs.", "يحوّل **المترجم الأولي (DML pre-compiler)** هذه العبارات إلى استدعاءات إجراءات عادية قبل أن يعمل مترجم اللغة المضيفة."),
       ],
-    },
-    {
-      id: "plsql",
-      pill: bi("PL/SQL", "PL/SQL"),
-      heading: bi("A database programming language", "لغة برمجة قواعد البيانات"),
-      control: {
-        label: bi("The loop runs", "تعمل الحلقة"),
-        options: [
-          { id: "client", label: bi("In the app (API)", "في التطبيق (API)") },
-          { id: "server", label: bi("In the DBMS (PL/SQL)", "داخل النظام (PL/SQL)") },
-        ],
-        initial: "client",
-      },
-      points: [bi("**PL/SQL** adds variables, loops and procedures around SQL, and its code runs **inside the DBMS server**.", "تضيف **PL/SQL** المتغيرات والحلقات والإجراءات حول SQL، وتعمل شيفرتها **داخل خادم نظام إدارة قواعد البيانات**.")],
-      pointsFor: {
-        client: [bi("Updating 3 rows one by one from the app costs one network **round trip** per statement: 3 trips.", "تحديث 3 صفوف واحدًا تلو الآخر من التطبيق يكلّف **رحلة ذهاب وإياب (round trip)** عبر الشبكة لكل عبارة: 3 رحلات.")],
-        server: [bi("Calling one stored PL/SQL procedure does the same work in **1 round trip**, because the loop runs next to the data.", "واستدعاء إجراء PL/SQL مخزَّن واحد ينجز العمل نفسه في **رحلة واحدة**، لأن الحلقة تعمل بجوار البيانات.")],
-      },
     },
   ],
 });
 
 /** Every walkthrough in this lecture, registered in lib/walkthroughs/index.ts. */
-export const all = [basics, files, approach, users, evolution, queryPath, transactions, programs] as const;
+export const all = [files, evolution, levels, queryPath, transactions, programs] as const;

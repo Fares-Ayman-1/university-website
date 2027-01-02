@@ -616,6 +616,7 @@ html:has(dialog[open]) {
   /* Shrinks a little so the longest line (--cols characters, 0.6em each) fits, then wraps. */
   font-size: clamp(0.75rem, (100cqi - 42px) / (var(--cols, 60) * 0.6), 0.875rem);
   line-height: 1.7;
+  color: var(--code-text);
   background: var(--code-bg) !important;
 }
 

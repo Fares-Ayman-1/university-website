@@ -3,111 +3,8 @@
 import type { files } from "@/lib/walkthroughs/databases/lecture-01";
 import type { PanelIdOf } from "@/lib/widgets/walkthrough";
 import { bi } from "../../../../types";
-import { Arrow, Box, Chip, Doc, Fade, In, Mark, Person, Svg, Table, Text, Token } from "../../../primitives";
+import { Arrow, Box, Chip, Doc, In, Person, Svg, Table, Text } from "../../../primitives";
 import { sceneSet } from "../../../scene-set";
-
-function Silos() {
-  const columns = [
-    { x: 100, dept: bi("Orders dept.", "قسم الطلبات"), program: bi("Order filling", "تنفيذ الطلبات"), docs: [bi("Customer", "العملاء"), bi("Inventory", "المخزون")] },
-    { x: 280, dept: bi("Accounting", "المحاسبة"), program: bi("Invoicing", "الفوترة"), docs: [bi("Customer", "العملاء"), bi("Pricing", "الأسعار")] },
-    { x: 460, dept: bi("Payroll", "الرواتب"), program: bi("Payroll system", "نظام الرواتب"), docs: [bi("Employee", "الموظفون")] },
-  ];
-  return (
-    <Svg>
-      {columns.map((c, i) => {
-        const d = i * 450;
-        const docXs = c.docs.length === 2 ? [c.x - 72, c.x + 6] : [c.x - 33];
-        return (
-          <g key={i}>
-            <Box x={c.x - 75} y={14} w={150} h={42} label={c.dept} tone="navy" d={d} />
-            <Arrow pts={[[c.x, 56], [c.x, 80]]} d={d + 150} dur={250} />
-            <Box x={c.x - 75} y={82} w={150} h={42} label={c.program} tone="slate" d={d + 250} />
-            {c.docs.map((label, j) => (
-              <g key={j}>
-                <Arrow pts={[[c.x, 124], [docXs[j] + 33, 146]]} d={d + 350} dur={250} />
-                <Doc x={docXs[j]} y={148} w={66} h={70} label={label} tone={i < 2 && j === 0 ? "danger" : "outline"} d={d + 400} />
-              </g>
-            ))}
-          </g>
-        );
-      })}
-      <Arrow pts={[[61, 222], [61, 238], [247, 238], [247, 222]]} tone="danger" head={false} dashed d={1600} />
-      <Text x={154} y={256} text={bi("Duplicate data", "بيانات مكررة")} tone="danger" size={12} d={1700} />
-    </Svg>
-  );
-}
-
-function Inconsistency({ control }: { control: string }) {
-  const moved = control === "after";
-  const offices = [bi("Registrar", "شؤون الطلاب"), bi("Library", "المكتبة"), bi("Housing", "السكن")];
-  return (
-    <Svg>
-      <Person x={68} y={80} label={bi("Student", "الطالب")} d={0} />
-      {offices.map((office, i) => {
-        const y = 22 + i * 74;
-        const fresh = moved && i === 0;
-        const stale = moved && i > 0;
-        return (
-          <g key={i}>
-            {moved ? (
-              i === 0 ? <Arrow pts={[[96, 100], [166, y + 22]]} tone="gold" d={200} /> : <Arrow pts={[[96, 104], [166, y + 22]]} tone="faint" dashed head={false} d={200} />
-            ) : (
-              <Arrow pts={[[96, 102], [166, y + 22]]} tone="faint" d={150 + i * 120} />
-            )}
-            <Box x={170} y={y} w={140} h={44} label={office} tone="navy" d={100 + i * 120} />
-            <Box x={330} y={y + 5} w={176} h={34} label="12 Nile St." mono tone="outline" d={300 + i * 120} />
-            {fresh ? (
-              <Fade d={1000}>
-                <Box x={330} y={y + 5} w={176} h={34} label="7 Tahrir Sq." mono tone="success" />
-              </Fade>
-            ) : null}
-            {stale ? (
-              <Fade d={1300 + i * 150}>
-                <Box x={330} y={y + 5} w={176} h={34} label="12 Nile St." mono tone="danger" />
-                <Text x={418} y={y + 52} text={bi("out of date", "قديم")} tone="danger" size={11} />
-              </Fade>
-            ) : null}
-            {moved ? <Mark x={526} y={y + 22} ok={i === 0} d={i === 0 ? 1100 : 1400 + i * 150} /> : null}
-          </g>
-        );
-      })}
-      {moved ? <Token pts={[[96, 100], [166, 44]]} d={200} dur={700} /> : null}
-      {!moved ? <Chip x={418} y={250} text={bi("one fact, stored 3 times", "حقيقة واحدة مخزَّنة 3 مرات")} tone="warn" center d={800} /> : null}
-    </Svg>
-  );
-}
-
-function Dependence({ control }: { control: string }) {
-  const dbms = control === "dbms";
-  const programs = [bi("Registration", "التسجيل"), bi("Grades", "الدرجات"), bi("Transcripts", "كشوف الدرجات")];
-  return (
-    <Svg>
-      <Text x={74} y={50} text={bi("Student file", "ملف الطلاب")} tone="heading" size={12.5} d={0} />
-      <Table x={150} y={32} cols={["NAME", "ID", "GPA"]} cw={[80, 60, 60]} rows={[]} d={0} />
-      <Box x={350} y={32} w={84} h={24} r={0} label="EMAIL" mono tone="gold" d={500} />
-      <Text x={442} y={40} text={bi("new field", "حقل جديد")} anchor="start" tone="gold" size={11} d={500} />
-      {dbms ? (
-        <>
-          <Arrow pts={[[292, 58], [292, 98]]} tone="gold" d={700} />
-          <Box x={182} y={100} w={220} h={52} label="DBMS" sub={bi("layout kept in the catalog", "البنية محفوظة في الكتالوج")} tone="navy" d={0} />
-          <Chip x={480} y={126} text="catalog: + EMAIL" tone="gold" center d={900} />
-          <Arrow pts={[[420, 126], [404, 126]]} tone="gold" head={false} d={900} dur={200} />
-        </>
-      ) : null}
-      {programs.map((p, i) => {
-        const x = 20 + i * 190;
-        const from: [number, number] = dbms ? [292, 152] : [292, 58];
-        return (
-          <g key={i}>
-            <Arrow pts={[from, [x + 70, 194]]} tone={dbms ? "success" : "danger"} d={dbms ? 1100 : 900 + i * 150} />
-            <Box x={x} y={196} w={140} h={64} label={p} sub={dbms ? bi("unchanged", "دون تغيير") : bi("own copy of the layout", "نسخته من البنية")} tone="slate" d={100 + i * 120} />
-            <Mark x={x + 134} y={198} ok={dbms} d={dbms ? 1300 + i * 120 : 1200 + i * 150} />
-          </g>
-        );
-      })}
-    </Svg>
-  );
-}
 
 const PAGES = [0, 1, 2, 3, 4, 5];
 
@@ -117,10 +14,10 @@ function Os({ control }: { control: string }) {
       <Svg>
         <Text x={140} y={20} text={bi("Operating system", "نظام التشغيل")} tone="heading" size={13} d={0} />
         <Text x={420} y={20} text="DBMS" tone="heading" size={13} d={0} />
-        <Doc x={100} y={62} w={80} h={92} label={bi("Students file", "ملف الطلاب")} tone="outline" d={100} />
+        <Doc x={100} y={74} w={80} h={80} label={bi("Students file", "ملف الطلاب")} tone="outline" d={100} />
         <In d={300}>
-          <path d="M133,52 v-7 a7,7 0 0 1 14,0 v7" fill="none" stroke="var(--gold-text)" strokeWidth={2.2} />
-          <Box x={127} y={50} w={26} h={20} r={4} tone="gold" />
+          <path d="M133,64 v-7 a7,7 0 0 1 14,0 v7" fill="none" stroke="var(--gold-text)" strokeWidth={2.2} />
+          <Box x={127} y={62} w={26} h={20} r={4} tone="gold" />
         </In>
         <Person x={52} y={166} label={bi("Has the password", "يملك كلمة المرور")} d={500} />
         <Person x={228} y={166} label={bi("Doesn't", "لا يملكها")} d={500} />
@@ -221,12 +118,12 @@ function Sql({ control }: { control: string }) {
           {ys.map((y, i) => (
             <g key={i}>
               <Arrow pts={[[218, y], [262, y]]} tone="danger" d={400 + i * 350} />
-              <Box x={266} y={y - 24} w={128} h={48} label={bi("new program", "برنامج جديد")} sub={`#${i + 1}`} tone="warn" d={550 + i * 350} />
+              <Box x={266} y={y - 24} w={128} h={48} label={bi("new script", "برنامج جديد")} sub={`#${i + 1}`} tone="warn" d={550 + i * 350} />
               <Arrow pts={[[396, y], [452, 120]]} d={700 + i * 350} />
             </g>
           ))}
           <Doc x={458} y={78} w={76} h={84} label={bi("Files", "الملفات")} tone="outline" d={300} />
-          <Text x={280} y={252} text={bi("3 questions, 3 programs to write", "3 أسئلة و3 برامج يجب كتابتها")} tone="danger" size={12} d={1600} />
+          <Text x={280} y={252} text={bi("3 questions, 3 scripts to write", "3 أسئلة و3 برامج يجب كتابتها")} tone="danger" size={12} d={1600} />
         </>
       )}
     </Svg>
@@ -234,9 +131,6 @@ function Sql({ control }: { control: string }) {
 }
 
 export const Scene = sceneSet<PanelIdOf<typeof files>>({
-  silos: Silos,
-  inconsistency: Inconsistency,
-  dependence: Dependence,
   os: Os,
   sql: Sql,
 });
