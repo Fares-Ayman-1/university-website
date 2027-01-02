@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import type { QaBank, QaDrillData, QaMcq, QaOpen, QaQuestion, QaSort, QaTable } from "@/lib/qa-schema";
+import { fitTable } from "../FitContent";
 import styles from "./QaDrill.module.css";
 
 /*
@@ -105,8 +106,59 @@ function Rich({ text, blanks = false }: { text: string; blanks?: boolean }) {
   });
 }
 
-/** A small grid (an image's grey levels, a mask, a histogram); wide ones scroll inside their own box. */
+const cssVars = (vars: Record<string, number>) => vars as React.CSSProperties;
+const plain = (cell: string) => cell.replaceAll("`", "");
+const isCode = (row: string[]) => row.length === 1 && row[0].startsWith("`");
+const indentOf = (line: string) => line.length - line.trimStart().length;
+
+/** A line of code. Its indent is real spaces (so it copies), drawn narrower on phones. */
+function CodeLine({ line }: { line: string }) {
+  return (
+    <code>
+      <span className={styles.indent}>{line.slice(0, indentOf(line))}</span>
+      {line.trimStart()}
+    </code>
+  );
+}
+
+/** Cell text in which a long name may break after "_" or before a capital: patient_|id, hotel|Location. */
+function Breakable({ text }: { text: string }) {
+  return text.split(/(?<=_)(?=\w)|(?<=[a-z]{2})(?=[A-Z])/).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 ? <wbr /> : null}
+      {part}
+    </Fragment>
+  ));
+}
+
+const Cell = ({ text }: { text: string }) =>
+  text.includes("`") ? <Rich text={text} /> : <Breakable text={text} />;
+
+/** A small grid (an image's grey levels, a mask, a histogram) or lines of code. It always fits its card. */
 function GivenTable({ table }: { table: QaTable }) {
+  const box = useRef<HTMLDivElement>(null);
+  const code = table.rows.every(isCode);
+
+  // Code fits in CSS. A wide table is squeezed step by step, like the tables in the lessons.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || code) return;
+    let width = 0;
+    const observer = new ResizeObserver(() => {
+      // Fitting changes the height, which reports here again: only a new width matters.
+      if (!el.clientWidth || el.clientWidth === width) return;
+      width = el.clientWidth;
+      fitTable(el);
+    });
+    observer.observe(el);
+    const refit = () => el.clientWidth && fitTable(el);
+    document.fonts?.addEventListener("loadingdone", refit);
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener("loadingdone", refit);
+    };
+  }, [code, table]);
+
   return (
     <figure className={styles.given}>
       {table.caption ? (
@@ -114,14 +166,19 @@ function GivenTable({ table }: { table: QaTable }) {
           <Rich text={table.caption} />
         </figcaption>
       ) : null}
-      <div className={styles.tableScroll} role="region" aria-label={table.caption ?? "Table"} tabIndex={0}>
+      <div
+        ref={box}
+        className={styles.tableFit}
+        data-code={code || undefined}
+        style={code ? cssVars({ "--cols": Math.max(...table.rows.map((row) => plain(row[0]).length)) }) : undefined}
+      >
         <table>
           {table.head ? (
             <thead>
               <tr>
                 {table.head.map((cell, k) => (
                   <th key={k} scope="col">
-                    <Rich text={cell} />
+                    <Cell text={cell} />
                   </th>
                 ))}
               </tr>
@@ -133,10 +190,11 @@ function GivenTable({ table }: { table: QaTable }) {
                 {row.map((cell, k) => (
                   <td
                     key={k}
-                    data-code={(row.length === 1 && cell.startsWith("`")) || undefined}
+                    data-code={isCode(row) || undefined}
+                    style={isCode(row) ? cssVars({ "--indent": indentOf(plain(cell)) }) : undefined}
                     data-long={cell.length > 24 || undefined}
                   >
-                    <Rich text={cell} />
+                    {isCode(row) ? <CodeLine line={plain(cell)} /> : <Cell text={cell} />}
                   </td>
                 ))}
               </tr>

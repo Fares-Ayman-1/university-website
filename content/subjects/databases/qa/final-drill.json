@@ -7,13 +7,14 @@
  "banksLabel": "Exams",
  "unit": "exams",
  "order": -1,
+ "progressVersion": 2,
  "source": "Database past exams and quizzes.html",
  "lectures": [
   {
    "id": "l1",
    "tag": "Lecture 1",
    "name": "Introduction",
-   "scope": "DBMS, data models, transactions, users"
+   "scope": "DBMS, data models, levels of abstraction, users"
   },
   {
    "id": "l2",
@@ -58,7 +59,7 @@
      "id": "o13",
      "lecture": "sql",
      "style": "problem",
-     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nWrite SQL to list the manufacturers of all cars.",
+     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nKeys: Car (Serial_no), Option (Serial_no, Option_name), Sale (Salesperson_id, Serial_no), SalesPerson (Salesperson_id). Option is optional equipment installed in a car.\nWrite SQL to list the manufacturers of all cars.",
      "steps": [
       {
        "text": "One column from one table. DISTINCT removes repeated names.",
@@ -85,7 +86,7 @@
      "id": "o14",
      "lecture": "sql",
      "style": "problem",
-     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nWrite SQL to get the names of the sales persons who sell cars with a price > 100000.",
+     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nKeys: Car (Serial_no), Option (Serial_no, Option_name), Sale (Salesperson_id, Serial_no), SalesPerson (Salesperson_id). Option is optional equipment installed in a car.\nWrite SQL to get the names of the sales persons who sell cars with a price > 100000.",
      "steps": [
       {
        "text": "The name is in SalesPerson and the price is in Sale. Join them on Salesperson_id.",
@@ -104,7 +105,7 @@
           "`WHERE  P.Salesperson_id = S.Salesperson_id`"
          ],
          [
-          "`  AND  S.Sale_price > 100000;`"
+          "`  AND  S.Sale_price > 100000;`"
          ]
         ]
        }
@@ -118,7 +119,7 @@
      "id": "o15",
      "lecture": "sql",
      "style": "problem",
-     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nWrite SQL to delete all Mitsubishi-manufactured cars from the database.",
+     "text": "Car(Serial_no, Model, Manufacturer, Option_price), Option(Serial_no, Option_name, Option_price), Sale(Salesperson_id, Serial_no, Sdate, Sale_price), SalesPerson(Salesperson_id, Name, Phone).\nKeys: Car (Serial_no), Option (Serial_no, Option_name), Sale (Salesperson_id, Serial_no), SalesPerson (Salesperson_id). Option is optional equipment installed in a car.\nWrite SQL to delete all Mitsubishi-manufactured cars from the database.",
      "steps": [
       {
        "text": "DELETE removes rows. The condition chooses the cars.",
@@ -182,7 +183,7 @@
       "False"
      ],
      "answer": 1,
-     "why": "The ER model is a conceptual data model. It is close to how users see the data and says nothing about storage."
+     "why": "The ER model is a semantic (high-level) data model. It shows entities and relationships and says nothing about storage."
     },
     {
      "kind": "mcq",
@@ -219,7 +220,7 @@
      "id": "m1",
      "lecture": "l4",
      "group": "Q6 · 6",
-     "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
+     "text": "X → A1, A2, …, An holds for R exactly when each of X → A1, X → A2, …, X → An holds for R.",
      "options": [
       "True",
       "False"
@@ -270,7 +271,7 @@
      "id": "m1",
      "lecture": "l4",
      "group": "Q1 · 1",
-     "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
+     "text": "X → A1, A2, …, An holds for R exactly when each of X → A1, X → A2, …, X → An holds for R.",
      "options": [
       "True",
       "False"
@@ -419,7 +420,7 @@
       "False"
      ],
      "answer": 1,
-     "why": "A materialized view is stored on disk. A normal view is not stored, only its definition is. The paper prints “could be not stored” with one “not” too many.",
+     "why": "A materialized view is stored on disk. A normal view is not stored, only its definition is. The paper prints “could not be not stored”, a typo that is also in the book (p. 64). Read literally it would be True, but the intended sentence is “could not be stored”.",
      "check": true
     },
     {
@@ -477,7 +478,7 @@
     {
      "kind": "mcq",
      "id": "m17",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q1 · 17",
      "text": "DML does not affect the schema of the database, but may affect the content.",
      "options": [
@@ -585,16 +586,16 @@
      "text": "Mention three desirable properties of DBMSs.",
      "steps": [
       {
-       "text": "Fast: efficient access to large amounts of data."
+       "text": "Fast: users get results very quickly, whatever operation they perform."
       },
       {
        "text": "Secure: only authorized users can reach the data."
       },
       {
-       "text": "Integrable: many users and programs can share the same data correctly at the same time."
+       "text": "Integrable: keeps the data correct and consistent after any operation on it."
       }
      ],
-     "why": "Data independence, data integrity, and recovery from failure are also accepted.",
+     "why": "These are the three in the course book. Data independence and recovery from failure are also benefits of a DBMS.",
      "group": "Q2 (4)"
     },
     {
@@ -693,7 +694,7 @@
      "id": "o9",
      "lecture": "sql",
      "style": "problem",
-     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
+     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The December 2025 paper does not ask for the meaning. The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
      "steps": [
       {
        "text": "Meaning: for every project located in Stafford, give the project number, the number of the department that controls it, and the last name, birth date and address of the manager of that department."
@@ -724,13 +725,13 @@
           "`WHERE  P.Plocation = 'Stafford'`"
          ],
          [
-          "`  AND  E.Ssn = (SELECT D.Mgr_ssn`"
+          "`  AND  E.Ssn = (SELECT D.Mgrssn`"
          ],
          [
-          "`                FROM   DEPARTMENT D`"
+          "`                FROM   DEPARTMENT D`"
          ],
          [
-          "`                WHERE  D.Dnumber = P.Dnum);`"
+          "`                WHERE  D.Dnumber = P.Dnum);`"
          ]
         ]
        }
@@ -1034,7 +1035,7 @@
     {
      "kind": "mcq",
      "id": "m24",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q7 · 4",
      "text": "To create, modify and delete the conceptual database schema we use:",
      "options": [
@@ -1258,7 +1259,7 @@
    "id": "c25",
    "tag": "Final Dec 2025 BIS",
    "name": "Dr. Karam",
-   "scope": "Commerce, BIS · 2 hours · essay page missing",
+   "scope": "Commerce, BIS · 2 hours · page 5 is missing (choices 39 and 40, and the 3 essay questions)",
    "questions": [
     {
      "kind": "mcq",
@@ -1428,8 +1429,7 @@
      "options": [
       "They cannot store files",
       "They are slower in booting",
-      "They transfer the entire data file to RAM",
-      "(one option is unreadable)"
+      "They transfer the entire data file to RAM"
      ],
      "answer": 2,
      "why": "The operating system loads the whole file into main memory, and database files are too large for that."
@@ -1437,7 +1437,7 @@
     {
      "kind": "mcq",
      "id": "m48",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 13",
      "text": "The conceptual schema describes:",
      "options": [
@@ -1467,7 +1467,7 @@
     {
      "kind": "mcq",
      "id": "m24",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 15",
      "text": "To create, modify and delete the conceptual database schema we use:",
      "options": [
@@ -1536,7 +1536,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l4",
+     "lecture": "l2",
      "group": "No. 20",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -1626,7 +1626,7 @@
      "id": "m1",
      "lecture": "l4",
      "group": "No. 26",
-     "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
+     "text": "X → A1, A2, …, An holds for R exactly when each of X → A1, X → A2, …, X → An holds for R.",
      "options": [
       "True",
       "False"
@@ -1643,8 +1643,7 @@
      "options": [
       "data file",
       "DBMS component",
-      "integrity constraint",
-      "(one option is unreadable)"
+      "integrity constraint"
      ],
      "answer": 0,
      "why": "The data dictionary is kept in files, and what it holds is metadata. This paper asks the same question twice."
@@ -1701,8 +1700,7 @@
      "options": [
       "Manual data backup without system help",
       "Direct manipulation of data files by users",
-      "Isolation of application programs from data storage details",
-      "(one option is unreadable)"
+      "Isolation of application programs from data storage details"
      ],
      "answer": 2,
      "why": "Programs do not need to know how data is stored, so storage can change without changing them."
@@ -1768,7 +1766,7 @@
     {
      "kind": "mcq",
      "id": "m65",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 36",
      "text": "Data in the database are described at ____ levels of data abstraction.",
      "options": [
@@ -1883,7 +1881,7 @@
     {
      "kind": "mcq",
      "id": "m79",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "Q1 · 6",
      "text": "The DELETE statement removes a table from the database.",
      "options": [
@@ -1922,7 +1920,7 @@
     {
      "kind": "open",
      "id": "o16",
-     "lecture": "l2",
+     "lecture": "l1",
      "style": "written",
      "text": "Describe the three levels of DBMS schemas architecture.",
      "steps": [
@@ -1965,7 +1963,7 @@
        "wide": true
       }
      ],
-     "why": "The dates belong to the relationship, because they describe one reader with one book. If many staff members maintain the same book, write M:N and say that you assumed it.",
+     "why": "The text lists the year with the publisher, so we draw it there, but it really depends on the book and is better on Book. The dates belong to the relationship, because they describe one reader with one book. If many staff members maintain the same book, write M:N and say that you assumed it.",
      "group": "Q2"
     },
     {
@@ -2016,10 +2014,10 @@
           "`FROM   Appointments A`"
          ],
          [
-          "`  JOIN Patients P ON A.patient_id = P.patient_id`"
+          "`  JOIN Patients P ON A.patient_id = P.patient_id`"
          ],
          [
-          "`  JOIN Doctors D  ON A.doctor_id = D.doctor_id;`"
+          "`  JOIN Doctors D  ON A.doctor_id = D.doctor_id;`"
          ]
         ]
        }
@@ -2079,13 +2077,13 @@
           "`FROM   Billing B`"
          ],
          [
-          "`  JOIN Appointments A ON B.appointment_id = A.appointment_id`"
+          "`  JOIN Appointments A ON B.appointment_id = A.appointment_id`"
          ],
          [
-          "`  JOIN Patients P     ON A.patient_id = P.patient_id`"
+          "`  JOIN Patients P     ON A.patient_id = P.patient_id`"
          ],
          [
-          "`  JOIN Doctors D      ON A.doctor_id = D.doctor_id;`"
+          "`  JOIN Doctors D      ON A.doctor_id = D.doctor_id;`"
          ]
         ]
        }
@@ -2115,7 +2113,7 @@
           "`FROM   Doctors D`"
          ],
          [
-          "`  LEFT JOIN Appointments A ON D.doctor_id = A.doctor_id`"
+          "`  LEFT JOIN Appointments A ON D.doctor_id = A.doctor_id`"
          ],
          [
           "`GROUP BY D.doctor_id, D.name;`"
@@ -2194,13 +2192,13 @@
      "id": "o25",
      "lecture": "l4",
      "style": "problem",
-     "text": "Is the following relation in 1NF? Justify your answer and decompose if necessary.",
+     "text": "The primary key of this relation is StudentID. Is it in 1NF? Justify your answer and decompose if necessary.",
      "steps": [
       {
        "text": "It is not in 1NF, because Subject, SubjectCost and Grade have lists of values. 1NF needs one atomic value in each cell."
       },
       {
-       "text": "For 1NF, write one row for each subject. The key becomes {StudentID, Subject}.",
+       "text": "For 1NF, write one row for each subject. The key becomes {StudentID, Subject}. (Address, HouseName and HouseColor are not shown here. They repeat in every row, like StudentName.)",
        "table": {
         "head": [
          "StudentID",
@@ -2235,7 +2233,7 @@
        }
       },
       {
-       "text": "Now the student data is repeated in each row, so decompose.",
+       "text": "Now the student data is repeated in each row, so decompose. We assume that each subject has one cost (Subject → SubjectCost).",
        "table": {
         "head": [
          "Relation",
@@ -2315,7 +2313,7 @@
    "id": "j25",
    "tag": "Final Jan 2025 Credit",
    "name": "Dr. Mona",
-   "scope": "Credit hours · 3 hours · 50 marks",
+   "scope": "Credit hours · 3 hours · 50 marks · in question 1, correct the false statements",
    "questions": [
     {
      "kind": "mcq",
@@ -2333,7 +2331,7 @@
     {
      "kind": "mcq",
      "id": "m99",
-     "lecture": "l2",
+     "lecture": "l3",
      "group": "Q1 · 2",
      "text": "Updating the value of the view will affect the relation from which it is defined.",
      "options": [
@@ -2783,10 +2781,10 @@
           "`WHERE  O.license = P.car`"
          ],
          [
-          "`  AND  P.report_number = A.report_number`"
+          "`  AND  P.report_number = A.report_number`"
          ],
          [
-          "`  AND  A.date BETWEEN '1989-01-01' AND '1989-12-31';`"
+          "`  AND  A.date BETWEEN '1989-01-01' AND '1989-12-31';`"
          ]
         ]
        }
@@ -2817,16 +2815,16 @@
           "`WHERE  model = 'Mazda'`"
          ],
          [
-          "`  AND  license IN (SELECT O.license`"
+          "`  AND  license IN (SELECT O.license`"
          ],
          [
-          "`                   FROM   Person P, Owns O`"
+          "`                   FROM   Person P, Owns O`"
          ],
          [
-          "`                   WHERE  P.driver_id = O.driver_id`"
+          "`                   WHERE  P.driver_id = O.driver_id`"
          ],
          [
-          "`                     AND  P.name = 'John Smith');`"
+          "`                     AND  P.name = 'John Smith');`"
          ]
         ]
        }
@@ -2863,13 +2861,13 @@
           "`HAVING COUNT(*) = (SELECT MAX(T.c)`"
          ],
          [
-          "`                   FROM  (SELECT COUNT(*) AS c`"
+          "`                   FROM  (SELECT COUNT(*) AS c`"
          ],
          [
-          "`                          FROM   Accident`"
+          "`                          FROM   Accident`"
          ],
          [
-          "`                          GROUP BY location) T);`"
+          "`                          GROUP BY location) T);`"
          ]
         ]
        }
@@ -2919,7 +2917,7 @@
      "id": "emp",
      "lecture": "sql",
      "group": "Q1 · 1",
-     "text": "What will be the result of the following statements?\n`CREATE TABLE Employee(Emp_id INTEGER NOT NULL,`\n`    Name VARCHAR(20), dept_name VARCHAR(20),`\n`    Salary INTEGER, UNIQUE(Emp_id, Name));`\n`INSERT INTO Employee VALUES(1002, Ross, CSE, 10000);`\n`INSERT INTO Employee VALUES(1006, Ted, Finance, );`\n`INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);`",
+     "text": "What will be the result of the following statements?\n`CREATE TABLE Employee(Emp_id INTEGER NOT NULL,`\n`    Name VARCHAR(20), dept_name VARCHAR(20),`\n`    Salary INTEGER, UNIQUE(Emp_id, Name));`\n`INSERT INTO Employee VALUES(1002, Ross, CSE, 10000);`\n`INSERT INTO Employee VALUES(1006, Ted, Finance, );`\n`INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);`",
      "options": [
       "Error in INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);",
       "All statements executed",
@@ -2927,7 +2925,7 @@
       "Error in INSERT INTO Employee VALUES(1006, Ted, Finance, );"
      ],
      "answer": 0,
-     "why": "The pair (1002, Ross) is already in the table, and UNIQUE(Emp_id, Name) does not allow it twice. As printed, the second INSERT also has an error, because the salary after the last comma is missing. The original of this question writes NULL there, so the UNIQUE error is the expected answer.",
+     "why": "The pair (1002, Ross) is already in the table, and UNIQUE(Emp_id, Name) does not allow it twice. As printed, the second INSERT also has an error, because the salary after the last comma is missing. But the question tests UNIQUE, so the UNIQUE error is the expected answer.",
      "check": true
     },
     {
@@ -3048,7 +3046,7 @@
     {
      "kind": "open",
      "id": "o16",
-     "lecture": "l2",
+     "lecture": "l1",
      "style": "written",
      "text": "Describe the three levels of DBMS schemas architecture.",
      "steps": [
@@ -3152,16 +3150,16 @@
           "`WHERE  S.snum = E.snum`"
          ],
          [
-          "`  AND  E.cname = C.cname`"
+          "`  AND  E.cname = C.cname`"
          ],
          [
-          "`  AND  C.fid = F.fid`"
+          "`  AND  C.fid = F.fid`"
          ],
          [
-          "`  AND  F.fname = 'I. Teach'`"
+          "`  AND  F.fname = 'I. Teach'`"
          ],
          [
-          "`  AND  S.level = 'JR';`"
+          "`  AND  S.level = 'JR';`"
          ]
         ]
        }
@@ -3331,7 +3329,7 @@
      "id": "emp",
      "lecture": "sql",
      "group": "Q1 · 2",
-     "text": "What will be the result of the following statements?\n`CREATE TABLE Employee(Emp_id INTEGER NOT NULL,`\n`    Name VARCHAR(20), dept_name VARCHAR(20),`\n`    Salary INTEGER, UNIQUE(Emp_id, Name));`\n`INSERT INTO Employee VALUES(1002, Ross, CSE, 10000);`\n`INSERT INTO Employee VALUES(1006, Ted, Finance, );`\n`INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);`",
+     "text": "What will be the result of the following statements?\n`CREATE TABLE Employee(Emp_id INTEGER NOT NULL,`\n`    Name VARCHAR(20), dept_name VARCHAR(20),`\n`    Salary INTEGER, UNIQUE(Emp_id, Name));`\n`INSERT INTO Employee VALUES(1002, Ross, CSE, 10000);`\n`INSERT INTO Employee VALUES(1006, Ted, Finance, );`\n`INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);`",
      "options": [
       "Error in INSERT INTO Employee VALUES(1002, Ross, Sales, 20000);",
       "All statements executed",
@@ -3339,7 +3337,7 @@
       "Error in INSERT INTO Employee VALUES(1006, Ted, Finance, );"
      ],
      "answer": 0,
-     "why": "The pair (1002, Ross) is already in the table, and UNIQUE(Emp_id, Name) does not allow it twice. As printed, the second INSERT also has an error, because the salary after the last comma is missing. The original of this question writes NULL there, so the UNIQUE error is the expected answer.",
+     "why": "The pair (1002, Ross) is already in the table, and UNIQUE(Emp_id, Name) does not allow it twice. As printed, the second INSERT also has an error, because the salary after the last comma is missing. But the question tests UNIQUE, so the UNIQUE error is the expected answer.",
      "check": true
     },
     {
@@ -3360,7 +3358,7 @@
     {
      "kind": "mcq",
      "id": "m88",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "Q1 · 4",
      "text": "Which command is used to change the definition of a table in SQL?",
      "options": [
@@ -3385,12 +3383,13 @@
       "Not all of the above"
      ],
      "answer": 0,
-     "why": "A weak entity depends on its identifying (owner) entity set, through the identifying relationship."
+     "why": "A weak entity depends on its identifying (owner) entity set, through the identifying relationship. The identifying set is a strong entity set, but “identifying” is the exact name of this role.",
+     "check": true
     },
     {
      "kind": "mcq",
      "id": "m90",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q1 · 6",
      "text": "The DBMS transforms requests from the conceptual to the internal level through ____ mapping.",
      "options": [
@@ -3502,7 +3501,8 @@
       "0"
      ],
      "answer": 2,
-     "why": "The relationship is 1:1 and both sides must participate, so one table can hold both entities."
+     "why": "The relationship is 1:1 and both sides must participate, so one table can hold both entities. The book’s usual mapping keeps two tables with a foreign key, but the question asks for the minimum.",
+     "check": true
     },
     {
      "kind": "mcq",
@@ -3786,7 +3786,7 @@
    "id": "mis",
    "tag": "Final Jan 2024",
    "name": "Dr. Karam",
-   "scope": "MIS311 · items 17 and 18 of question 5 are missing",
+   "scope": "MIS311 · item 17 of question 5 is missing, and item 15 repeats item 1",
    "questions": [
     {
      "kind": "open",
@@ -3836,7 +3836,7 @@
     {
      "kind": "open",
      "id": "o49",
-     "lecture": "sql",
+     "lecture": "l2",
      "style": "written",
      "text": "Complete: In SQL, ____ is used to remove a relation (base table) and its definition.",
      "steps": [
@@ -3850,7 +3850,7 @@
     {
      "kind": "open",
      "id": "o50",
-     "lecture": "sql",
+     "lecture": "l2",
      "style": "written",
      "text": "Complete: In SQL, ____ is used to add an attribute to one of the base relations.",
      "steps": [
@@ -3938,19 +3938,19 @@
           "`CREATE TABLE DEPARTMENT (`"
          ],
          [
-          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
+          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
          ],
          [
-          "`  Dnumber        INT,`"
+          "`  Dnumber        INT,`"
          ],
          [
-          "`  Mgr_ssn        CHAR(9),`"
+          "`  Mgr_ssn        CHAR(9),`"
          ],
          [
-          "`  Mgr_start_date DATE,`"
+          "`  Mgr_start_date DATE,`"
          ],
          [
-          "`  PRIMARY KEY (Dnumber)`"
+          "`  PRIMARY KEY (Dnumber)`"
          ],
          [
           "`);`"
@@ -3969,43 +3969,43 @@
           "`CREATE TABLE EMPLOYEE (`"
          ],
          [
-          "`  Fname     VARCHAR(15) NOT NULL,`"
+          "`  Fname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Minit     CHAR(1),`"
+          "`  Minit     CHAR(1),`"
          ],
          [
-          "`  Lname     VARCHAR(15) NOT NULL,`"
+          "`  Lname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Ssn       CHAR(9),`"
+          "`  Ssn       CHAR(9),`"
          ],
          [
-          "`  Bdate     DATE,`"
+          "`  Bdate     DATE,`"
          ],
          [
-          "`  Address   VARCHAR(30),`"
+          "`  Address   VARCHAR(30),`"
          ],
          [
-          "`  Sex       CHAR(1),`"
+          "`  Sex       CHAR(1),`"
          ],
          [
-          "`  Salary    DECIMAL(10,2),`"
+          "`  Salary    DECIMAL(10,2),`"
          ],
          [
-          "`  Super_ssn CHAR(9),`"
+          "`  Super_ssn CHAR(9),`"
          ],
          [
-          "`  Dno       INT NOT NULL,`"
+          "`  Dno       INT NOT NULL,`"
          ],
          [
-          "`  PRIMARY KEY (Ssn),`"
+          "`  PRIMARY KEY (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
+          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
+          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
          ],
          [
           "`);`"
@@ -4127,7 +4127,7 @@
           "`WHERE  E.Ssn = D.Essn`"
          ],
          [
-          "`  AND  E.Fname = D.Dependent_name;`"
+          "`  AND  E.Fname = D.Dependent_name;`"
          ]
         ]
        }
@@ -4149,10 +4149,10 @@
           "`WHERE  E.Ssn IN (SELECT D.Essn`"
          ],
          [
-          "`                 FROM   DEPENDENT D`"
+          "`                 FROM   DEPENDENT D`"
          ],
          [
-          "`                 WHERE  D.Dependent_name = E.Fname);`"
+          "`                 WHERE  D.Dependent_name = E.Fname);`"
          ]
         ]
        }
@@ -4226,7 +4226,7 @@
      "id": "o9",
      "lecture": "sql",
      "style": "problem",
-     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
+     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The December 2025 paper does not ask for the meaning. The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
      "steps": [
       {
        "text": "Meaning: for every project located in Stafford, give the project number, the number of the department that controls it, and the last name, birth date and address of the manager of that department."
@@ -4257,13 +4257,13 @@
           "`WHERE  P.Plocation = 'Stafford'`"
          ],
          [
-          "`  AND  E.Ssn = (SELECT D.Mgr_ssn`"
+          "`  AND  E.Ssn = (SELECT D.Mgrssn`"
          ],
          [
-          "`                FROM   DEPARTMENT D`"
+          "`                FROM   DEPARTMENT D`"
          ],
          [
-          "`                WHERE  D.Dnumber = P.Dnum);`"
+          "`                WHERE  D.Dnumber = P.Dnum);`"
          ]
         ]
        }
@@ -4302,7 +4302,7 @@
     {
      "kind": "mcq",
      "id": "m17",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q5 · 3",
      "text": "DML does not affect the schema of the database, but may affect the content.",
      "options": [
@@ -4341,7 +4341,7 @@
     {
      "kind": "mcq",
      "id": "m106",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q5 · 6",
      "text": "SQL is one of the high-level computer languages.",
      "options": [
@@ -4432,7 +4432,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l4",
+     "lecture": "l2",
      "group": "Q5 · 13",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -4467,6 +4467,19 @@
      ],
      "answer": 1,
      "why": "They are duties of the DBA."
+    },
+    {
+     "kind": "mcq",
+     "id": "m300",
+     "lecture": "l2",
+     "group": "Q5 · 18",
+     "text": "Integrity constraints are enforced when creating databases.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "They are specified when the database is created, and enforced when a database application is run, that is, when a relation is modified. The top of this line is cut in the photo. We completed it from the same exercise in the course book (p. 34)."
     },
     {
      "kind": "mcq",
@@ -4672,7 +4685,7 @@
       }
      ],
      "answer": "Key {name, beersLiked}. Not in 2NF.",
-     "why": "In 2NF: Drinkers(name, addr, favBeer), Beers(beersLiked, manf), Likes(name, beersLiked).",
+     "why": "In these three rows more dependencies hold by chance, such as addr → name and manf → beersLiked, so {addr, beersLiked} also looks like a key. We keep only the ones that make sense in real life. In 2NF: Drinkers(name, addr, favBeer), Beers(beersLiked, manf), Likes(name, beersLiked).",
      "group": "Q7"
     },
     {
@@ -4935,7 +4948,7 @@
      "kind": "sort",
      "id": "o66",
      "lecture": "l1",
-     "text": "Decide if each statement is true or false. (The student's file says the other statements came from the same pool as the MIS311 final.)",
+     "text": "Decide if each statement is true or false. (The student’s file says the exam had 20 statements, and that these 18 contain most of them.)",
      "categories": [
       "True",
       "False"
@@ -4946,11 +4959,23 @@
        "category": 0
       },
       {
+       "text": "Domain Constraint restricts the number of fields in a relation.",
+       "category": 1
+      },
+      {
        "text": "The view of a file is the same in operating systems and in DBMSs.",
        "category": 1
       },
       {
+       "text": "SQL is one of the high-level computer languages.",
+       "category": 0
+      },
+      {
        "text": "Foreign keys in a relation are responsible for differentiating between records.",
+       "category": 1
+      },
+      {
+       "text": "A relation R can not play as referencing and referenced relation.",
        "category": 1
       },
       {
@@ -4958,11 +4983,35 @@
        "category": 1
       },
       {
+       "text": "The relation which contains a foreign key is called the referencing relation.",
+       "category": 0
+      },
+      {
+       "text": "The database administrator is responsible for developing the DBMS.",
+       "category": 1
+      },
+      {
        "text": "Null value is not possible for primary key attributes.",
        "category": 0
       },
       {
+       "text": "A superkey can contain both a key and a foreign key.",
+       "category": 0
+      },
+      {
        "text": "{B, A, A} is a multi-set.",
+       "category": 0
+      },
+      {
+       "text": "Database implementors develop packages that facilitate data access for end users.",
+       "category": 1
+      },
+      {
+       "text": "Design of the conceptual and physical schema are duties of Database Application Programmers.",
+       "category": 1
+      },
+      {
+       "text": "Data Manipulation Language (DML) does not affect the schema of the database, but may affect its content.",
        "category": 0
       },
       {
@@ -4978,13 +5027,13 @@
        "category": 1
       }
      ],
-     "why": "A multi-set (bag) allows repeated elements, a set does not. Primary keys differentiate records, degree counts attributes, buffers are in main memory, and the relational model came after both the hierarchical and the network models.",
+     "why": "A domain constraint limits the values of a field, not the number of fields. A multi-set (bag) allows repeated elements, a set does not. Primary keys differentiate records, and a relation can refer to itself. Implementors build the DBMS, application programmers build the packages for end users, and the DBA designs the conceptual and physical schemas. Degree counts attributes, buffers are in main memory, and the relational model came after both the hierarchical and the network models.",
      "group": "No. 5"
     },
     {
      "kind": "open",
      "id": "o49",
-     "lecture": "sql",
+     "lecture": "l2",
      "style": "written",
      "text": "Complete: In SQL, ____ is used to remove a relation (base table) and its definition.",
      "steps": [
@@ -4998,7 +5047,7 @@
     {
      "kind": "open",
      "id": "o50",
-     "lecture": "sql",
+     "lecture": "l2",
      "style": "written",
      "text": "Complete: In SQL, ____ is used to add an attribute to one of the base relations.",
      "steps": [
@@ -5173,19 +5222,19 @@
           "`CREATE TABLE DEPARTMENT (`"
          ],
          [
-          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
+          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
          ],
          [
-          "`  Dnumber        INT,`"
+          "`  Dnumber        INT,`"
          ],
          [
-          "`  Mgr_ssn        CHAR(9),`"
+          "`  Mgr_ssn        CHAR(9),`"
          ],
          [
-          "`  Mgr_start_date DATE,`"
+          "`  Mgr_start_date DATE,`"
          ],
          [
-          "`  PRIMARY KEY (Dnumber)`"
+          "`  PRIMARY KEY (Dnumber)`"
          ],
          [
           "`);`"
@@ -5204,43 +5253,43 @@
           "`CREATE TABLE EMPLOYEE (`"
          ],
          [
-          "`  Fname     VARCHAR(15) NOT NULL,`"
+          "`  Fname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Minit     CHAR(1),`"
+          "`  Minit     CHAR(1),`"
          ],
          [
-          "`  Lname     VARCHAR(15) NOT NULL,`"
+          "`  Lname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Ssn       CHAR(9),`"
+          "`  Ssn       CHAR(9),`"
          ],
          [
-          "`  Bdate     DATE,`"
+          "`  Bdate     DATE,`"
          ],
          [
-          "`  Address   VARCHAR(30),`"
+          "`  Address   VARCHAR(30),`"
          ],
          [
-          "`  Sex       CHAR(1),`"
+          "`  Sex       CHAR(1),`"
          ],
          [
-          "`  Salary    DECIMAL(10,2),`"
+          "`  Salary    DECIMAL(10,2),`"
          ],
          [
-          "`  Super_ssn CHAR(9),`"
+          "`  Super_ssn CHAR(9),`"
          ],
          [
-          "`  Dno       INT NOT NULL,`"
+          "`  Dno       INT NOT NULL,`"
          ],
          [
-          "`  PRIMARY KEY (Ssn),`"
+          "`  PRIMARY KEY (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
+          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
+          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
          ],
          [
           "`);`"
@@ -5256,7 +5305,7 @@
      "alt": "COMPANY relational schema with foreign key arrows",
      "db": "ddl1",
      "why": "Super_ssn can be NULL, because the top manager has no supervisor.",
-     "group": "No. 8 (1)",
+     "group": "No. 8 (a)",
      "wide": true
     },
     {
@@ -5283,7 +5332,7 @@
           "`WHERE  E.Ssn = D.Essn`"
          ],
          [
-          "`  AND  E.Fname = D.Dependent_name;`"
+          "`  AND  E.Fname = D.Dependent_name;`"
          ]
         ]
        }
@@ -5305,10 +5354,10 @@
           "`WHERE  E.Ssn IN (SELECT D.Essn`"
          ],
          [
-          "`                 FROM   DEPENDENT D`"
+          "`                 FROM   DEPENDENT D`"
          ],
          [
-          "`                 WHERE  D.Dependent_name = E.Fname);`"
+          "`                 WHERE  D.Dependent_name = E.Fname);`"
          ]
         ]
        }
@@ -5318,7 +5367,7 @@
      "alt": "COMPANY relational schema with foreign key arrows",
      "db": "company",
      "why": "EXISTS also works: WHERE EXISTS (SELECT * FROM DEPENDENT D WHERE D.Essn = E.Ssn AND D.Dependent_name = E.Fname).",
-     "group": "No. 8 (2)",
+     "group": "No. 8 (d)",
      "wide": true
     },
     {
@@ -5374,7 +5423,7 @@
      "image": "/qa/databases/final-drill/db-04.png",
      "alt": "COMPANY relational schema with foreign key arrows",
      "why": "Dname in DEPARTMENT and Pname in PROJECT are also candidate keys if names are unique.",
-     "group": "No. 8 (3)",
+     "group": "No. 8 (e)",
      "wide": true
     },
     {
@@ -5382,7 +5431,7 @@
      "id": "o9",
      "lecture": "sql",
      "style": "problem",
-     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
+     "text": "What is the meaning of this query? Determine the selection conditions, the joining conditions and the projection attributes. (The December 2025 paper does not ask for the meaning. The 2023/24 paper also asks to rewrite it as a subquery.)\n`SELECT PNUMBER, DNUM, LNAME, BDATE, ADDRESS`\n`FROM   PROJECT, DEPARTMENT, EMPLOYEE`\n`WHERE  DNUM=DNUMBER AND MGRSSN=SSN AND PLOCATION='Stafford'`",
      "steps": [
       {
        "text": "Meaning: for every project located in Stafford, give the project number, the number of the department that controls it, and the last name, birth date and address of the manager of that department."
@@ -5413,13 +5462,13 @@
           "`WHERE  P.Plocation = 'Stafford'`"
          ],
          [
-          "`  AND  E.Ssn = (SELECT D.Mgr_ssn`"
+          "`  AND  E.Ssn = (SELECT D.Mgrssn`"
          ],
          [
-          "`                FROM   DEPARTMENT D`"
+          "`                FROM   DEPARTMENT D`"
          ],
          [
-          "`                WHERE  D.Dnumber = P.Dnum);`"
+          "`                WHERE  D.Dnumber = P.Dnum);`"
          ]
         ]
        }
@@ -5427,7 +5476,7 @@
      ],
      "db": "company",
      "why": "Trick: a condition that compares a column with a value is a selection. A condition that compares two columns of two tables is a join.",
-     "group": "No. 8 (5)"
+     "group": "No. 8 (f)"
     },
     {
      "kind": "open",
@@ -5621,7 +5670,7 @@
       "False"
      ],
      "answer": 1,
-     "why": "An attribute can be multivalued, like the phone numbers of a person."
+     "why": "An attribute can be multivalued, like the phone numbers of a person. (For its own ER diagrams, the course book avoids multivalued attributes and uses a weak entity instead.)"
     },
     {
      "kind": "mcq",
@@ -5634,7 +5683,7 @@
       "False"
      ],
      "answer": 0,
-     "why": "This is a weak entity. It is identified with the help of its owner."
+     "why": "This is a weak entity. It is identified with the help of its owner. (For its own ER diagrams, the course book asks for a key in every entity.)"
     },
     {
      "kind": "mcq",
@@ -5646,8 +5695,9 @@
       "True",
       "False"
      ],
-     "answer": 0,
-     "why": "Domain, key, entity integrity and referential integrity constraints are written explicitly in the schema with DDL."
+     "answer": 1,
+     "why": "The course book does not use the words explicit and implicit. The exam’s wording follows the slides of the Elmasri textbook, which name key, entity integrity and referential integrity as the main constraints and then call the domain constraint “another implicit constraint”. The textbook itself groups domain constraints with the explicit (schema-based) ones, so True can be defended too.",
+     "check": true
     },
     {
      "kind": "mcq",
@@ -5783,7 +5833,7 @@
       "Security"
      ],
      "answer": 0,
-     "why": "Different views hide the details that a user does not need, which is data abstraction. The textbook calls this feature “support of multiple views”.",
+     "why": "Different views hide the details that a user does not need, which is data abstraction. The textbook calls this feature “support of multiple views”. Different views are also a way of sharing data, so “Sharing” is the other possible answer.",
      "check": true
     },
     {
@@ -5831,7 +5881,7 @@
     {
      "kind": "mcq",
      "id": "m133",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 9",
      "text": "A set of concepts to describe the structure of a database, and certain constraints:",
      "options": [
@@ -5845,7 +5895,7 @@
     {
      "kind": "mcq",
      "id": "m134",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 10",
      "text": "Provides concepts that are close to the way many users perceive data:",
      "options": [
@@ -5859,7 +5909,7 @@
     {
      "kind": "mcq",
      "id": "m135",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 11",
      "text": "Provides concepts that describe the details of how data is stored:",
      "options": [
@@ -5887,7 +5937,7 @@
     {
      "kind": "mcq",
      "id": "m137",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 13",
      "text": "The capacity to change the schema at one level without changing the schema at the next higher level:",
      "options": [
@@ -5901,7 +5951,7 @@
     {
      "kind": "mcq",
      "id": "m138",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 14",
      "text": "Structures the database file and creates new access paths to improve performance:",
      "options": [
@@ -5915,7 +5965,7 @@
     {
      "kind": "mcq",
      "id": "m139",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q2 · 15",
      "text": "Extracts DML commands from an application program written in a host language:",
      "options": [
@@ -6068,37 +6118,37 @@
           "`CREATE TABLE EMPLOYEE (`"
          ],
          [
-          "`  Fname     VARCHAR(15) NOT NULL,`"
+          "`  Fname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Minit     CHAR(1),`"
+          "`  Minit     CHAR(1),`"
          ],
          [
-          "`  Lname     VARCHAR(15) NOT NULL,`"
+          "`  Lname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Ssn       CHAR(9),`"
+          "`  Ssn       CHAR(9),`"
          ],
          [
-          "`  Bdate     DATE,`"
+          "`  Bdate     DATE,`"
          ],
          [
-          "`  Address   VARCHAR(30),`"
+          "`  Address   VARCHAR(30),`"
          ],
          [
-          "`  Sex       CHAR(1),`"
+          "`  Sex       CHAR(1),`"
          ],
          [
-          "`  Salary    DECIMAL(10,2),`"
+          "`  Salary    DECIMAL(10,2),`"
          ],
          [
-          "`  Super_ssn CHAR(9),`"
+          "`  Super_ssn CHAR(9),`"
          ],
          [
-          "`  PRIMARY KEY (Ssn),`"
+          "`  PRIMARY KEY (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn)`"
+          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn)`"
          ],
          [
           "`);`"
@@ -6217,7 +6267,7 @@
     {
      "kind": "mcq",
      "id": "m152",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "Q1 · 8",
      "text": "In SQL, ____ is used to remove a relation R and its definition.",
      "options": [
@@ -6461,7 +6511,7 @@
     {
      "kind": "mcq",
      "id": "m160",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q1 · 3",
      "text": "The physical (internal) schema focuses on:",
      "options": [
@@ -6519,7 +6569,7 @@
     {
      "kind": "mcq",
      "id": "m48",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q1 · 7",
      "text": "The conceptual schema describes:",
      "options": [
@@ -6788,7 +6838,7 @@
     {
      "kind": "mcq",
      "id": "m173",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q1 · 7",
      "text": "Which level provides the user’s view of the database?",
      "options": [
@@ -6831,7 +6881,7 @@
     {
      "kind": "mcq",
      "id": "m176",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "Q1 · 10",
      "text": "After executing ALTER TABLE Students DROP gpa:",
      "options": [
@@ -6851,7 +6901,7 @@
      "text": "Complete: The query compiler component is used in an RDBMS to produce ____",
      "steps": [
       {
-       "text": "The query plan (a sequence of relational algebra operations)"
+       "text": "The query plan (the sequence of actions the DBMS performs to answer the query)."
       }
      ],
      "group": "Q2A (1)"
@@ -6873,7 +6923,7 @@
     {
      "kind": "open",
      "id": "o82",
-     "lecture": "sql",
+     "lecture": "l2",
      "style": "written",
      "text": "Complete: To delete a relation R, write the command ____",
      "steps": [
@@ -7044,7 +7094,7 @@
     {
      "kind": "mcq",
      "id": "m183",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "No. 7",
      "text": "To create a relation R, use the DDL command:",
      "options": [
@@ -7228,7 +7278,7 @@
     {
      "kind": "mcq",
      "id": "m65",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 20",
      "text": "Data in the database are described at ____ levels of data abstraction.",
      "options": [
@@ -7255,7 +7305,7 @@
     {
      "kind": "mcq",
      "id": "m194",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "No. 22",
      "text": "We can delete tuples from a table using the DELETE command.",
      "options": [
@@ -7303,15 +7353,18 @@
       "False"
      ],
      "answer": 0,
-     "why": "It is a good property of a primary key: it only identifies the row and has no other meaning, so it does not need to change."
+     "why": "In the book, dataless means that the values of the primary key never, or very rarely, change. A social security number is a good choice. An address is not, because it can change."
     },
     {
      "kind": "open",
      "id": "o86",
      "lecture": "l2",
      "style": "written",
-     "text": "True or false: ____ keys in a relation are responsible for differentiating between records. (The first word is cut in the photo of the paper.)",
+     "text": "True or false: ____ keys in a relation are responsible for differentiating between records. (The paper prints this sentence without its first word.)",
      "steps": [
+      {
+       "text": "As printed, with no word before “keys”, it is True: a key is a unique identifier for a tuple."
+      },
       {
        "text": "If the word is “Candidate” or “Primary”, the statement is True."
       },
@@ -7338,7 +7391,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l4",
+     "lecture": "l2",
      "group": "No. 28",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -7712,7 +7765,7 @@
     {
      "kind": "mcq",
      "id": "m217",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 21",
      "text": "The ____ defines the logical view of the data.",
      "options": [
@@ -7787,7 +7840,7 @@
    "id": "k23",
    "tag": "Midterm Nov 2023",
    "name": "Dr. Karam",
-   "scope": "Medical Informatics · page 1 of 3 only",
+   "scope": "Medical Informatics · one page only",
    "questions": [
     {
      "kind": "open",
@@ -7807,19 +7860,19 @@
           "`CREATE TABLE DEPARTMENT (`"
          ],
          [
-          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
+          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
          ],
          [
-          "`  Dnumber        INT,`"
+          "`  Dnumber        INT,`"
          ],
          [
-          "`  Mgr_ssn        CHAR(9),`"
+          "`  Mgr_ssn        CHAR(9),`"
          ],
          [
-          "`  Mgr_start_date DATE,`"
+          "`  Mgr_start_date DATE,`"
          ],
          [
-          "`  PRIMARY KEY (Dnumber)`"
+          "`  PRIMARY KEY (Dnumber)`"
          ],
          [
           "`);`"
@@ -7838,43 +7891,43 @@
           "`CREATE TABLE EMPLOYEE (`"
          ],
          [
-          "`  Fname     VARCHAR(15) NOT NULL,`"
+          "`  Fname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Minit     CHAR(1),`"
+          "`  Minit     CHAR(1),`"
          ],
          [
-          "`  Lname     VARCHAR(15) NOT NULL,`"
+          "`  Lname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Ssn       CHAR(9),`"
+          "`  Ssn       CHAR(9),`"
          ],
          [
-          "`  Bdate     DATE,`"
+          "`  Bdate     DATE,`"
          ],
          [
-          "`  Address   VARCHAR(30),`"
+          "`  Address   VARCHAR(30),`"
          ],
          [
-          "`  Sex       CHAR(1),`"
+          "`  Sex       CHAR(1),`"
          ],
          [
-          "`  Salary    DECIMAL(10,2),`"
+          "`  Salary    DECIMAL(10,2),`"
          ],
          [
-          "`  Super_ssn CHAR(9),`"
+          "`  Super_ssn CHAR(9),`"
          ],
          [
-          "`  Dno       INT NOT NULL,`"
+          "`  Dno       INT NOT NULL,`"
          ],
          [
-          "`  PRIMARY KEY (Ssn),`"
+          "`  PRIMARY KEY (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
+          "`  FOREIGN KEY (Super_ssn) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
+          "`  FOREIGN KEY (Dno) REFERENCES DEPARTMENT (Dnumber)`"
          ],
          [
           "`);`"
@@ -7976,7 +8029,7 @@
     {
      "kind": "mcq",
      "id": "m222",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q3 · 3",
      "text": "The conceptual schema summarizes how to store data and auxiliary data structures such as indexes.",
      "options": [
@@ -8141,16 +8194,16 @@
           "`CREATE TABLE DEPARTMENT (`"
          ],
          [
-          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
+          "`  Dname          VARCHAR(15) NOT NULL UNIQUE,`"
          ],
          [
-          "`  Dnumber        INT PRIMARY KEY,`"
+          "`  Dnumber        INT PRIMARY KEY,`"
          ],
          [
-          "`  Mgr_ssn        CHAR(9),`"
+          "`  Mgr_ssn        CHAR(9),`"
          ],
          [
-          "`  Mgr_start_date DATE`"
+          "`  Mgr_start_date DATE`"
          ],
          [
           "`);`"
@@ -8169,34 +8222,34 @@
           "`CREATE TABLE EMPLOYEE (`"
          ],
          [
-          "`  Fname     VARCHAR(15) NOT NULL,`"
+          "`  Fname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Minit     CHAR(1),`"
+          "`  Minit     CHAR(1),`"
          ],
          [
-          "`  Lname     VARCHAR(15) NOT NULL,`"
+          "`  Lname     VARCHAR(15) NOT NULL,`"
          ],
          [
-          "`  Ssn       CHAR(9) PRIMARY KEY,`"
+          "`  Ssn       CHAR(9) PRIMARY KEY,`"
          ],
          [
-          "`  Bdate     DATE,`"
+          "`  Bdate     DATE,`"
          ],
          [
-          "`  Address   VARCHAR(30),`"
+          "`  Address   VARCHAR(30),`"
          ],
          [
-          "`  Sex       CHAR(1),`"
+          "`  Sex       CHAR(1),`"
          ],
          [
-          "`  Salary    DECIMAL(10,2),`"
+          "`  Salary    DECIMAL(10,2),`"
          ],
          [
-          "`  Super_ssn CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
+          "`  Super_ssn CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  Dno       INT NOT NULL REFERENCES DEPARTMENT (Dnumber)`"
+          "`  Dno       INT NOT NULL REFERENCES DEPARTMENT (Dnumber)`"
          ],
          [
           "`);`"
@@ -8218,13 +8271,13 @@
           "`CREATE TABLE DEPT_LOCATIONS (`"
          ],
          [
-          "`  Dnumber   INT REFERENCES DEPARTMENT (Dnumber),`"
+          "`  Dnumber   INT REFERENCES DEPARTMENT (Dnumber),`"
          ],
          [
-          "`  Dlocation VARCHAR(15),`"
+          "`  Dlocation VARCHAR(15),`"
          ],
          [
-          "`  PRIMARY KEY (Dnumber, Dlocation)`"
+          "`  PRIMARY KEY (Dnumber, Dlocation)`"
          ],
          [
           "`);`"
@@ -8233,16 +8286,16 @@
           "`CREATE TABLE PROJECT (`"
          ],
          [
-          "`  Pname     VARCHAR(15) NOT NULL UNIQUE,`"
+          "`  Pname     VARCHAR(15) NOT NULL UNIQUE,`"
          ],
          [
-          "`  Pnumber   INT PRIMARY KEY,`"
+          "`  Pnumber   INT PRIMARY KEY,`"
          ],
          [
-          "`  Plocation VARCHAR(15),`"
+          "`  Plocation VARCHAR(15),`"
          ],
          [
-          "`  Dnum      INT NOT NULL REFERENCES DEPARTMENT (Dnumber)`"
+          "`  Dnum      INT NOT NULL REFERENCES DEPARTMENT (Dnumber)`"
          ],
          [
           "`);`"
@@ -8261,16 +8314,16 @@
           "`CREATE TABLE WORKS_ON (`"
          ],
          [
-          "`  Essn  CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
+          "`  Essn  CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  Pno   INT REFERENCES PROJECT (Pnumber),`"
+          "`  Pno   INT REFERENCES PROJECT (Pnumber),`"
          ],
          [
-          "`  Hours DECIMAL(3,1),`"
+          "`  Hours DECIMAL(3,1),`"
          ],
          [
-          "`  PRIMARY KEY (Essn, Pno)`"
+          "`  PRIMARY KEY (Essn, Pno)`"
          ],
          [
           "`);`"
@@ -8279,22 +8332,22 @@
           "`CREATE TABLE DEPENDENT (`"
          ],
          [
-          "`  Essn           CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
+          "`  Essn           CHAR(9) REFERENCES EMPLOYEE (Ssn),`"
          ],
          [
-          "`  Dependent_name VARCHAR(15),`"
+          "`  Dependent_name VARCHAR(15),`"
          ],
          [
-          "`  Sex            CHAR(1),`"
+          "`  Sex            CHAR(1),`"
          ],
          [
-          "`  Bdate          DATE,`"
+          "`  Bdate          DATE,`"
          ],
          [
-          "`  Relationship   VARCHAR(8),`"
+          "`  Relationship   VARCHAR(8),`"
          ],
          [
-          "`  PRIMARY KEY (Essn, Dependent_name)`"
+          "`  PRIMARY KEY (Essn, Dependent_name)`"
          ],
          [
           "`);`"
@@ -8364,7 +8417,7 @@
     {
      "kind": "mcq",
      "id": "m106",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "Q3 · 5",
      "text": "SQL is one of the high-level computer languages.",
      "options": [
@@ -8502,7 +8555,7 @@
     {
      "kind": "mcq",
      "id": "m53",
-     "lecture": "l4",
+     "lecture": "l2",
      "group": "No. 3",
      "text": "K is a key for a relation R if K is a superkey, but no proper subset of K is a superkey.",
      "options": [
@@ -8601,7 +8654,7 @@
       "False"
      ],
      "answer": 0,
-     "why": "It is a good property of a primary key: it only identifies the row and has no other meaning, so it does not need to change."
+     "why": "In the book, dataless means that the values of the primary key never, or very rarely, change. A social security number is a good choice. An address is not, because it can change."
     },
     {
      "kind": "mcq",
@@ -8632,7 +8685,7 @@
     {
      "kind": "mcq",
      "id": "m106",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 13",
      "text": "SQL is one of the high-level computer languages.",
      "options": [
@@ -8710,7 +8763,7 @@
     {
      "kind": "mcq",
      "id": "m194",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "No. 19",
      "text": "We can delete tuples from a table using the DELETE command.",
      "options": [
@@ -8723,7 +8776,7 @@
     {
      "kind": "mcq",
      "id": "m234",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 20",
      "text": "The External Schema is designed to allow data access to be customized at the level of individual users.",
      "options": [
@@ -8736,7 +8789,7 @@
     {
      "kind": "mcq",
      "id": "m222",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 21",
      "text": "The conceptual schema summarizes how to store data and auxiliary data structures such as indexes.",
      "options": [
@@ -8955,7 +9008,7 @@
     {
      "kind": "mcq",
      "id": "m243",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 37",
      "text": "To express database queries and updates we use:",
      "options": [
@@ -8968,7 +9021,7 @@
     {
      "kind": "mcq",
      "id": "m24",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 38",
      "text": "To create, modify and delete the conceptual database schema we use:",
      "options": [
@@ -8981,7 +9034,7 @@
     {
      "kind": "mcq",
      "id": "m152",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "No. 39",
      "text": "In SQL, ____ is used to remove a relation R and its definition.",
      "options": [
@@ -8995,7 +9048,7 @@
     {
      "kind": "mcq",
      "id": "m183",
-     "lecture": "sql",
+     "lecture": "l2",
      "group": "No. 40",
      "text": "To create a relation R, use the DDL command:",
      "options": [
@@ -9037,7 +9090,7 @@
     {
      "kind": "mcq",
      "id": "m244",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 43",
      "text": "The ____ schema summarizes how to store data and auxiliary data structures such as indexes.",
      "options": [
@@ -9051,7 +9104,7 @@
     {
      "kind": "mcq",
      "id": "m65",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 44",
      "text": "Data in the database are described at ____ levels of data abstraction.",
      "options": [
@@ -9154,7 +9207,7 @@
     {
      "kind": "mcq",
      "id": "m248",
-     "lecture": "l4",
+     "lecture": "l5",
      "group": "No. 2",
      "text": "ER diagrams directly represent functional dependencies.",
      "options": [
@@ -9565,7 +9618,7 @@
       "WHERE salary == NULL"
      ],
      "answer": 0,
-     "why": "NULL is not a value, so = cannot be used. We use IS NULL."
+     "why": "NULL means that the value is unknown or does not exist, so a comparison with = is never true. We use IS NULL."
     },
     {
      "kind": "mcq",
@@ -9630,7 +9683,7 @@
     {
      "kind": "mcq",
      "id": "m278",
-     "lecture": "l2",
+     "lecture": "l1",
      "group": "No. 34",
      "text": "Which schema defines the overall logical structure of the database?",
      "options": [
@@ -9763,7 +9816,7 @@
      "id": "m1",
      "lecture": "l4",
      "group": "No. 7",
-     "text": "X → A1, A2, ____, An holds for R exactly when each of X → A1, X → A2, ____, X → An holds for R.",
+     "text": "X → A1, A2, …, An holds for R exactly when each of X → A1, X → A2, …, X → An holds for R.",
      "options": [
       "True",
       "False"
@@ -10049,7 +10102,7 @@
           "`SELECT department_id || ' department''s name is ' || department_name`"
          ],
          [
-          "`       AS \"Department ID and Name\"`"
+          "`       AS \"Department ID and Name\"`"
          ],
          [
           "`FROM   departments;`"
@@ -10240,7 +10293,7 @@
           "`SELECT manager_id, COUNT(*) AS employees_no,`"
          ],
          [
-          "`       MIN(salary) AS min_salary, MAX(salary) AS max_salary`"
+          "`       MIN(salary) AS min_salary, MAX(salary) AS max_salary`"
          ],
          [
           "`FROM   employees`"
@@ -10357,13 +10410,13 @@
           "`CREATE TABLE loc2 (`"
          ],
          [
-          "`  location_id    NUMBER(4) PRIMARY KEY,`"
+          "`  location_id    NUMBER(4) PRIMARY KEY,`"
          ],
          [
-          "`  street_address VARCHAR2(40),`"
+          "`  street_address VARCHAR2(40),`"
          ],
          [
-          "`  country_id     VARCHAR2(2)`"
+          "`  country_id     VARCHAR2(2)`"
          ],
          [
           "`);`"
@@ -10457,7 +10510,7 @@
           "`ADD CONSTRAINT dept_loc_fk FOREIGN KEY (location_id)`"
          ],
          [
-          "`    REFERENCES loc2 (location_id);`"
+          "`    REFERENCES loc2 (location_id);`"
          ]
         ]
        }
@@ -10600,7 +10653,7 @@
           "`FROM   departments d`"
          ],
          [
-          "`  JOIN employees e ON d.department_id = e.department_id`"
+          "`  JOIN employees e ON d.department_id = e.department_id`"
          ],
          [
           "`GROUP BY d.department_name;`"
@@ -10617,7 +10670,7 @@
   {
    "id": "pr",
    "tag": "Practical exams",
-   "name": "2024/25",
+   "name": "2022 and 2024",
    "scope": "Versions 1, 2, 3, 4, 7 and 8 · SQL on the HR schema",
    "questions": [
     {
@@ -10644,10 +10697,10 @@
           "`WHERE  department_id IN (SELECT department_id`"
          ],
          [
-          "`                         FROM   employees`"
+          "`                         FROM   employees`"
          ],
          [
-          "`                         WHERE  last_name LIKE '%u%');`"
+          "`                         WHERE  last_name LIKE '%u%');`"
          ]
         ]
        }
@@ -10674,13 +10727,13 @@
           "`CREATE TABLE emp_1 (`"
          ],
          [
-          "`  id        NUMBER(7),`"
+          "`  id        NUMBER(7),`"
          ],
          [
-          "`  last_name VARCHAR2(25),`"
+          "`  last_name VARCHAR2(25),`"
          ],
          [
-          "`  salary    NUMBER(8,2)`"
+          "`  salary    NUMBER(8,2)`"
          ],
          [
           "`);`"
@@ -10717,7 +10770,7 @@
           "`WHERE  salary > (SELECT AVG(salary)`"
          ],
          [
-          "`                 FROM   employees);`"
+          "`                 FROM   employees);`"
          ]
         ]
        }
@@ -10731,7 +10784,7 @@
      "id": "o113",
      "lecture": "sql",
      "style": "problem",
-     "text": "HR schema: insert this row into EMPLOYEES: 99999, Taylor, DTAYLOR, 07-JUN-99, ST_CLERK, 5000, department 50.",
+     "text": "HR schema: insert this row into EMPLOYEES: EMPLOYEE_ID 99999, LAST_NAME Taylor, EMAIL DTAYLOR, HIRE_DATE 07-JUN-99, JOB_ID ST_CLERK, SALARY 5000, DEPARTMENT_ID 50.",
      "steps": [
       {
        "text": "Only some columns are given, so write their names. The others become NULL.",
@@ -10744,13 +10797,13 @@
           "`INSERT INTO employees`"
          ],
          [
-          "`  (employee_id, last_name, email, hire_date, job_id, salary, department_id)`"
+          "`  (employee_id, last_name, email, hire_date, job_id, salary, department_id)`"
          ],
          [
           "`VALUES`"
          ],
          [
-          "`  (99999, 'Taylor', 'DTAYLOR', '07-JUN-99', 'ST_CLERK', 5000, 50);`"
+          "`  (99999, 'Taylor', 'DTAYLOR', '07-JUN-99', 'ST_CLERK', 5000, 50);`"
          ]
         ]
        }
@@ -10784,10 +10837,10 @@
           "`WHERE  department_id IN (SELECT department_id`"
          ],
          [
-          "`                         FROM   departments`"
+          "`                         FROM   departments`"
          ],
          [
-          "`                         WHERE  location_id = 1700);`"
+          "`                         WHERE  location_id = 1700);`"
          ]
         ]
        }
@@ -10814,10 +10867,10 @@
           "`CREATE TABLE dept_1 (`"
          ],
          [
-          "`  id   NUMBER(7) PRIMARY KEY,`"
+          "`  id   NUMBER(7) PRIMARY KEY,`"
          ],
          [
-          "`  name VARCHAR2(25)`"
+          "`  name VARCHAR2(25)`"
          ],
          [
           "`);`"
@@ -10880,10 +10933,10 @@
           "`SET    department_id = (SELECT department_id`"
          ],
          [
-          "`                        FROM   departments`"
+          "`                        FROM   departments`"
          ],
          [
-          "`                        WHERE  department_name = 'Public Relations')`"
+          "`                        WHERE  department_name = 'Public Relations')`"
          ],
          [
           "`WHERE  department_id = 110;`"
@@ -10919,10 +10972,10 @@
           "`WHERE  department_id IN (SELECT department_id`"
          ],
          [
-          "`                         FROM   employees`"
+          "`                         FROM   employees`"
          ],
          [
-          "`                         WHERE  last_name = 'Taylor');`"
+          "`                         WHERE  last_name = 'Taylor');`"
          ]
         ]
        }
@@ -10949,10 +11002,10 @@
           "`CREATE TABLE dept_2 (`"
          ],
          [
-          "`  dept_id   NUMBER(7) PRIMARY KEY,`"
+          "`  dept_id   NUMBER(7) PRIMARY KEY,`"
          ],
          [
-          "`  dept_name VARCHAR2(25) NOT NULL`"
+          "`  dept_name VARCHAR2(25) NOT NULL`"
          ],
          [
           "`);`"

@@ -35,7 +35,7 @@ function fitEquation(box: HTMLElement) {
 }
 
 /** A table whose columns still do not fit is squeezed step by step until they do. */
-function fitTable(box: HTMLElement) {
+export function fitTable(box: HTMLElement) {
   box.style.removeProperty("--fit");
   box.removeAttribute("data-squeeze");
   const tooWide = () => box.scrollWidth > box.clientWidth;

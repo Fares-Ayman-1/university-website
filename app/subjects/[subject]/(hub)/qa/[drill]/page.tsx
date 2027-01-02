@@ -31,7 +31,7 @@ export default async function QaDrillPage({ params }: Props) {
   const { subject, drill: slug } = await params;
   const drill = getDrill(subject, slug);
   if (!drill) notFound();
-  const { kicker, heading, lede, foot, banksLabel, unit, banks, lectures } = drill;
+  const { kicker, heading, lede, foot, banksLabel, unit, banks, lectures, progressVersion } = drill;
 
   return (
     <div>
@@ -40,7 +40,7 @@ export default async function QaDrillPage({ params }: Props) {
       </Link>
       {lectures ? (
         <FinalDrill
-          drill={{ kicker, heading, lede, foot, banks, lectures }}
+          drill={{ kicker, heading, lede, foot, banks, lectures, progressVersion }}
           questionCount={drill.questionCount}
           storageKey={`qa:${subject}/${slug}`}
         />

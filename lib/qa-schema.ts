@@ -99,6 +99,8 @@ export const qaDrillSchema = z.object({
   /** Plural word for a bank in the totals line: "exams", "chapters", "papers", "banks" */
   unit: z.string(),
   order: z.number().default(0),
+  /** Final drills: raise it when questions move, because saved answers are stored by position. */
+  progressVersion: z.number().int().positive().default(1),
   /** The HTML file it was imported from */
   source: z.string(),
   /**

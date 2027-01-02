@@ -1035,21 +1035,21 @@
   color: var(--muted);
 }
 
-.tableScroll {
+/* Nothing in here scrolls sideways: code shrinks and wraps, tables are squeezed (fitTable). */
+.tableFit {
   max-width: 100%;
   overflow-x: auto;
   border-radius: 8px;
 }
 
-.tableScroll:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+.tableFit[data-code] {
+  container-type: inline-size;
 }
 
 .given table {
   border-collapse: collapse;
   background: var(--surface);
-  font-size: var(--text-sm);
+  font-size: calc(var(--text-sm) * var(--fit, 1));
   font-variant-numeric: tabular-nums;
 }
 
@@ -1069,11 +1069,53 @@
   white-space: normal;
 }
 
-/* One line of code per row: keep it left-aligned and unbroken, the box scrolls. */
-.given td[data-code] {
+/* Squeezed tables: less padding, then broken headings, then broken values. */
+.tableFit[data-squeeze] :is(th, td) {
   min-width: 0;
+  padding: 4px;
+  white-space: normal;
+}
+
+.tableFit[data-squeeze~="headings"] th,
+.tableFit[data-squeeze~="values"] td {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * One line of code per row, with real spaces so it can be copied and run. The type shrinks a little
+ * so the longest line (--cols characters) fits, then a line wraps and its rest is indented.
+ */
+.given td[data-code] {
+  --hang: calc((var(--indent, 0) * var(--indent-scale, 1) + 2) * 1ch);
+  min-width: 0;
+  padding: 5px 9px 5px calc(9px + var(--hang));
+  font-family: var(--font-code);
+  font-size: clamp(0.72rem, (100cqi - 24px) / (var(--cols, 60) * 0.6 + 1.2), 0.82rem);
   text-align: left;
-  white-space: nowrap;
+  text-indent: calc(-1 * var(--hang));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.given td[data-code] code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.indent {
+  font-size: calc(1em * var(--indent-scale, 1));
+}
+
+@container (max-width: 420px) {
+  .given td[data-code] {
+    --indent-scale: 0.4;
+  }
+}
+
+.q code {
+  white-space: pre-wrap;
 }
 
 .given th {
@@ -1236,5 +1278,11 @@
 
   .banks[data-many] .bank {
     scroll-snap-align: start;
+  }
+
+  /* Model-answer tables use the whole width of the card, not only the list's. */
+  .steps .given {
+    margin-left: -1.4em;
+    margin-right: -8px;
   }
 }

@@ -15,13 +15,13 @@ import styles from "./FinalDrill.module.css";
 type Sort = "lecture" | "exam";
 
 type Props = {
-  drill: Pick<QaDrillData, "kicker" | "heading" | "lede" | "foot" | "banks"> & { lectures: QaLecture[] };
+  drill: Pick<QaDrillData, "kicker" | "heading" | "lede" | "foot" | "banks" | "progressVersion"> & { lectures: QaLecture[] };
   questionCount: number;
   /** Prefix of the two localStorage keys */
   storageKey: string;
 };
 
-const keyFor = (storageKey: string, sort: Sort) => `${storageKey}:${sort}:v1`;
+const keyFor = (storageKey: string, sort: Sort, version: number) => `${storageKey}:${sort}:v${version}`;
 
 /** One bank per lecture, with each question once and a label saying which exams asked it. */
 function byLecture(lectures: QaLecture[], exams: QaBank[]): QaBank[] {
@@ -67,7 +67,7 @@ function savedCount(key: string): number {
 }
 
 export function FinalDrill({ drill, questionCount, storageKey }: Props) {
-  const { banks: exams, lectures } = drill;
+  const { banks: exams, lectures, progressVersion } = drill;
   const [sort, setSort] = useState<Sort | null>(null);
   const [saved, setSaved] = useState<Record<Sort, number>>({ lecture: 0, exam: 0 });
   const lectureBanks = useMemo(() => byLecture(lectures, exams), [lectures, exams]);
@@ -82,8 +82,8 @@ export function FinalDrill({ drill, questionCount, storageKey }: Props) {
 
   useEffect(() => {
     if (sort) return;
-    setSaved({ lecture: savedCount(keyFor(storageKey, "lecture")), exam: savedCount(keyFor(storageKey, "exam")) });
-  }, [sort, storageKey]);
+    setSaved({ lecture: savedCount(keyFor(storageKey, "lecture", progressVersion)), exam: savedCount(keyFor(storageKey, "exam", progressVersion)) });
+  }, [sort, storageKey, progressVersion]);
 
   function changeSort() {
     window.history.replaceState(window.history.state, "", window.location.pathname);
@@ -115,7 +115,7 @@ export function FinalDrill({ drill, questionCount, storageKey }: Props) {
             unit: lecture ? "lectures" : "exams",
             banks: lecture ? lectureBanks : exams,
           }}
-          storageKey={keyFor(storageKey, sort)}
+          storageKey={keyFor(storageKey, sort, progressVersion)}
         />
       </div>
     );
